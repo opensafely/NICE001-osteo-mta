@@ -1,3 +1,13 @@
+"""Prepare provisional hip controls for the fracture-date recheck.
+
+The matcher supplies each control's patient ID, matched set ID and
+inherited fracture date. This script checks the provisional matches
+and writes one row per control for ehrQL to read.
+
+ehrQL uses the inherited date to look up the control's characteristics
+and eligibility for the final match.
+"""
+
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -41,6 +51,8 @@ if missing_columns:
         + ", ".join(sorted(missing_columns))
     )
 
+# A patient can be a control in another person's set, even if they later
+# become a case. Raise an error if the matcher pairs anyone with themselves.
 self_matches = matched_controls["patient_id"].eq(matched_controls["set_id"])
 
 if self_matches.any():
