@@ -106,6 +106,10 @@ dataset.care_home_at_index = care_home_status_at_index
 dataset.has_6m_registration_at_index = (
     has_6m_registration_at_index
 )
+# Measure time at the current practice on the inherited index date.
+dataset.registration_days_at_index = (
+    index_date - registration_at_index.start_date
+).days
 dataset.no_hip_fracture_6m_index = (
     ~has_hip_fracture_in_6m_window
 )

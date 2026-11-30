@@ -182,6 +182,12 @@ for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
         registration_at_candidate_date.practice_pseudo_id,
     )
 
+    # Measure time at the same practice registration used for eligibility.
+    dataset.add_column(
+        f"candidate_hip_registration_days_{candidate_number}",
+        (candidate_date - registration_at_candidate_date.start_date).days,
+    )
+
     dataset.add_column(
         f"candidate_hip_care_home_{candidate_number}",
         care_home_status_at_candidate_date,
