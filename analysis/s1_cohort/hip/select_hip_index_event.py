@@ -1,3 +1,14 @@
+"""Choose one eligible hospital hip fracture date per patient.
+
+The input has one row per patient, with up to 15 candidate dates and
+details measured at each date. This script turns those candidates into
+individual rows, keeps eligible dates, and selects one per patient
+using a reproducible score.
+
+The output carries the chosen date and its matching characteristics,
+including time registered at the GP practice on that date.
+"""
+
 from hashlib import sha256
 from pathlib import Path
 
@@ -26,6 +37,8 @@ def as_boolean(series):
 patients = pd.read_csv(INPUT_FILE)
 
 candidate_frames = []
+
+# Keep each date and its characteristics together so they come from the same candidate.
 
 for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
     date_column = f"candidate_hip_date_{candidate_number}"
@@ -119,6 +132,8 @@ selection_pool = eligible_candidates.loc[
     ~eligible_candidates["has_candidate_overflow"]
 ].copy()
 
+# Give each eligible date a reproducible score.
+# The selection below keeps the date with the lowest score for each patient.
 
 def selection_score(row):
     key = "|".join(
