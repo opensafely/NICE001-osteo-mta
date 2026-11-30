@@ -1,3 +1,14 @@
+"""Build a snapshot of potential controls for the 2024 hip fracture pilot.
+
+Each row represents one potential control on the requested snapshot date.
+The matcher uses sex and the age, GP practice and care-home status
+recorded for that snapshot. After provisional matching, we recheck each
+control on the fracture date of their matched case.
+
+The six-month registration and hip fracture history flags in this extract
+are for QA counts. Final eligibility is checked on the case's fracture date.
+"""
+
 from ehrql import case, codelist_from_csv, create_dataset, get_parameter, when
 from ehrql.tables.tpp import (
     addresses,
@@ -31,6 +42,9 @@ registration_at_anchor = practice_registrations.for_patient_on(
 )
 
 address_at_anchor = addresses.for_patient_on(ANCHOR_DATE)
+
+# The registration and fracture-history flags below describe the snapshot
+# pool for QA. Neither flag is used to filter potential controls here.
 
 has_6m_registration_at_anchor = (
     practice_registrations
