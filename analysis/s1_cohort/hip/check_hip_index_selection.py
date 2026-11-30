@@ -1,3 +1,13 @@
+"""Check the selected hip fracture dates against the candidate extract.
+
+Rebuild the expected selection from eligible candidate dates. Exclude
+patients with more than 15 distinct candidate dates, then use the same
+reproducible scoring rule as the selector to choose one date per patient.
+
+Compare the expected and actual selections. Write a short QA report
+only after all checks pass.
+"""
+
 from hashlib import sha256
 from pathlib import Path
 
@@ -30,6 +40,7 @@ actual = pd.read_csv(
     parse_dates=["index_date"],
 )
 
+# Rebuild the expected selection from the original candidate extract.
 candidate_frames = []
 
 for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
@@ -212,6 +223,8 @@ expected = (
     .reset_index(drop=True)
 )
 
+# Compare the selected dates and fields after sorting both tables by
+# patient ID. Write the success report only if the comparison passes.
 pd.testing.assert_frame_equal(
     actual,
     expected,
