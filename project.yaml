@@ -171,6 +171,8 @@ actions:
         controls: output/hip_potential_controls_2024_matching.csv.gz
         qa: output/hip_matching_inputs_2024_qa.csv
 
+  # July input preparation uses the first-half matching output to apply
+  # the control no-reuse rule across the two periods.
   prepare_hip_matching_inputs_july_2024:
     run: >
       python:v2 python
@@ -199,6 +201,11 @@ actions:
         cases: output/hip_cases_first_half_2024_matching.csv.gz
         controls: output/hip_potential_controls_first_half_2024_matching.csv.gz
         qa: output/hip_matching_inputs_first_half_2024_qa.csv
+
+  # Find up to four provisional controls per case, without reusing controls
+  # within this run. The matcher uses sex, GP practice, care-home status
+  # and age. A future case can serve as a control if eligible.
+  # Each selected control inherits the case's fracture date for rechecking.
 
   match_hip_2024:
     run: >

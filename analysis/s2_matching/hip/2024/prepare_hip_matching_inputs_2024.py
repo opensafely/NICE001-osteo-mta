@@ -1,3 +1,13 @@
+"""Prepare the case and potential-control files for the hip matcher.
+
+The case file has one row per selected fracture case in the requested
+period. The control file has one row per potential control, with matching
+characteristics measured on the snapshot date.
+
+After matching, each selected control inherits their case's fracture date.
+We then check registration and fracture history on that date.
+"""
+
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -92,6 +102,10 @@ cases = cases.loc[complete_case_attributes].copy()
 
 # Keep the anchor pool broad. Registration and fracture eligibility are
 # checked after controls inherit their matched case's exact index date.
+
+# Keep people who later become hip fracture cases in the candidate pool.
+# They can serve as controls if they qualify on another case's fracture date.
+# The matcher prevents anyone from being matched to themselves.
 
 controls = attributes.copy()
 

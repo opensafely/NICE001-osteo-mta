@@ -1,5 +1,10 @@
-# Temporary QA dataset for reconstructing and testing hip-fracture
-# candidate dates. This is not the final eligible analysis cohort.
+"""Extract candidate hip fracture dates for index-event selection.
+
+Each output row represents one patient with a coded hospital hip fracture
+admission in the study period, outside the excluded COVID periods. The
+extract records up to 15 distinct admission dates and checks eligibility
+at each date. A separate script picks one eligible date per patient.
+"""
 
 from ehrql import case, create_dataset, codelist_from_csv, months, when
 
@@ -57,6 +62,9 @@ hip_admissions = apcs.where(
     apcs.all_diagnoses.contains_any_of(hip_fracture_icd_codes)
 )
 
+# The study dates and COVID exclusions apply to index candidates.
+# Earlier hip fractures can still count towards the lookback.
+
 candidate_hip_admissions = hip_admissions.where(
     apcs.admission_date.is_on_or_between("2019-03-01", "2026-01-31")
     & ~apcs.admission_date.is_on_or_between("2020-03-23", "2020-05-30")
@@ -102,7 +110,10 @@ for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
             address_at_candidate_date.exists_for_patient()
         ).then("not_care_home"),
     )
-    
+
+    # Check hospital and GP records from exactly six months before the candidate date up to,
+    # but excluding, the candidate date itself.
+
     prior_hip_admissions_6m_for_candidate = hip_admissions.where(
         apcs.admission_date.is_on_or_after(
             candidate_date - months(6)
@@ -133,6 +144,9 @@ for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
         candidate_date.is_not_null()
         & (age_at_candidate_date >= 18)
     )
+
+    # The GP registration active on the candidate date
+    # must have started at least six calendar months earlier.
 
     has_6m_registration = (
         registration_at_candidate_date.exists_for_patient()
@@ -182,6 +196,12 @@ for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
         registration_at_candidate_date.practice_pseudo_id,
     )
 
+    # Measure time at the same practice registration used for eligibility.
+    dataset.add_column(
+        f"candidate_hip_registration_days_{candidate_number}",
+        (candidate_date - registration_at_candidate_date.start_date).days,
+    )
+
     dataset.add_column(
         f"candidate_hip_care_home_{candidate_number}",
         care_home_status_at_candidate_date,
@@ -202,6 +222,9 @@ for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
         is_eligible_index,
     )
 
+    # Move to the next distinct admission date.
+    # Multiple admissions on the same day count as one candidate date.
+
     remaining_candidate_hip_admissions = (
         remaining_candidate_hip_admissions.where(
             apcs.admission_date.is_after(candidate_date)
@@ -212,6 +235,9 @@ dataset.add_column(
     f"has_more_than_{MAX_CANDIDATE_DATES}_candidate_hip_dates",
     remaining_candidate_hip_admissions.exists_for_patient(),
 )
+
+# Count admission records, including multiple records on the same date.
+# The 15-date limit above counts distinct dates.
 
 dataset.number_of_candidate_hip_admission_records = (
     candidate_hip_admissions.count_for_patient()

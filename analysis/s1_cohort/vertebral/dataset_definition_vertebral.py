@@ -119,14 +119,18 @@ def add_candidate_source_columns(
             & (age_at_candidate_date >= 18)
         )
 
+        # Use the GP registration selected on this candidate fracture date.
+        # That same registration must have started at least six months earlier.
+        registration_at_candidate_date = practice_registrations.for_patient_on(
+            candidate_date
+        )
+
         has_6m_registration = (
             candidate_date.is_not_null()
-            & practice_registrations
-            .spanning(
-                candidate_date - months(6),
-                candidate_date,
+            & registration_at_candidate_date.exists_for_patient()
+            & registration_at_candidate_date.start_date.is_on_or_before(
+            candidate_date - months(6)
             )
-            .exists_for_patient()
         )
 
         is_eligible_index = (

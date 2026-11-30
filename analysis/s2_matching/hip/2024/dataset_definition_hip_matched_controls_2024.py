@@ -1,3 +1,14 @@
+"""Recheck provisional hip controls on the date of their matched case's fracture.
+
+The input has one row per provisional control, with the matched set ID
+and the case's fracture date. We use that date to measure the control's
+age, GP practice, registration duration and care-home status, and to check
+for recent hip fractures.
+
+The output keeps one row per provisional control. The finalisation script
+uses these values and flags to decide which controls stay matched.
+"""
+
 import datetime
 
 from ehrql import (
@@ -43,6 +54,9 @@ hip_fracture_snomed_codes = codelist_from_csv(
 
 index_date = matched_controls.index_date
 
+# Use the GP registration active on the case's fracture date.
+# The six-month rule and the registration-duration QA use that same record.
+
 registration_at_index = practice_registrations.for_patient_on(
     index_date
 )
@@ -65,6 +79,10 @@ has_6m_registration_at_index = (
         index_date - months(6)
     )
 )
+
+# For controls, a hip fracture in either hospital or GP records fails the
+# history check. The window includes the fracture date inherited from the
+# case and the date exactly six calendar months before it.
 
 hip_admissions_in_6m_window = apcs.where(
     apcs.all_diagnoses.contains_any_of(hip_fracture_icd_codes)
@@ -106,6 +124,10 @@ dataset.care_home_at_index = care_home_status_at_index
 dataset.has_6m_registration_at_index = (
     has_6m_registration_at_index
 )
+# Measure time at the current practice on the inherited index date.
+dataset.registration_days_at_index = (
+    index_date - registration_at_index.start_date
+).days
 dataset.no_hip_fracture_6m_index = (
     ~has_hip_fracture_in_6m_window
 )

@@ -1,3 +1,14 @@
+"""Choose one eligible hospital hip fracture date per patient.
+
+The input has one row per patient, with up to 15 candidate dates and
+details measured at each date. This script turns those candidates into
+individual rows, keeps eligible dates, and selects one per patient
+using a reproducible score.
+
+The output carries the chosen date and its matching characteristics,
+including time registered at the GP practice on that date.
+"""
+
 from hashlib import sha256
 from pathlib import Path
 
@@ -27,6 +38,8 @@ patients = pd.read_csv(INPUT_FILE)
 
 candidate_frames = []
 
+# Keep each date and its characteristics together so they come from the same candidate.
+
 for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
     date_column = f"candidate_hip_date_{candidate_number}"
     eligibility_column = (
@@ -35,6 +48,9 @@ for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
     age_column = f"candidate_hip_age_{candidate_number}"
     practice_column = (
         f"candidate_hip_practice_{candidate_number}"
+    )
+    registration_days_column = (
+    f"candidate_hip_registration_days_{candidate_number}"
     )
     care_home_column = (
         f"candidate_hip_care_home_{candidate_number}"
@@ -48,6 +64,7 @@ for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
             eligibility_column,
             age_column,
             practice_column,
+            registration_days_column,
             care_home_column,
         ]
     ].copy()
@@ -58,6 +75,7 @@ for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
             eligibility_column: "is_eligible_index",
             age_column: "age_at_index",
             practice_column: "practice_at_index",
+            registration_days_column: "registration_days_at_index",
             care_home_column: "care_home_at_index",
         }
     )
@@ -114,6 +132,8 @@ selection_pool = eligible_candidates.loc[
     ~eligible_candidates["has_candidate_overflow"]
 ].copy()
 
+# Give each eligible date a reproducible score.
+# The selection below keeps the date with the lowest score for each patient.
 
 def selection_score(row):
     key = "|".join(
@@ -168,6 +188,11 @@ selected_cases["practice_at_index"] = pd.to_numeric(
     errors="coerce",
 ).astype("Int64")
 
+selected_cases["registration_days_at_index"] = pd.to_numeric(
+    selected_cases["registration_days_at_index"],
+    errors="coerce",
+).astype("Int64")
+
 selected_cases["fracture_type"] = "hip"
 selected_cases["index_source"] = "hospital"
 
@@ -181,6 +206,7 @@ output_columns = [
     "age_at_index",
     "sex",
     "practice_at_index",
+    "registration_days_at_index",
     "care_home_at_index",
 ]
 

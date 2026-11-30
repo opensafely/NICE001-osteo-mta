@@ -1,3 +1,15 @@
+"""Select one eligible wrist fracture date per patient.
+
+The input has one row per patient, with up to 15 distinct hospital dates
+and 15 distinct GP dates. Dates recorded by both sources become one
+candidate labelled "both".
+
+Patients with more than 15 candidate dates in either source are excluded.
+For each remaining patient with an eligible date, a reproducible score
+determines which date is selected. The script writes the selected cases
+and a separate QA summary.
+"""
+
 from hashlib import sha256
 from pathlib import Path
 
@@ -22,7 +34,6 @@ def as_boolean(series):
         .isin(["T", "TRUE", "1"])
     )
 
-
 def combine_sources(values):
     sources = set(values)
 
@@ -38,6 +49,9 @@ def combine_sources(values):
 patients = pd.read_csv(INPUT_FILE)
 
 candidate_frames = []
+
+# Keep all recorded candidate dates here so we can
+# check agreement before filtering for eligibility.
 
 for source_name in ["hospital", "gp"]:
     for candidate_number in range(
@@ -96,9 +110,9 @@ source_candidates = pd.concat(
     ignore_index=True,
 )
 
+# Eligibility flags must agree when
+# both sources record the same patient and date.
 
-# Eligibility and age must agree when the same patient and date appear
-# in both hospital and GP data.
 eligibility_counts = (
     source_candidates
     .groupby(["patient_id", "index_date"])
@@ -108,6 +122,7 @@ eligibility_counts = (
 
 assert eligibility_counts.le(1).all()
 
+# Count a date seen in both sources once and label its source "both".
 
 combined_candidates = (
     source_candidates
@@ -175,6 +190,9 @@ combined_candidates = combined_candidates.merge(
     on="patient_id",
     how="left",
 )
+
+# Keep dates marked eligible by the extract using age, prior wrist fracture
+# history and GP registration on the candidate date.
 
 eligible_candidates = combined_candidates.loc[
     combined_candidates["is_eligible_index"]

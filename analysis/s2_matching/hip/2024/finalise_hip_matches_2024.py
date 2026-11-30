@@ -1,3 +1,13 @@
+"""Keep hip controls who pass every check on their case's fracture date.
+
+This script joins the provisional matches to the control characteristics
+measured on that date. It keeps controls who pass all eligibility and
+matching checks, and keeps cases with at least one eligible control.
+
+The QA output counts how many provisional controls fail each check.
+A control can fail more than one check.
+"""
+
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -166,6 +176,10 @@ controls["passes_registration_check"] = as_boolean(
 controls["passes_fracture_history_check"] = as_boolean(
     controls["no_hip_fracture_6m_index"]
 )
+
+# Every check must pass for a provisional control to stay matched.
+# In the dummy data, control 209 passes the other checks but is dropped
+# because their GP record shows a hip fracture in the six-month window.
 
 check_columns = [
     "passes_index_date_check",
