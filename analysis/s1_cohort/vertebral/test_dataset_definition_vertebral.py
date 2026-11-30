@@ -273,3 +273,64 @@ test_data = {
         "expected_in_population": False,
     },
 }
+
+fracture, hospital_code, gp_code = "vertebral", "M485", "11311361000119100"
+fracture_date = date(2024, 6, 1)
+
+registration_scenarios = {
+    # The older registration spans six months, but the one selected on
+    # the fracture date started in March, so this patient is ineligible.
+    901: (
+        [
+            {
+                "start_date": date(2020, 1, 1),
+                "end_date": None,
+                "practice_pseudo_id": 100,
+            },
+            {
+                "start_date": date(2024, 3, 1),
+                "end_date": None,
+                "practice_pseudo_id": 200,
+            },
+        ],
+        False,
+    ),
+    # A start date exactly six calendar months earlier is eligible.
+    902: (
+        [
+            {
+                "start_date": date(2023, 12, 1),
+                "end_date": None,
+                "practice_pseudo_id": 100,
+            },
+        ],
+        True,
+    ),
+}
+
+for patient_id, (registrations, expected_eligible) in registration_scenarios.items():
+    test_data[patient_id] = {
+        "patients": {"date_of_birth": date(1980, 1, 1)},
+        "practice_registrations": registrations,
+        # Record the fracture in both sources to exercise both paths.
+        "apcs": [
+            {
+                "apcs_ident": patient_id,
+                "admission_date": fracture_date,
+                "all_diagnoses": f"||{hospital_code}",
+            },
+        ],
+        "clinical_events": [
+            {
+                "date": fracture_date,
+                "snomedct_code": gp_code,
+            },
+        ],
+        "expected_in_population": True,
+        "expected_columns": {
+            f"candidate_{fracture}_hospital_1_has_6m_registration": expected_eligible,
+            f"candidate_{fracture}_hospital_1_is_eligible_index": expected_eligible,
+            f"candidate_{fracture}_gp_1_has_6m_registration": expected_eligible,
+            f"candidate_{fracture}_gp_1_is_eligible_index": expected_eligible,
+        },
+    }
