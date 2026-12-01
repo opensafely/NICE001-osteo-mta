@@ -17,6 +17,48 @@
       "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/slupus_cod/20260630/",
       "downloaded_at": "2026-11-27 17:24:40.775727+00:00Z",
       "sha": "b32a08a9575f3a38b68ec029dae4f900452dd8f8"
+    },
+    "opensafely-alendronic-acid.csv": {
+      "id": "opensafely/alendronic-acid/114e9d3b",
+      "url": "https://www.opencodelists.org/codelist/opensafely/alendronic-acid/114e9d3b/",
+      "downloaded_at": "2026-11-30 11:55:11.098944+00:00Z",
+      "sha": "aff6c76112bc2679f5cd3f6451bc5b20099ef556"
+    },
+    "opensafely-ibandronic-acid.csv": {
+      "id": "opensafely/ibandronic-acid/14015d31",
+      "url": "https://www.opencodelists.org/codelist/opensafely/ibandronic-acid/14015d31/",
+      "downloaded_at": "2026-11-30 11:55:11.188747+00:00Z",
+      "sha": "75e9afb339385085366e6585703e950f0583c79e"
+    },
+    "opensafely-risedronate.csv": {
+      "id": "opensafely/risedronate/4620439b",
+      "url": "https://www.opencodelists.org/codelist/opensafely/risedronate/4620439b/",
+      "downloaded_at": "2026-11-30 11:55:11.304827+00:00Z",
+      "sha": "690d33f9b5eefb713e312d3987d2f67de9d336fe"
+    },
+    "opensafely-zoledronic-acid.csv": {
+      "id": "opensafely/zoledronic-acid/2fc3905c",
+      "url": "https://www.opencodelists.org/codelist/opensafely/zoledronic-acid/2fc3905c/",
+      "downloaded_at": "2026-11-30 11:55:11.409718+00:00Z",
+      "sha": "e1f2b6b8e84172c4297699c05ae428192abc6d85"
+    },
+    "opensafely-teriparatide.csv": {
+      "id": "opensafely/teriparatide/61e276c6",
+      "url": "https://www.opencodelists.org/codelist/opensafely/teriparatide/61e276c6/",
+      "downloaded_at": "2026-11-30 11:55:11.559844+00:00Z",
+      "sha": "0bc3d780a5078661872ffcfca9faa1efd5099c79"
+    },
+    "opensafely-parental-history-of-hip-fracture.csv": {
+      "id": "opensafely/parental-history-of-hip-fracture/6307cf9e",
+      "url": "https://www.opencodelists.org/codelist/opensafely/parental-history-of-hip-fracture/6307cf9e/",
+      "downloaded_at": "2026-11-30 13:43:42.299640+00:00Z",
+      "sha": "73dcdb14e318308e47c820ab17b896064fa892e0"
+    },
+    "opensafely-ethnicity-snomed-0removed.csv": {
+      "id": "opensafely/ethnicity-snomed-0removed/22911876",
+      "url": "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/",
+      "downloaded_at": "2026-11-30 16:38:45.676554+00:00Z",
+      "sha": "d95a2f826299563aa57f6fa99009e6e13a65151b"
     }
   }
 }

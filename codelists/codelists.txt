@@ -1,3 +1,10 @@
 nhsd-primary-care-domain-refsets/bmival_cod/20260630
 nhsd-primary-care-domain-refsets/rarth_cod/20260630
 nhsd-primary-care-domain-refsets/slupus_cod/20260630
+opensafely/alendronic-acid/114e9d3b
+opensafely/ibandronic-acid/14015d31
+opensafely/risedronate/4620439b
+opensafely/zoledronic-acid/2fc3905c
+opensafely/teriparatide/61e276c6
+opensafely/parental-history-of-hip-fracture/6307cf9e
+opensafely/ethnicity-snomed-0removed/22911876
