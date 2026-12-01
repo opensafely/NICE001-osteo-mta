@@ -12,6 +12,7 @@ from ehrql import (
     table_from_file,
     when,
     maximum_of,
+    minimum_of,
 )
 
 from ehrql.tables.tpp import (
@@ -22,6 +23,7 @@ from ehrql.tables.tpp import (
     practice_registrations,
     ethnicity_from_sus,
     medications,
+    ons_deaths,
 )
 
 # Import codelists loaded in analysis/s3_baseline_variables/baseline_var_outcomes_codelists.py
@@ -32,6 +34,7 @@ from baseline_var_outcomes_codelists import (
     rheum_snomed,
     sle_snomed,
     hip_fracture_icd,
+    hip_fracture_snomed,
     vertebral_fracture_icd,
     vertebral_fracture_snomed,
     wrist_fracture_icd,
@@ -43,28 +46,30 @@ from baseline_var_outcomes_codelists import (
     alcohol_snomed_class,
     alcohol_snomed_unit,
     smoking_snomed_class,
-    smoking_snomed_unit,
 )
 
 # Specify paths for files
 # File with final cases and controls
-CASES_AND_CONTROLS_FILE = (
+cases_and_controls_file = (
     "output/matched_combined_hip_2024.arrow"
 )
+
+# Set parameters
+study_end_date = "2026-01-31"
 
 # -------------------------------------------------------------------------------------------------
 # Read in patient list with index date and create dataset
 # -------------------------------------------------------------------------------------------------
 # Read in patient ID for cases and controls and their index date
 cohort = table_from_file(
-    CASES_AND_CONTROLS_FILE,
+    cases_and_controls_file,
     columns={
         "index_date": datetime.date,
         "fracture_type": str,
         # "age": int,
         # "sex": str,
-        # "practice": int,
-        # "care_home": str,
+        "practice": int,
+        "care_home": str,
         # "set_id": int,
         "case": int,
     },
@@ -97,53 +102,28 @@ latest_ethnicity_gp = (
     .to_category(ethnicity_snomed)
 )
 
-# # Commented out code using Xi's codelist - QFracture groupings
-# # Get ethnicity in HES
-# # Map to QFracture ethnicity groups
-# ethnicity_sus = (
-#     ethnicity_from_sus.code
-#     .map_values({
-#         "A": "White",
-#         "B": "White",
-#         "C": "White",
-#         "D": "Other",
-#         "E": "Other",
-#         "F": "Other",
-#         "G": "Other",
-#         "H": "Indian",
-#         "J": "Pakistani",
-#         "K": "Bangladeshi",
-#         "L": "Other Asian",
-#         "M": "Black Caribbean",
-#         "N": "Black African",
-#         "P": "Other",
-#         "R": "Chinese",
-#         "S": "Other",
-#     })
-# )
-
 # Get ethnicity in HES
 # Assign 2001 census ethnicity groups - main groupings (except not stated)
 ethnicity_sus = (
     ethnicity_from_sus.code
     .map_values(
         {
-            "A": "1",  # White
-            "B": "1",
-            "C": "1",
-            "D": "2",  # Mixed
-            "E": "2",
-            "F": "2",
-            "G": "2",
-            "H": "3",  # Asian
-            "J": "3",
-            "K": "3",
-            "L": "3",
-            "M": "4",  # Black
-            "N": "4",
-            "P": "4",
-            "R": "5",  # Other or Chinese
-            "S": "5",
+            "A": "White",
+            "B": "White",
+            "C": "White",
+            "D": "Mixed",
+            "E": "Mixed",
+            "F": "Mixed",
+            "G": "Mixed",
+            "H": "Asian or Asian British",
+            "J": "Asian or Asian British",
+            "K": "Asian or Asian British",
+            "L": "Asian or Asian British",
+            "M": "Black or Black British",
+            "N": "Black or Black British",
+            "P": "Black or Black British",
+            "R": "Chinese or Other Ethnic Groups",
+            "S": "Chinese or Other Ethnic Groups",
         }
     )
 )
@@ -155,19 +135,19 @@ ethnicity_sus = (
 dataset.ethnicity = case(
     when(latest_ethnicity_gp.is_not_null()).then(latest_ethnicity_gp),
     when(ethnicity_sus.is_not_null()).then(ethnicity_sus),
-    otherwise = "6",
+    otherwise = "Unstated or unknown",
 )
 
 # -------------------------------------------------------------------------------------------------
 # BMI value 
 # -------------------------------------------------------------------------------------------------
-# Get latest non-missing BMI value above 0 before the index date
+# Get latest non-missing BMI value (with a plausible value between 10 and 50) before the index date
 latest_bmi = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(bmi_snomed))
     .where(clinical_events.date.is_before(cohort.index_date))
     .where(clinical_events.numeric_value.is_not_null())
-    .where(clinical_events.numeric_value > 0.0)
+    .where((clinical_events.numeric_value >= 10.0) & (clinical_events.numeric_value <= 50.0))
     .sort_by(clinical_events.date)
     .last_for_patient()
 )
@@ -418,25 +398,34 @@ dataset.smoking = latest_smoking_category_max.map_values(
 # -------------------------------------------------------------------------------------------------
 # Hospital admissions in previous 5 years 
 # -------------------------------------------------------------------------------------------------
-# Add count of number of ordinary admissions in the 5 years before the index date
+# Add count of number of hospital admission spells in the 5 years before the index date
 dataset.hosp_admissions_5yrs = (
     apcs
     .where(apcs.admission_date.is_on_or_between(cohort.index_date - years(5), cohort.index_date - days(1)))
-    .where(apcs.patient_classification == "1")
     .count_for_patient()
 )
 
 # -------------------------------------------------------------------------------------------------
 # Previous hip fracture 
 # -------------------------------------------------------------------------------------------------
-# Admissions only to align with case index date selection and subsequent events
-# Add indicator for whether patient had hip fracture admission before the index date
-dataset.prev_hip_frac = (
+# Whether patients had vertebral fracture GP record before the index date
+prev_hip_frac_gp = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(hip_fracture_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date))
+    .exists_for_patient()
+)
+
+# Whether patients had vertebral fracture admission before the index date
+prev_hip_frac_hes = (
     apcs
     .where(apcs.all_diagnoses.contains_any_of(hip_fracture_icd))
     .where(apcs.admission_date.is_before(cohort.index_date))
     .exists_for_patient()
 )
+
+# Add indicator for whether patient had vertebral fracture admission before the index date
+dataset.prev_hip_frac = (prev_hip_frac_gp | prev_hip_frac_hes)
 
 # -------------------------------------------------------------------------------------------------
 # Previous vertebral fracture 
@@ -519,27 +508,183 @@ dataset.osteo_meds_use = (
 # -------------------------------------------------------------------------------------------------
 # Subsequent death
 # -------------------------------------------------------------------------------------------------
-
-# -------------------------------------------------------------------------------------------------
-# Subsequent care home admission
-# -------------------------------------------------------------------------------------------------
+# Date of death, for deaths between index date and study end date
+dataset.subsequent_death = (
+    ons_deaths
+    .where(ons_deaths.date.is_on_or_between(cohort.index_date, study_end_date))
+    .date
+)
 
 # -------------------------------------------------------------------------------------------------
 # Subsequent registration end with current GP
 # -------------------------------------------------------------------------------------------------
+# Get the practice registration record for the practice ID already selected for the patient 
+# (selected in previous scripts using for_patient_on(index_date))
+
+# Unsure if for_patient_on(index_date) will return the same registration (slim chance of different arbitrary selection for patients
+# registered to multiple practices)
+
+# So selecting practice registration records with the same practice ID
+# Where the start date is before the index date and the end date is either null of after the index date
+# (previous selection would have ensured start date is at least 6 months before index date
+# and registration is active on the index date)
+
+# To get one record per patient (not sure if possible but in rare instance of multiple registrations at same practice), 
+# choose using same logic as for_patient_on()
+current_practice = (
+    practice_registrations
+    .where(practice_registrations.practice_pseudo_id == cohort.practice)
+    .where(
+        practice_registrations.start_date.is_before(cohort.index_date) 
+        & (practice_registrations.end_date.is_null() | practice_registrations.end_date.is_after(cohort.index_date))
+    )
+    .sort_by(practice_registrations.start_date, practice_registrations.end_date)
+    .last_for_patient()
+)
+
+# Separate practice registrations where end date is on or before study end date
+practice_end_before_study_end = (
+    current_practice
+    .where(practice_registrations.end_date.is_on_or_before(study_end_date))
+)
+
+# Add practice registration end date, if on or before study end date
+dataset.subsequent_registration_end = practice_end_before_study_end.end_date
+
+# -------------------------------------------------------------------------------------------------
+# Subsequent care home admission
+# -------------------------------------------------------------------------------------------------
+# Get all addresses for patients with a start date after their index date
+# and a start date before the study end date
+# where the address is a care home.
+# Get the earliest start date for this subsequent care home admission
+subsequent_care_home_addresses = (
+    addresses
+    .where(
+        addresses.start_date.is_after(cohort.index_date) 
+        & addresses.start_date.is_on_or_before(study_end_date)
+    )
+    .where(addresses.care_home_is_potential_match)
+    .sort_by(addresses.start_date)
+    .first_for_patient()
+)
+
+# Add care home start date, if on or before study end date
+dataset.subsequent_care_home_admission = subsequent_care_home_addresses.start_date
 
 # -------------------------------------------------------------------------------------------------
 # Subsequent hip fracture
 # -------------------------------------------------------------------------------------------------
+# Get earliest admission spell for hip fracture after the index date
+subsequent_hip_frac_hes = (
+    apcs
+    .where(apcs.all_diagnoses.contains_any_of(hip_fracture_icd))
+    .where(
+        apcs.admission_date.is_after(cohort.index_date) 
+        & apcs.admission_date.is_on_or_before(study_end_date)
+    )
+    .sort_by(apcs.admission_date)
+    .first_for_patient()
+)
+
+# Add date of earliest admission for hip fracture after the index date
+dataset.subsequent_hip_frac_date = subsequent_hip_frac_hes.admission_date
 
 # -------------------------------------------------------------------------------------------------
 # Subsequent vertebral fracture
 # -------------------------------------------------------------------------------------------------
+# Get earliest GP record for vertebral fracture after the index date
+subsequent_vert_frac_gp = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(vertebral_fracture_snomed))
+    .where(
+        clinical_events.date.is_after(cohort.index_date)
+        & clinical_events.date.is_on_or_before(study_end_date)
+    )
+    .sort_by(clinical_events.date)
+    .first_for_patient()
+)
+
+# Get earliest admission spell for vertebral fracture after the index date
+subsequent_vert_frac_hes = (
+    apcs
+    .where(apcs.all_diagnoses.contains_any_of(vertebral_fracture_icd))
+    .where(
+        apcs.admission_date.is_after(cohort.index_date) 
+        & apcs.admission_date.is_on_or_before(study_end_date)
+    )
+    .sort_by(apcs.admission_date)
+    .first_for_patient()
+)
+
+# Add earliest of GP record or admission for vertebral fracture after the index date
+dataset.subsequent_vert_frac_date = minimum_of(
+    subsequent_vert_frac_gp.date, 
+    subsequent_vert_frac_hes.admission_date
+)
 
 # -------------------------------------------------------------------------------------------------
 # Subsequent wrist fracture
 # -------------------------------------------------------------------------------------------------
+# Get earliest GP record for wrist fracture after the index date
+subsequent_wrist_frac_gp = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(wrist_fracture_snomed))
+    .where(
+        clinical_events.date.is_after(cohort.index_date)
+        & clinical_events.date.is_on_or_before(study_end_date)
+    )
+    .sort_by(clinical_events.date)
+    .first_for_patient()
+)
+
+# Get earliest admission spell for wrist fracture after the index date
+subsequent_wrist_frac_hes = (
+    apcs
+    .where(apcs.all_diagnoses.contains_any_of(wrist_fracture_icd))
+    .where(
+        apcs.admission_date.is_after(cohort.index_date) 
+        & apcs.admission_date.is_on_or_before(study_end_date)
+    )
+    .sort_by(apcs.admission_date)
+    .first_for_patient()
+)
+
+# Add earliest of GP record or admission for wrist fracture after the index date
+dataset.subsequent_wrist_frac_date = minimum_of(
+    subsequent_wrist_frac_gp.date, 
+    subsequent_wrist_frac_hes.admission_date
+)
 
 # -------------------------------------------------------------------------------------------------
 # Subsequent proximal humerus fracture
 # -------------------------------------------------------------------------------------------------
+# Get earliest GP record for proximal humerus fracture after the index date
+subsequent_hum_frac_gp = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(prox_humerus_fracture_snomed))
+    .where(
+        clinical_events.date.is_after(cohort.index_date)
+        & clinical_events.date.is_on_or_before(study_end_date)
+    )
+    .sort_by(clinical_events.date)
+    .first_for_patient()
+)
+
+# Get earliest admission spell for proximal humerus fracture after the index date
+subsequent_hum_frac_hes = (
+    apcs
+    .where(apcs.all_diagnoses.contains_any_of(prox_humerus_fracture_icd))
+    .where(
+        apcs.admission_date.is_after(cohort.index_date) 
+        & apcs.admission_date.is_on_or_before(study_end_date)
+    )
+    .sort_by(apcs.admission_date)
+    .first_for_patient()
+)
+
+# Add earliest of GP record or admission for proximal humerus fracture after the index date
+dataset.subsequent_hum_frac_date = minimum_of(
+    subsequent_hum_frac_gp.date, 
+    subsequent_hum_frac_hes.admission_date
+)

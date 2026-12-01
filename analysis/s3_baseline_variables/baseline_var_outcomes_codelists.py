@@ -14,7 +14,7 @@ from ehrql import codelist_from_csv
 ethnicity_snomed = codelist_from_csv(
     "codelists/opensafely-ethnicity-snomed-0removed.csv",
     column = "code",
-    category_column = "Grouping_6",
+    category_column = "Label_6",
 )
 
 bmi_snomed = codelist_from_csv(
