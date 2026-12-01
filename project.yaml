@@ -1,6 +1,397 @@
 version: '5.0'
 
 actions:
+  generate_hip_matching_attributes_quarter_2024_01_01:
+    run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
+      output/hip_matching_attributes_quarter_2024_01_01.csv.gz -- --anchor_date 2024-01-01
+
+      '
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matching_attributes_quarter_2024_01_01.csv.gz
+  prepare_hip_matching_inputs_quarter_2024_01_01:
+    run: python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
+      --quarter-start 2024-01-01
+    needs:
+    - select_hip_index_event
+    - generate_hip_matching_attributes_quarter_2024_01_01
+    outputs:
+      highly_sensitive:
+        cases: output/hip_cases_quarter_2024_01_01_matching.csv.gz
+        controls: output/hip_potential_controls_quarter_2024_01_01_matching.csv.gz
+        qa: output/hip_matching_inputs_quarter_2024_01_01_qa.csv
+  match_hip_quarter_2024_01_01:
+    run: 'python:v2 python -m osmatching.__main__ --cases output/hip_cases_quarter_2024_01_01_matching.csv.gz
+      --controls output/hip_potential_controls_quarter_2024_01_01_matching.csv.gz
+      --config-file analysis/s2_matching/hip/2024/matching_config_hip_quarter_2024_01_01.json
+
+      '
+    needs:
+    - prepare_hip_matching_inputs_quarter_2024_01_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/matched_cases_hip_quarter_2024_01_01.arrow
+        matched_controls: output/matched_matches_hip_quarter_2024_01_01.arrow
+        matched_combined: output/matched_combined_hip_quarter_2024_01_01.arrow
+        report: output/matching_report_hip_quarter_2024_01_01.txt
+
+  prepare_hip_matched_controls_for_ehrql_quarter_2024_01_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
+      --period quarter_2024_01_01
+
+      '
+    needs:
+    - match_hip_quarter_2024_01_01
+    outputs:
+      highly_sensitive:
+        controls: output/hip_matched_controls_for_ehrql_quarter_2024_01_01.csv.gz
+  generate_hip_matched_control_attributes_quarter_2024_01_01:
+    run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
+      output/hip_matched_control_attributes_quarter_2024_01_01.csv.gz -- --matched_controls_file
+      output/hip_matched_controls_for_ehrql_quarter_2024_01_01.csv.gz
+
+      '
+    needs:
+    - prepare_hip_matched_controls_for_ehrql_quarter_2024_01_01
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matched_control_attributes_quarter_2024_01_01.csv.gz
+  finalise_hip_matches_quarter_2024_01_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
+      --period quarter_2024_01_01
+
+      '
+    needs:
+    - match_hip_quarter_2024_01_01
+    - generate_hip_matched_control_attributes_quarter_2024_01_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/final_matched_cases_hip_quarter_2024_01_01.arrow
+        matched_controls: output/final_matched_controls_hip_quarter_2024_01_01.arrow
+        matched_combined: output/final_matched_combined_hip_quarter_2024_01_01.arrow
+        qa: output/final_hip_matching_quarter_2024_01_01_qa.csv
+
+  generate_hip_matching_attributes_quarter_2024_10_01:
+    run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
+      output/hip_matching_attributes_quarter_2024_10_01.csv.gz -- --anchor_date 2024-10-01
+
+      '
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matching_attributes_quarter_2024_10_01.csv.gz
+  prepare_hip_matching_inputs_quarter_2024_10_01:
+    run: python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
+      --quarter-start 2024-10-01 --reserved-controls-file output/reserved_hip_control_ids_quarter_2024_07_01.arrow
+    needs:
+    - select_hip_index_event
+    - generate_hip_matching_attributes_quarter_2024_10_01
+    - write_reserved_hip_control_ids_quarter_2024_07_01
+    outputs:
+      highly_sensitive:
+        cases: output/hip_cases_quarter_2024_10_01_matching.csv.gz
+        controls: output/hip_potential_controls_quarter_2024_10_01_matching.csv.gz
+        qa: output/hip_matching_inputs_quarter_2024_10_01_qa.csv
+  match_hip_quarter_2024_10_01:
+    run: 'python:v2 python -m osmatching.__main__ --cases output/hip_cases_quarter_2024_10_01_matching.csv.gz
+      --controls output/hip_potential_controls_quarter_2024_10_01_matching.csv.gz
+      --config-file analysis/s2_matching/hip/2024/matching_config_hip_quarter_2024_10_01.json
+
+      '
+    needs:
+    - prepare_hip_matching_inputs_quarter_2024_10_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/matched_cases_hip_quarter_2024_10_01.arrow
+        matched_controls: output/matched_matches_hip_quarter_2024_10_01.arrow
+        matched_combined: output/matched_combined_hip_quarter_2024_10_01.arrow
+      moderately_sensitive:
+        report: output/matching_report_hip_quarter_2024_10_01.txt
+  prepare_hip_matched_controls_for_ehrql_quarter_2024_10_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
+      --period quarter_2024_10_01
+
+      '
+    needs:
+    - match_hip_quarter_2024_10_01
+    outputs:
+      highly_sensitive:
+        controls: output/hip_matched_controls_for_ehrql_quarter_2024_10_01.csv.gz
+  generate_hip_matched_control_attributes_quarter_2024_10_01:
+    run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
+      output/hip_matched_control_attributes_quarter_2024_10_01.csv.gz -- --matched_controls_file
+      output/hip_matched_controls_for_ehrql_quarter_2024_10_01.csv.gz
+
+      '
+    needs:
+    - prepare_hip_matched_controls_for_ehrql_quarter_2024_10_01
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matched_control_attributes_quarter_2024_10_01.csv.gz
+  finalise_hip_matches_quarter_2024_10_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
+      --period quarter_2024_10_01
+
+      '
+    needs:
+    - match_hip_quarter_2024_10_01
+    - generate_hip_matched_control_attributes_quarter_2024_10_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/final_matched_cases_hip_quarter_2024_10_01.arrow
+        matched_controls: output/final_matched_controls_hip_quarter_2024_10_01.arrow
+        matched_combined: output/final_matched_combined_hip_quarter_2024_10_01.arrow
+        qa: output/final_hip_matching_quarter_2024_10_01_qa.csv
+  write_reserved_hip_control_ids_quarter_2024_10_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/write_reserved_control_ids.py
+      --matches output/final_matched_controls_hip_quarter_2024_10_01.arrow --previous
+      output/reserved_hip_control_ids_quarter_2024_07_01.arrow --output output/reserved_hip_control_ids_quarter_2024_10_01.arrow
+
+      '
+    needs:
+    - finalise_hip_matches_quarter_2024_10_01
+    - write_reserved_hip_control_ids_quarter_2024_07_01
+    outputs:
+      highly_sensitive:
+        reserved_controls: output/reserved_hip_control_ids_quarter_2024_10_01.arrow
+  match_hip_quarter_2025_01_01:
+    run: 'python:v2 python -m osmatching.__main__ --cases output/hip_cases_quarter_2025_01_01_matching.csv.gz
+      --controls output/hip_potential_controls_quarter_2025_01_01_matching.csv.gz
+      --config-file analysis/s2_matching/hip/2024/matching_config_hip_quarter_2025_01_01.json
+
+      '
+    needs:
+    - prepare_hip_matching_inputs_quarter_2025_01_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/matched_cases_hip_quarter_2025_01_01.arrow
+        matched_controls: output/matched_matches_hip_quarter_2025_01_01.arrow
+        matched_combined: output/matched_combined_hip_quarter_2025_01_01.arrow
+      moderately_sensitive:
+        report: output/matching_report_hip_quarter_2025_01_01.txt
+  prepare_hip_matched_controls_for_ehrql_quarter_2025_01_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
+      --period quarter_2025_01_01
+
+      '
+    needs:
+    - match_hip_quarter_2025_01_01
+    outputs:
+      highly_sensitive:
+        controls: output/hip_matched_controls_for_ehrql_quarter_2025_01_01.csv.gz
+  generate_hip_matched_control_attributes_quarter_2025_01_01:
+    run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
+      output/hip_matched_control_attributes_quarter_2025_01_01.csv.gz -- --matched_controls_file
+      output/hip_matched_controls_for_ehrql_quarter_2025_01_01.csv.gz
+
+      '
+    needs:
+    - prepare_hip_matched_controls_for_ehrql_quarter_2025_01_01
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matched_control_attributes_quarter_2025_01_01.csv.gz
+  finalise_hip_matches_quarter_2025_01_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
+      --period quarter_2025_01_01
+
+      '
+    needs:
+    - match_hip_quarter_2025_01_01
+    - generate_hip_matched_control_attributes_quarter_2025_01_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/final_matched_cases_hip_quarter_2025_01_01.arrow
+        matched_controls: output/final_matched_controls_hip_quarter_2025_01_01.arrow
+        matched_combined: output/final_matched_combined_hip_quarter_2025_01_01.arrow
+        qa: output/final_hip_matching_quarter_2025_01_01_qa.csv
+  write_reserved_hip_control_ids_quarter_2025_01_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/write_reserved_control_ids.py
+      --matches output/final_matched_controls_hip_quarter_2025_01_01.arrow --previous
+      output/reserved_hip_control_ids_quarter_2024_10_01.arrow --output output/reserved_hip_control_ids_quarter_2025_01_01.arrow
+
+      '
+    needs:
+    - finalise_hip_matches_quarter_2025_01_01
+    - write_reserved_hip_control_ids_quarter_2024_10_01
+    outputs:
+      highly_sensitive:
+        reserved_controls: output/reserved_hip_control_ids_quarter_2025_01_01.arrow
+
+  generate_hip_matching_attributes_quarter_2024_04_01:
+    run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
+      output/hip_matching_attributes_quarter_2024_04_01.csv.gz -- --anchor_date 2024-04-01
+
+      '
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matching_attributes_quarter_2024_04_01.csv.gz
+
+  prepare_hip_matching_inputs_quarter_2024_04_01:
+    run: python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
+      --quarter-start 2024-04-01 --reserved-controls-file output/reserved_hip_control_ids_quarter_2024_01_01.arrow
+    needs:
+    - select_hip_index_event
+    - generate_hip_matching_attributes_quarter_2024_04_01
+    - write_reserved_hip_control_ids_quarter_2024_01_01
+    outputs:
+      highly_sensitive:
+        cases: output/hip_cases_quarter_2024_04_01_matching.csv.gz
+        controls: output/hip_potential_controls_quarter_2024_04_01_matching.csv.gz
+        qa: output/hip_matching_inputs_quarter_2024_04_01_qa.csv
+
+  match_hip_quarter_2024_04_01:
+    run: 'python:v2 python -m osmatching.__main__ --cases output/hip_cases_quarter_2024_04_01_matching.csv.gz
+      --controls output/hip_potential_controls_quarter_2024_04_01_matching.csv.gz
+      --config-file analysis/s2_matching/hip/2024/matching_config_hip_quarter_2024_04_01.json
+
+      '
+    needs:
+    - prepare_hip_matching_inputs_quarter_2024_04_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/matched_cases_hip_quarter_2024_04_01.arrow
+        matched_controls: output/matched_matches_hip_quarter_2024_04_01.arrow
+        matched_combined: output/matched_combined_hip_quarter_2024_04_01.arrow
+        report: output/matching_report_hip_quarter_2024_04_01.txt
+  prepare_hip_matched_controls_for_ehrql_quarter_2024_04_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
+      --period quarter_2024_04_01
+
+      '
+    needs:
+    - match_hip_quarter_2024_04_01
+    outputs:
+      highly_sensitive:
+        controls: output/hip_matched_controls_for_ehrql_quarter_2024_04_01.csv.gz
+  generate_hip_matched_control_attributes_quarter_2024_04_01:
+    run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
+      output/hip_matched_control_attributes_quarter_2024_04_01.csv.gz -- --matched_controls_file
+      output/hip_matched_controls_for_ehrql_quarter_2024_04_01.csv.gz
+
+      '
+    needs:
+    - prepare_hip_matched_controls_for_ehrql_quarter_2024_04_01
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matched_control_attributes_quarter_2024_04_01.csv.gz
+  finalise_hip_matches_quarter_2024_04_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
+      --period quarter_2024_04_01
+
+      '
+    needs:
+    - match_hip_quarter_2024_04_01
+    - generate_hip_matched_control_attributes_quarter_2024_04_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/final_matched_cases_hip_quarter_2024_04_01.arrow
+        matched_controls: output/final_matched_controls_hip_quarter_2024_04_01.arrow
+        matched_combined: output/final_matched_combined_hip_quarter_2024_04_01.arrow
+        qa: output/final_hip_matching_quarter_2024_04_01_qa.csv
+
+  write_reserved_hip_control_ids_quarter_2024_04_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/write_reserved_control_ids.py
+      --matches output/final_matched_controls_hip_quarter_2024_04_01.arrow --previous output/reserved_hip_control_ids_quarter_2024_01_01.arrow
+      --output output/reserved_hip_control_ids_quarter_2024_04_01.arrow
+
+      '
+    needs:
+    - finalise_hip_matches_quarter_2024_04_01
+    - write_reserved_hip_control_ids_quarter_2024_01_01
+    outputs:
+      highly_sensitive:
+        reserved_controls: output/reserved_hip_control_ids_quarter_2024_04_01.arrow
+  generate_hip_matching_attributes_quarter_2024_07_01:
+    run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
+      output/hip_matching_attributes_quarter_2024_07_01.csv.gz -- --anchor_date 2024-07-01
+
+      '
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matching_attributes_quarter_2024_07_01.csv.gz
+  prepare_hip_matching_inputs_quarter_2024_07_01:
+    run: python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
+      --quarter-start 2024-07-01 --reserved-controls-file output/reserved_hip_control_ids_quarter_2024_04_01.arrow
+    needs:
+    - select_hip_index_event
+    - generate_hip_matching_attributes_quarter_2024_07_01
+    - write_reserved_hip_control_ids_quarter_2024_04_01
+    outputs:
+      highly_sensitive:
+        cases: output/hip_cases_quarter_2024_07_01_matching.csv.gz
+        controls: output/hip_potential_controls_quarter_2024_07_01_matching.csv.gz
+        qa: output/hip_matching_inputs_quarter_2024_07_01_qa.csv
+  match_hip_quarter_2024_07_01:
+    run: 'python:v2 python -m osmatching.__main__ --cases output/hip_cases_quarter_2024_07_01_matching.csv.gz
+      --controls output/hip_potential_controls_quarter_2024_07_01_matching.csv.gz
+      --config-file analysis/s2_matching/hip/2024/matching_config_hip_quarter_2024_07_01.json
+
+      '
+    needs:
+    - prepare_hip_matching_inputs_quarter_2024_07_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/matched_cases_hip_quarter_2024_07_01.arrow
+        matched_controls: output/matched_matches_hip_quarter_2024_07_01.arrow
+        matched_combined: output/matched_combined_hip_quarter_2024_07_01.arrow
+      moderately_sensitive:
+        report: output/matching_report_hip_quarter_2024_07_01.txt
+  prepare_hip_matched_controls_for_ehrql_quarter_2024_07_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
+      --period quarter_2024_07_01
+
+      '
+    needs:
+    - match_hip_quarter_2024_07_01
+    outputs:
+      highly_sensitive:
+        controls: output/hip_matched_controls_for_ehrql_quarter_2024_07_01.csv.gz
+  generate_hip_matched_control_attributes_quarter_2024_07_01:
+    run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
+      output/hip_matched_control_attributes_quarter_2024_07_01.csv.gz -- --matched_controls_file
+      output/hip_matched_controls_for_ehrql_quarter_2024_07_01.csv.gz
+
+      '
+    needs:
+    - prepare_hip_matched_controls_for_ehrql_quarter_2024_07_01
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matched_control_attributes_quarter_2024_07_01.csv.gz
+  finalise_hip_matches_quarter_2024_07_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
+      --period quarter_2024_07_01
+
+      '
+    needs:
+    - match_hip_quarter_2024_07_01
+    - generate_hip_matched_control_attributes_quarter_2024_07_01
+    outputs:
+      highly_sensitive:
+        matched_cases: output/final_matched_cases_hip_quarter_2024_07_01.arrow
+        matched_controls: output/final_matched_controls_hip_quarter_2024_07_01.arrow
+        matched_combined: output/final_matched_combined_hip_quarter_2024_07_01.arrow
+        qa: output/final_hip_matching_quarter_2024_07_01_qa.csv
+  write_reserved_hip_control_ids_quarter_2024_07_01:
+    run: 'python:v2 python analysis/s2_matching/hip/2024/write_reserved_control_ids.py
+      --matches output/final_matched_controls_hip_quarter_2024_07_01.arrow --previous
+      output/reserved_hip_control_ids_quarter_2024_04_01.arrow --output output/reserved_hip_control_ids_quarter_2024_07_01.arrow
+
+      '
+    needs:
+    - finalise_hip_matches_quarter_2024_07_01
+    - write_reserved_hip_control_ids_quarter_2024_04_01
+    outputs:
+      highly_sensitive:
+        reserved_controls: output/reserved_hip_control_ids_quarter_2024_07_01.arrow
+
   generate_dataset:
     run: >
       ehrql:v1 generate-dataset
@@ -147,6 +538,28 @@ actions:
       highly_sensitive:
         attributes: output/hip_matching_attributes_2024.csv.gz
 
+  generate_hip_matching_attributes_april_2024:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024
+      --output output/hip_matching_attributes_april_2024.csv.gz
+      -- --anchor_date 2024-04-01
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matching_attributes_april_2024.csv.gz
+
+  generate_hip_matching_attributes_quarter_2025_01_01:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024
+      --output output/hip_matching_attributes_quarter_2025_01_01.csv.gz
+      -- --anchor_date 2025-01-01
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matching_attributes_quarter_2025_01_01.csv.gz
+
   generate_hip_matching_attributes_july_2024:
     run: >
       ehrql:v1 generate-dataset
@@ -157,6 +570,17 @@ actions:
     outputs:
       highly_sensitive:
         attributes: output/hip_matching_attributes_july_2024.csv.gz
+
+  generate_hip_matching_attributes_october_2024:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024
+      --output output/hip_matching_attributes_october_2024.csv.gz
+      -- --anchor_date 2024-10-01
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matching_attributes_october_2024.csv.gz
 
   prepare_hip_matching_inputs_2024:
     run: >
@@ -170,6 +594,22 @@ actions:
         cases: output/hip_cases_2024_matching.csv.gz
         controls: output/hip_potential_controls_2024_matching.csv.gz
         qa: output/hip_matching_inputs_2024_qa.csv
+
+  prepare_hip_matching_inputs_quarter_2025_01_01:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
+      --quarter-start 2025-01-01
+      --reserved-controls-file output/reserved_hip_control_ids_quarter_2024_10_01.arrow
+    needs:
+      - select_hip_index_event
+      - generate_hip_matching_attributes_quarter_2025_01_01
+      - write_reserved_hip_control_ids_quarter_2024_10_01
+    outputs:
+      highly_sensitive:
+        cases: output/hip_cases_quarter_2025_01_01_matching.csv.gz
+        controls: output/hip_potential_controls_quarter_2025_01_01_matching.csv.gz
+        qa: output/hip_matching_inputs_quarter_2025_01_01_qa.csv
 
   # July input preparation uses the first-half matching output to apply
   # the control no-reuse rule across the two periods.
@@ -187,6 +627,66 @@ actions:
         cases: output/hip_cases_july_2024_matching.csv.gz
         controls: output/hip_potential_controls_july_2024_matching.csv.gz
         qa: output/hip_matching_inputs_july_2024_qa.csv
+
+  # Use the 1 April snapshot to shortlist controls for April to June cases.
+  prepare_hip_matching_inputs_april_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
+      --april
+    needs:
+      - select_hip_index_event
+      - generate_hip_matching_attributes_april_2024
+      - write_reserved_hip_control_ids_january_quarter_2024
+    outputs:
+      highly_sensitive:
+        cases: output/hip_cases_april_2024_matching.csv.gz
+        controls: output/hip_potential_controls_april_2024_matching.csv.gz
+        qa: output/hip_matching_inputs_april_2024_qa.csv
+
+  prepare_hip_matching_inputs_july_quarter_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
+      --july-quarter
+    needs:
+      - select_hip_index_event
+      - generate_hip_matching_attributes_july_2024
+      - write_reserved_hip_control_ids_april_2024
+    outputs:
+      highly_sensitive:
+        cases: output/hip_cases_july_quarter_2024_matching.csv.gz
+        controls: output/hip_potential_controls_july_quarter_2024_matching.csv.gz
+        qa: output/hip_matching_inputs_july_quarter_2024_qa.csv
+
+  prepare_hip_matching_inputs_october_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
+      --october
+    needs:
+      - select_hip_index_event
+      - generate_hip_matching_attributes_october_2024
+      - write_reserved_hip_control_ids_july_quarter_2024
+    outputs:
+      highly_sensitive:
+        cases: output/hip_cases_october_2024_matching.csv.gz
+        controls: output/hip_potential_controls_october_2024_matching.csv.gz
+        qa: output/hip_matching_inputs_october_2024_qa.csv
+
+  prepare_hip_matching_inputs_january_quarter_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
+      --january-quarter
+    needs:
+      - select_hip_index_event
+      - generate_hip_matching_attributes_2024
+    outputs:
+      highly_sensitive:
+        cases: output/hip_cases_january_quarter_2024_matching.csv.gz
+        controls: output/hip_potential_controls_january_quarter_2024_matching.csv.gz
+        qa: output/hip_matching_inputs_january_quarter_2024_qa.csv
 
   prepare_hip_matching_inputs_first_half_2024:
     run: >
@@ -239,6 +739,23 @@ actions:
       moderately_sensitive:
         report: output/matching_report_hip_july_2024.txt
 
+  # Match July to September cases using the 1 July snapshot.
+  match_hip_july_quarter_2024:
+    run: >
+      python:v2 python -m osmatching.__main__
+      --cases output/hip_cases_july_quarter_2024_matching.csv.gz
+      --controls output/hip_potential_controls_july_quarter_2024_matching.csv.gz
+      --config-file analysis/s2_matching/hip/2024/matching_config_hip_july_quarter_2024.json
+    needs:
+      - prepare_hip_matching_inputs_july_quarter_2024
+    outputs:
+      highly_sensitive:
+        matched_cases: output/matched_cases_hip_july_quarter_2024.arrow
+        matched_controls: output/matched_matches_hip_july_quarter_2024.arrow
+        matched_combined: output/matched_combined_hip_july_quarter_2024.arrow
+      moderately_sensitive:
+        report: output/matching_report_hip_july_quarter_2024.txt
+
   match_hip_first_half_2024:
     run: >
       python:v2 python -m osmatching.__main__
@@ -254,6 +771,55 @@ actions:
         matched_combined: output/matched_combined_hip_first_half_2024.arrow
       moderately_sensitive:
         report: output/matching_report_hip_first_half_2024.txt
+
+  # Match April to June cases using control attributes from 1 April.
+  match_hip_april_2024:
+    run: >
+      python:v2 python -m osmatching.__main__
+      --cases output/hip_cases_april_2024_matching.csv.gz
+      --controls output/hip_potential_controls_april_2024_matching.csv.gz
+      --config-file analysis/s2_matching/hip/2024/matching_config_hip_april_2024.json
+    needs:
+      - prepare_hip_matching_inputs_april_2024
+    outputs:
+      highly_sensitive:
+        matched_cases: output/matched_cases_hip_april_2024.arrow
+        matched_controls: output/matched_matches_hip_april_2024.arrow
+        matched_combined: output/matched_combined_hip_april_2024.arrow
+      moderately_sensitive:
+        report: output/matching_report_hip_april_2024.txt
+
+  match_hip_october_2024:
+    run: >
+      python:v2 python -m osmatching.__main__
+      --cases output/hip_cases_october_2024_matching.csv.gz
+      --controls output/hip_potential_controls_october_2024_matching.csv.gz
+      --config-file analysis/s2_matching/hip/2024/matching_config_hip_october_2024.json
+    needs:
+      - prepare_hip_matching_inputs_october_2024
+    outputs:
+      highly_sensitive:
+        matched_cases: output/matched_cases_hip_october_2024.arrow
+        matched_controls: output/matched_matches_hip_october_2024.arrow
+        matched_combined: output/matched_combined_hip_october_2024.arrow
+      moderately_sensitive:
+        report: output/matching_report_hip_october_2024.txt
+
+  match_hip_january_quarter_2024:
+    run: >
+      python:v2 python -m osmatching.__main__
+      --cases output/hip_cases_january_quarter_2024_matching.csv.gz
+      --controls output/hip_potential_controls_january_quarter_2024_matching.csv.gz
+      --config-file analysis/s2_matching/hip/2024/matching_config_hip_january_quarter_2024.json
+    needs:
+      - prepare_hip_matching_inputs_january_quarter_2024
+    outputs:
+      highly_sensitive:
+        matched_cases: output/matched_cases_hip_january_quarter_2024.arrow
+        matched_controls: output/matched_matches_hip_january_quarter_2024.arrow
+        matched_combined: output/matched_combined_hip_january_quarter_2024.arrow
+      moderately_sensitive:
+        report: output/matching_report_hip_january_quarter_2024.txt
 
   prepare_hip_matched_controls_for_ehrql_2024:
     run: >
@@ -277,6 +843,106 @@ actions:
     outputs:
       highly_sensitive:
         attributes: output/hip_matched_control_attributes_2024.csv.gz
+
+  # Pass the provisional controls and their inherited fracture dates to ehrQL.
+  prepare_hip_matched_controls_for_ehrql_april_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
+      --period april_2024
+    needs:
+      - match_hip_april_2024
+    outputs:
+      highly_sensitive:
+        controls: output/hip_matched_controls_for_ehrql_april_2024.csv.gz
+
+  prepare_hip_matched_controls_for_ehrql_july_quarter_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
+      --july-quarter
+    needs:
+      - match_hip_july_quarter_2024
+    outputs:
+      highly_sensitive:
+        controls: output/hip_matched_controls_for_ehrql_july_quarter_2024.csv.gz
+
+  prepare_hip_matched_controls_for_ehrql_october_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
+      --october
+    needs:
+      - match_hip_october_2024
+    outputs:
+      highly_sensitive:
+        controls: output/hip_matched_controls_for_ehrql_october_2024.csv.gz
+
+  # Pass the provisional controls and their inherited fracture dates to ehrQL.
+  prepare_hip_matched_controls_for_ehrql_january_quarter_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
+      --january-quarter
+    needs:
+      - match_hip_january_quarter_2024
+    outputs:
+      highly_sensitive:
+        controls: output/hip_matched_controls_for_ehrql_january_quarter_2024.csv.gz
+
+  # Recheck each provisional control on their matched case's fracture date.
+  generate_hip_matched_control_attributes_april_2024:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024
+      --output output/hip_matched_control_attributes_april_2024.csv.gz
+      -- --matched_controls_file output/hip_matched_controls_for_ehrql_april_2024.csv.gz
+    needs:
+      - prepare_hip_matched_controls_for_ehrql_april_2024
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matched_control_attributes_april_2024.csv.gz
+
+  generate_hip_matched_control_attributes_july_quarter_2024:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024
+      --output output/hip_matched_control_attributes_july_quarter_2024.csv.gz
+      -- --matched_controls_file output/hip_matched_controls_for_ehrql_july_quarter_2024.csv.gz
+    needs:
+      - prepare_hip_matched_controls_for_ehrql_july_quarter_2024
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matched_control_attributes_july_quarter_2024.csv.gz
+
+  generate_hip_matched_control_attributes_october_2024:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024
+      --output output/hip_matched_control_attributes_october_2024.csv.gz
+      -- --matched_controls_file output/hip_matched_controls_for_ehrql_october_2024.csv.gz
+    needs:
+      - prepare_hip_matched_controls_for_ehrql_october_2024
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matched_control_attributes_october_2024.csv.gz
+
+# Recheck each provisional control on their matched case's fracture date.
+  generate_hip_matched_control_attributes_january_quarter_2024:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
+      --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024
+      --output output/hip_matched_control_attributes_january_quarter_2024.csv.gz
+      -- --matched_controls_file output/hip_matched_controls_for_ehrql_january_quarter_2024.csv.gz
+    needs:
+      - prepare_hip_matched_controls_for_ehrql_january_quarter_2024
+    outputs:
+      highly_sensitive:
+        attributes: output/hip_matched_control_attributes_january_quarter_2024.csv.gz
 
   prepare_hip_matched_controls_for_ehrql_july_2024:
     run: >
@@ -355,6 +1021,66 @@ actions:
         matched_combined: output/final_matched_combined_hip_july_2024.arrow
         qa: output/final_hip_matching_july_2024_qa.csv
 
+  finalise_hip_matches_april_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
+      --period april_2024
+    needs:
+      - match_hip_april_2024
+      - generate_hip_matched_control_attributes_april_2024
+    outputs:
+      highly_sensitive:
+        matched_cases: output/final_matched_cases_hip_april_2024.arrow
+        matched_controls: output/final_matched_controls_hip_april_2024.arrow
+        matched_combined: output/final_matched_combined_hip_april_2024.arrow
+        qa: output/final_hip_matching_april_2024_qa.csv
+
+  finalise_hip_matches_july_quarter_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
+      --july-quarter
+    needs:
+      - match_hip_july_quarter_2024
+      - generate_hip_matched_control_attributes_july_quarter_2024
+    outputs:
+      highly_sensitive:
+        matched_cases: output/final_matched_cases_hip_july_quarter_2024.arrow
+        matched_controls: output/final_matched_controls_hip_july_quarter_2024.arrow
+        matched_combined: output/final_matched_combined_hip_july_quarter_2024.arrow
+        qa: output/final_hip_matching_july_quarter_2024_qa.csv
+
+  finalise_hip_matches_october_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
+      --october
+    needs:
+      - match_hip_october_2024
+      - generate_hip_matched_control_attributes_october_2024
+    outputs:
+      highly_sensitive:
+        matched_cases: output/final_matched_cases_hip_october_2024.arrow
+        matched_controls: output/final_matched_controls_hip_october_2024.arrow
+        matched_combined: output/final_matched_combined_hip_october_2024.arrow
+        qa: output/final_hip_matching_october_2024_qa.csv
+
+  finalise_hip_matches_january_quarter_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
+      --january-quarter
+    needs:
+      - match_hip_january_quarter_2024
+      - generate_hip_matched_control_attributes_january_quarter_2024
+    outputs:
+      highly_sensitive:
+        matched_cases: output/final_matched_cases_hip_january_quarter_2024.arrow
+        matched_controls: output/final_matched_controls_hip_january_quarter_2024.arrow
+        matched_combined: output/final_matched_combined_hip_january_quarter_2024.arrow
+        qa: output/final_hip_matching_january_quarter_2024_qa.csv
+
   finalise_hip_matches_first_half_2024:
     run: >
       python:v2 python
@@ -394,3 +1120,88 @@ actions:
     outputs:
       moderately_sensitive:
         comparison: output/hip_matching_anchor_comparison_2024_sdc.csv
+
+  write_reserved_hip_control_ids_january_quarter_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/write_reserved_control_ids.py
+      --matches output/final_matched_controls_hip_january_quarter_2024.arrow
+      --output output/reserved_hip_control_ids_january_quarter_2024.arrow
+    needs:
+      - finalise_hip_matches_january_quarter_2024
+    outputs:
+      highly_sensitive:
+        reserved_controls: output/reserved_hip_control_ids_january_quarter_2024.arrow
+
+  write_reserved_hip_control_ids_april_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/write_reserved_control_ids.py
+      --matches output/final_matched_controls_hip_april_2024.arrow
+      --previous output/reserved_hip_control_ids_january_quarter_2024.arrow
+      --output output/reserved_hip_control_ids_april_2024.arrow
+    needs:
+      - finalise_hip_matches_april_2024
+      - write_reserved_hip_control_ids_january_quarter_2024
+    outputs:
+      highly_sensitive:
+        reserved_controls: output/reserved_hip_control_ids_april_2024.arrow
+
+  write_reserved_hip_control_ids_july_quarter_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/write_reserved_control_ids.py
+      --matches output/final_matched_controls_hip_july_quarter_2024.arrow
+      --previous output/reserved_hip_control_ids_april_2024.arrow
+      --output output/reserved_hip_control_ids_july_quarter_2024.arrow
+    needs:
+      - finalise_hip_matches_july_quarter_2024
+      - write_reserved_hip_control_ids_april_2024
+    outputs:
+      highly_sensitive:
+        reserved_controls: output/reserved_hip_control_ids_july_quarter_2024.arrow
+
+  write_reserved_hip_control_ids_october_2024:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/write_reserved_control_ids.py
+      --matches output/final_matched_controls_hip_october_2024.arrow
+      --previous output/reserved_hip_control_ids_july_quarter_2024.arrow
+      --output output/reserved_hip_control_ids_october_2024.arrow
+    needs:
+      - finalise_hip_matches_october_2024
+      - write_reserved_hip_control_ids_july_quarter_2024
+    outputs:
+      highly_sensitive:
+        reserved_controls: output/reserved_hip_control_ids_october_2024.arrow
+
+  write_reserved_hip_control_ids_quarter_2024_01_01:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/write_reserved_control_ids.py
+      --matches output/final_matched_controls_hip_quarter_2024_01_01.arrow
+      --output output/reserved_hip_control_ids_quarter_2024_01_01.arrow
+    needs:
+      - finalise_hip_matches_quarter_2024_01_01
+    outputs:
+      highly_sensitive:
+        reserved_controls: output/reserved_hip_control_ids_quarter_2024_01_01.arrow
+
+  qa_hip_pilot_index_date_spread:
+    run: python:v2 python analysis/s2_matching/hip/2024/check_hip_pilot_index_date_spread.py
+    needs:
+      - select_hip_index_event
+      - prepare_hip_matching_inputs_quarter_2024_01_01
+      - match_hip_quarter_2024_01_01
+      - finalise_hip_matches_quarter_2024_01_01
+      - prepare_hip_matching_inputs_quarter_2024_04_01
+      - match_hip_quarter_2024_04_01
+      - finalise_hip_matches_quarter_2024_04_01
+    outputs:
+      highly_sensitive:
+        by_month: output/hip_pilot_retention_by_month.csv
+        by_snapshot_gap: output/hip_pilot_retention_by_snapshot_gap.csv
+        by_registration_duration: output/hip_pilot_retention_by_registration_duration.csv
+      moderately_sensitive:
+        matching_stages_by_month_sdc: output/hip_pilot_matching_stages_by_month_sdc.csv
+        control_failures_sdc: output/hip_pilot_control_failures_sdc.csv

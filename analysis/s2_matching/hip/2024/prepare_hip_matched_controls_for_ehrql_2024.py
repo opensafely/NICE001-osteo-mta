@@ -17,13 +17,28 @@ import pandas as pd
 parser = ArgumentParser()
 window = parser.add_mutually_exclusive_group()
 window.add_argument("--july", action="store_true")
+window.add_argument("--april", action="store_true")
+window.add_argument("--july-quarter", action="store_true")
 window.add_argument("--first-half", action="store_true")
+window.add_argument("--october", action="store_true")
+window.add_argument("--january-quarter", action="store_true")
+window.add_argument("--period")
 args = parser.parse_args()
 
 if args.first_half:
     period = "first_half_2024"
 elif args.july:
     period = "july_2024"
+elif args.april:
+    period = "april_2024"
+elif args.july_quarter:
+    period = "july_quarter_2024"
+elif args.october:
+    period = "october_2024"
+elif args.january_quarter:
+    period = "january_quarter_2024"
+elif args.period:
+    period = args.period
 else:
     period = "2024"
 
