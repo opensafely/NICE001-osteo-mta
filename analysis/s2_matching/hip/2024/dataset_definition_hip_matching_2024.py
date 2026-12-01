@@ -8,7 +8,7 @@ control on the fracture date of their matched case.
 The six-month registration and hip fracture history flags in this extract
 are for QA counts. Final eligibility is checked on the case's fracture date.
 """
-
+from datetime import date
 from ehrql import case, codelist_from_csv, create_dataset, get_parameter, when
 from ehrql.tables.tpp import (
     addresses,
@@ -18,12 +18,20 @@ from ehrql.tables.tpp import (
     practice_registrations,
 )
 
-
 ANCHOR_DATE = get_parameter("anchor_date", default="2024-01-01")
-FRACTURE_WINDOW_START = {
-    "2024-01-01": "2023-07-01",
-    "2024-07-01": "2024-01-01",
-}[ANCHOR_DATE]
+anchor_date = date.fromisoformat(ANCHOR_DATE)
+if anchor_date.day != 1 or anchor_date.month not in (1, 4, 7, 10):
+    raise ValueError("The snapshot date must be the first day of a calendar quarter")
+
+# Quarter starts are always on day 1, so six months earlier is also on day 1.
+if anchor_date.month <= 6:
+    lookback_year = anchor_date.year - 1
+    lookback_month = anchor_date.month + 6
+else:
+    lookback_year = anchor_date.year
+    lookback_month = anchor_date.month - 6
+
+FRACTURE_WINDOW_START = date(lookback_year, lookback_month, 1).isoformat()
 
 dataset = create_dataset()
 

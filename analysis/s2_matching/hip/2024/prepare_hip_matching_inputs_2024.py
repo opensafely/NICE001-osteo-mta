@@ -11,26 +11,63 @@ We then check registration and fracture history on that date.
 from argparse import ArgumentParser
 from pathlib import Path
 
+from calendar import monthrange
+from datetime import date
+
 import pandas as pd
 
 
 parser = ArgumentParser()
 window = parser.add_mutually_exclusive_group()
 window.add_argument("--july", action="store_true")
+window.add_argument("--april", action="store_true")
+window.add_argument("--july-quarter", action="store_true")
 window.add_argument("--first-half", action="store_true")
+window.add_argument("--october", action="store_true")
+window.add_argument("--january-quarter", action="store_true")
+window.add_argument("--quarter-start", type=date.fromisoformat)
+parser.add_argument("--reserved-controls-file")
 args = parser.parse_args()
 
-if args.july:
+if args.april:
+    period = "april_2024"
+    case_start, case_end = "2024-04-01", "2024-06-30"
+    snapshot_period = "april_2024"
+elif args.july_quarter:
+    period = "july_quarter_2024"
+    case_start, case_end = "2024-07-01", "2024-09-30"
+    snapshot_period = "july_2024"
+elif args.july:
     period = "july_2024"
     case_start, case_end = "2024-07-01", "2024-12-31"
+    snapshot_period = "july_2024"
 elif args.first_half:
     period = "first_half_2024"
     case_start, case_end = "2024-01-01", "2024-06-30"
+    snapshot_period = "2024"
+elif args.october:
+    period = "october_2024"
+    case_start, case_end = "2024-10-01", "2024-12-31"
+    snapshot_period = "october_2024"
+elif args.january_quarter:
+    period = "january_quarter_2024"
+    case_start, case_end = "2024-01-01", "2024-03-31"
+    snapshot_period = "2024"
+elif args.quarter_start:
+    start = args.quarter_start
+    if start.day != 1 or start.month not in (1, 4, 7, 10):
+        parser.error("--quarter-start must be 1 January, April, July or October")
+
+    end_month = start.month + 2
+    end_day = monthrange(start.year, end_month)[1]
+    case_start = start.isoformat()
+    case_end = date(start.year, end_month, end_day).isoformat()
+    period = f"quarter_{case_start.replace('-', '_')}"
+    snapshot_period = period
 else:
     period = "2024"
     case_start, case_end = "2024-01-01", "2024-12-31"
-
-snapshot_period = "july_2024" if args.july else "2024"
+    snapshot_period = "2024"
 
 SELECTED_CASES_FILE = Path("output/selected_hip_index_cases.csv")
 ATTRIBUTES_FILE = Path(f"output/hip_matching_attributes_{snapshot_period}.csv.gz")
@@ -52,8 +89,33 @@ def as_boolean(series):
     )
 
 
-selected_cases = pd.read_csv(SELECTED_CASES_FILE)
-attributes = pd.read_csv(ATTRIBUTES_FILE)
+# Read the case fields needed for matching and the date used to select the quarter.
+selected_cases = pd.read_csv(
+    SELECTED_CASES_FILE,
+    usecols=[
+        "patient_id",
+        "index_date",
+        "fracture_type",
+        "age_at_index",
+        "sex",
+        "practice_at_index",
+        "care_home_at_index",
+    ],
+)
+
+# The two eligibility flags are used for snapshot QA counts.
+attributes = pd.read_csv(
+    ATTRIBUTES_FILE,
+    usecols=[
+        "patient_id",
+        "age",
+        "sex",
+        "practice",
+        "care_home",
+        "has_6m_registration_at_anchor",
+        "no_hip_fracture_6m_anchor",
+    ],
+)
 
 selected_cases["index_date"] = pd.to_datetime(
     selected_cases["index_date"],
@@ -109,13 +171,31 @@ cases = cases.loc[complete_case_attributes].copy()
 
 controls = attributes.copy()
 
-if args.july:
-    first_half_controls = pd.read_feather(
-        "output/matched_matches_hip_first_half_2024.arrow",
-        columns=["patient_id"],
-    )
+# Exclude controls provisionally selected in earlier periods.
+previous_control_files = []
+if args.reserved_controls_file:
+    previous_control_files = [args.reserved_controls_file]
+elif args.april:
+    previous_control_files = [
+        "output/reserved_hip_control_ids_january_quarter_2024.arrow"
+    ]
+elif args.july_quarter:
+    previous_control_files = [
+        "output/reserved_hip_control_ids_april_2024.arrow"
+    ]
+elif args.october:
+    previous_control_files = [
+        "output/reserved_hip_control_ids_july_quarter_2024.arrow"
+    ]
+elif args.july:
+    previous_control_files = [
+        "output/matched_matches_hip_first_half_2024.arrow"
+    ]
+
+for control_file in previous_control_files:
+    previous_controls = pd.read_feather(control_file, columns=["patient_id"])
     controls = controls.loc[
-        ~controls["patient_id"].isin(first_half_controls["patient_id"])
+        ~controls["patient_id"].isin(previous_controls["patient_id"])
     ].copy()
 
 controls["age"] = pd.to_numeric(

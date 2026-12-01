@@ -369,6 +369,10 @@ def match(
         if match_config.generate_match_index_date:
             matches.loc[matched_rows, match_config.index_date_variable] = index_date
 
+    # An empty case input skips the matching loop, so it has no match counts yet.
+    if cases.empty:
+        cases["match_counts"] = 0
+
     ## Drop unmatched cases/matches
     matched_cases = cases.loc[
         cases["match_counts"] >= match_config.min_matches_per_case
@@ -400,9 +404,11 @@ def match(
     write_output_file(
         matched_matches, match_config.output_path / f"matched_matches{file_suffix_ext}"
     )
-    combined = pd.concat(
-        [df for df in [matched_cases, matched_matches] if not df.empty]
-    )
+    matched_tables = [matched_cases, matched_matches]
+    nonempty_tables = [table for table in matched_tables if not table.empty]
+    # If nothing matched, keep the columns from both tables in the empty output.
+    combined = pd.concat(nonempty_tables or matched_tables)
+
     write_output_file(
         combined, match_config.output_path / f"matched_combined{file_suffix_ext}"
     )
