@@ -1,5 +1,7 @@
 # Matching process, data structures and planned implementation
 
+> **Historical guide.** The annual and half-year action names below describe the earlier pilot. For the active quarterly pipeline, follow the date-stamped actions in `project.yaml` from snapshot extraction through final control reservation.
+
 **Project:** NICE osteoporosis MTA
 
 **Repository:** `opensafely/NICE001-osteo-mta`

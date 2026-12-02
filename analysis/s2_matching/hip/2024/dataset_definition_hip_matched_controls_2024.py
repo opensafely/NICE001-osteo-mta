@@ -63,6 +63,7 @@ registration_at_index = practice_registrations.for_patient_on(
 
 address_at_index = addresses.for_patient_on(index_date)
 
+# A missing address leaves care-home status unset for the final check.
 care_home_status_at_index = case(
     when(
         address_at_index.exists_for_patient()

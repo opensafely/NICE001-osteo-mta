@@ -156,6 +156,7 @@ cases["practice"] = pd.to_numeric(
     errors="coerce",
 ).astype("Int64")
 
+# Each of these four attributes is required before a case can enter matching.
 complete_case_attributes = cases[
     ["age", "sex", "practice", "care_home"]
 ].notna().all(axis=1)
@@ -171,7 +172,8 @@ cases = cases.loc[complete_case_attributes].copy()
 
 controls = attributes.copy()
 
-# Exclude controls provisionally selected in earlier periods.
+# The quarterly actions pass the cumulative list of final controls. The
+# older July option reads the first-half provisional output.
 previous_control_files = []
 if args.reserved_controls_file:
     previous_control_files = [args.reserved_controls_file]

@@ -1,8 +1,8 @@
-"""Preview generated hip matching actions for two known dummy quarters."""
+"""Preview date-stamped hip matching actions and configs for new quarters."""
 
 import argparse
-from email import parser
 import json
+import re
 from pathlib import Path
 from datetime import date
 
@@ -10,8 +10,9 @@ import yaml
 
 
 MATCHING_DIR = Path("analysis/s2_matching/hip/2024")
-APRIL = "april_2024"
-JANUARY = "january_quarter_2024"
+TEMPLATE_PERIOD = "quarter_2024_04_01"
+TEMPLATE_PREVIOUS = "quarter_2024_01_01"
+TEMPLATE_START = "2024-04-01"
 
 ACTION_PREFIXES = (
     "generate_hip_matching_attributes",
@@ -35,7 +36,7 @@ def main():
 
     project = yaml.safe_load(Path("project.yaml").read_text())
     base_config = json.loads(
-        (MATCHING_DIR / f"matching_config_hip_{APRIL}.json").read_text()
+        (MATCHING_DIR / f"matching_config_hip_{TEMPLATE_PERIOD}.json").read_text()
     )
     args.preview_dir.mkdir(parents=True, exist_ok=True)
 
@@ -52,40 +53,34 @@ def main():
         start = quarter_start.isoformat()
         period = f"quarter_{start.replace('-', '_')}"
 
+        replacements = {
+            TEMPLATE_PERIOD: period,
+            TEMPLATE_PREVIOUS: previous_period or TEMPLATE_PREVIOUS,
+            TEMPLATE_START: start,
+        }
+        pattern = re.compile("|".join(map(re.escape, replacements)))
         for prefix in ACTION_PREFIXES:
-            template = project["actions"][f"{prefix}_{APRIL}"]
+            template = project["actions"][f"{prefix}_{TEMPLATE_PERIOD}"]
 
-            # Replace the current quarter and the prior reservation file
-            # in command arguments, dependencies and output declarations.
+            # Substitute in one pass because a generated period can also be
+            # one of the template periods.
             action = json.loads(
-                json.dumps(template)
-                .replace(APRIL, period)
-                .replace(JANUARY, previous_period or JANUARY)
-                .replace("--anchor_date 2024-04-01", f"--anchor_date {start}")
+                pattern.sub(
+                    lambda match: replacements[match.group()],
+                    json.dumps(template),
+                )
             )
 
-            if prefix == "prepare_hip_matching_inputs":
-                action["run"] = action["run"].replace(
-                    "--april", f"--quarter-start {start}"
-                ).rstrip()
-
-                if previous_period:
-                    action["run"] += (
-                        " --reserved-controls-file "
-                        f"output/reserved_hip_control_ids_{previous_period}.arrow"
-                    )
-
             if not previous_period:
-                # The first quarter starts its own list of final controls.
-                if prefix in (
-                    "prepare_hip_matching_inputs",
-                    "write_reserved_hip_control_ids",
-                ):
-                    action["needs"].remove(f"write_reserved_hip_control_ids_{JANUARY}")
-
-                if prefix == "write_reserved_hip_control_ids":
+                # The first quarter has no earlier reservations to read.
+                previous_option = {
+                    "prepare_hip_matching_inputs": "--reserved-controls-file",
+                    "write_reserved_hip_control_ids": "--previous",
+                }.get(prefix)
+                if previous_option:
+                    action["needs"].remove(f"write_reserved_hip_control_ids_{TEMPLATE_PREVIOUS}")
                     action["run"] = action["run"].replace(
-                        f"--previous output/reserved_hip_control_ids_{JANUARY}.arrow",
+                        f"{previous_option} output/reserved_hip_control_ids_{TEMPLATE_PREVIOUS}.arrow",
                         "",
                     )
 

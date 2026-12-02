@@ -92,9 +92,10 @@ care_home_status_at_anchor = case(
     otherwise="not_care_home",
 )
 
+# Require an active registration and address to construct the snapshot pool.
 dataset.define_population(
     patients.exists_for_patient()
-    # Include patients who may turn 18 during 2024. Exact age is checked
+    # Include patients who may turn 18 before the case date. Exact age is checked
     # later using the inherited case index date.
     & (age_at_anchor >= 17)
     & patients.sex.is_not_null()

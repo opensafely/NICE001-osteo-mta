@@ -1,4 +1,4 @@
-"""Carry forward the IDs of provisionally selected controls."""
+"""Build the cumulative list of final controls for the next quarter."""
 
 from argparse import ArgumentParser
 
@@ -12,7 +12,7 @@ def main():
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
 
-    # Use the matcher output so selections are reserved before eligibility rechecks.
+    # The quarterly action passes the final controls after fracture-date rechecks.
     current = pd.read_feather(args.matches, columns=["patient_id"])
     reserved = current
 
@@ -20,6 +20,7 @@ def main():
         previous = pd.read_feather(args.previous, columns=["patient_id"])
         reserved = pd.concat([previous, current], ignore_index=True)
 
+    # Store each patient once and sort IDs to keep the file reproducible.
     reserved.drop_duplicates().sort_values("patient_id").reset_index(
         drop=True
     ).to_feather(args.output)

@@ -75,6 +75,7 @@ if self_matches.any():
         f"Found {self_matches.sum()} provisional self-match(es)"
     )
 
+# The matcher already assigned each control the case’s fracture date.
 matched_controls["index_date"] = pd.to_datetime(
     matched_controls["index_date"],
     errors="coerce",
@@ -85,6 +86,7 @@ if matched_controls["index_date"].isna().any():
         "Matched controls contain a missing or invalid index date"
     )
 
+# The ehrQL input requires one row per control patient.
 if matched_controls["patient_id"].duplicated().any():
     raise ValueError(
         "A control patient appears in more than one matched set"
