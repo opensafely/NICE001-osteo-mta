@@ -1205,6 +1205,24 @@ actions:
       moderately_sensitive:
         matching_stages_by_month_sdc: output/hip_pilot_matching_stages_by_month_sdc.csv
         control_failures_sdc: output/hip_pilot_control_failures_sdc.csv
+
+  qa_hip_pilot_matching_by_case_group:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/check_hip_pilot_index_date_spread.py
+      --by-case-group
+    needs:
+      - select_hip_index_event
+      - prepare_hip_matching_inputs_quarter_2024_01_01
+      - match_hip_quarter_2024_01_01
+      - finalise_hip_matches_quarter_2024_01_01
+      - prepare_hip_matching_inputs_quarter_2024_04_01
+      - match_hip_quarter_2024_04_01
+      - finalise_hip_matches_quarter_2024_04_01
+    outputs:
+      moderately_sensitive:
+        matching_by_case_group: output/hip_2024_jan_jun_matching_by_case_group.csv
+
   prepare_hip_pilot_final_matching_qa:
     run: >
       python:v2 python
