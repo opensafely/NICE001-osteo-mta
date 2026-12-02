@@ -25,6 +25,7 @@ quarters = [
     ("quarter_2024_01_01", "2024-01-01", "2024-04-01"),
     ("quarter_2024_04_01", "2024-04-01", "2024-07-01"),
 ]
+# Start from all selected cases to capture losses before provisional matching.
 case_tables = []
 
 for period, start, end in quarters:
@@ -51,6 +52,7 @@ for period, start, end in quarters:
         output / f"final_matched_controls_hip_{period}.arrow",
         columns=["set_id"],
     )
+    # The case ID is the set ID carried by each final control.
     controls_per_case = final_controls["set_id"].value_counts()
 
     if set(controls_per_case.index) != set(final["patient_id"]):

@@ -21,6 +21,7 @@ for period in periods:
 first, second = quarterly
 if set(first.index) != set(second.index):
     raise ValueError("Quarterly QA files contain different metrics")
+# Align by metric and pool both quarters before applying disclosure control.
 pooled = first + second.reindex(first.index)
 
 

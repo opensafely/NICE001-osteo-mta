@@ -105,6 +105,8 @@ exact = exact.rename(
     columns={"index_date": "exact_index_date"}
 )
 
+# Join the recheck to the provisional pair and keep rows with missing results
+# so the failed checks are counted in QA.
 controls = controls.merge(
     exact,
     on=["patient_id", "set_id"],
@@ -149,6 +151,7 @@ controls["case_practice"] = as_integer(
     controls["case_practice"]
 )
 
+# Require the case, matcher and ehrQL recheck dates to agree.
 controls["passes_index_date_check"] = (
     controls["index_date"].eq(
         controls["exact_index_date"]
@@ -214,6 +217,7 @@ eligible_controls = controls.loc[
     controls["passes_all_exact_date_checks"]
 ].copy()
 
+# One passing control is enough to keep a case in the final cohort.
 final_match_counts = (
     eligible_controls
     .groupby("set_id")
@@ -289,6 +293,7 @@ final_controls.reset_index(drop=True).to_feather(
 )
 final_combined.to_feather(FINAL_COMBINED_FILE)
 
+# Eligibility checks can overlap, so a pair can contribute to several counts.
 qa_metrics = {
     "provisional_matched_cases": len(cases),
     "provisional_matched_controls": len(controls),
