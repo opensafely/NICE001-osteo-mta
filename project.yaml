@@ -1205,3 +1205,13 @@ actions:
       moderately_sensitive:
         matching_stages_by_month_sdc: output/hip_pilot_matching_stages_by_month_sdc.csv
         control_failures_sdc: output/hip_pilot_control_failures_sdc.csv
+  prepare_hip_pilot_final_matching_qa:
+    run: >
+      python:v2 python
+      analysis/s2_matching/hip/2024/prepare_hip_pilot_final_matching_qa.py
+    needs:
+      - finalise_hip_matches_quarter_2024_01_01
+      - finalise_hip_matches_quarter_2024_04_01
+    outputs:
+      moderately_sensitive:
+        qa: output/hip_2024_jan_jun_quarterly_summary.csv
