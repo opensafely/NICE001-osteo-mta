@@ -1,14 +1,23 @@
 """Summarise case retention by fracture date for the 2024 hip pilot."""
 
+from argparse import ArgumentParser
 from pathlib import Path
 
 import pandas as pd
 
 
+parser = ArgumentParser()
+parser.add_argument("--by-case-group", action="store_true")
+args = parser.parse_args()
+
 output = Path("output")
+selected_columns = ["patient_id", "index_date", "registration_days_at_index"]
+if args.by_case_group:
+    selected_columns.extend(["age_at_index", "care_home_at_index"])
+
 selected = pd.read_csv(
     output / "selected_hip_index_cases.csv",
-    usecols=["patient_id", "index_date", "registration_days_at_index"],
+    usecols=selected_columns,
     parse_dates=["index_date"],
 )
 
@@ -64,6 +73,72 @@ for period, start, end in quarters:
     case_tables.append(cases)
 
 cases = pd.concat(case_tables, ignore_index=True)
+
+
+def summarise_case_group(group_name, groups):
+    entered = cases["entered_matching"]
+    provisional = cases["got_provisional_control"]
+    final = cases["got_final_control"]
+
+    outcomes = pd.DataFrame(
+        {
+            "selected_cases": 1,
+            "zero_final_controls": ~final,
+            "one_to_three_final_controls": final & ~cases["cases_with_4_final_controls"],
+            "four_final_controls": cases["cases_with_4_final_controls"],
+            "missing_matching_attributes": ~entered,
+            "no_provisional_match": entered & ~provisional,
+            "lost_all_at_recheck": provisional & ~final,
+        },
+        index=cases.index,
+    )
+    counts = outcomes.groupby(groups.rename("group"), observed=True).sum()
+    primary = ["zero_final_controls", "one_to_three_final_controls", "four_final_controls"]
+    reasons = ["missing_matching_attributes", "no_provisional_match", "lost_all_at_recheck"]
+
+    # Suppress sibling cells together so published totals cannot reveal a
+    # single suppressed count within either breakdown.
+    small = counts.gt(0) & counts.le(7)
+    suppress_group = small["selected_cases"]
+    suppress_primary = suppress_group | small[primary].any(axis=1)
+    suppress_reasons = suppress_primary | small[reasons].any(axis=1)
+
+    rounded = ((counts + 2) // 5) * 5
+    reported = rounded.astype(str)
+    reported.loc[suppress_group, "selected_cases"] = "[REDACTED]"
+    reported.loc[suppress_primary, primary] = "[REDACTED]"
+    reported.loc[suppress_reasons, reasons] = "[REDACTED]"
+
+    denominator = rounded["selected_cases"].where(~suppress_primary & rounded["selected_cases"].gt(0))
+    for column in primary:
+        reported[f"pct_{column}"] = (100 * rounded[column] / denominator).round(1)
+
+    reported = reported.reset_index()
+    reported.insert(0, "characteristic", group_name)
+    return reported
+
+
+if args.by_case_group:
+    if cases["patient_id"].duplicated().any():
+        raise ValueError("Expected one selected hip fracture per patient in the pilot")
+
+    age_band = pd.cut(
+        pd.to_numeric(cases["age_at_index"], errors="raise"),
+        bins=[float("-inf"), 75, 85, float("inf")],
+        labels=["Under 75", "75–84", "85+"],
+        right=False,
+    ).cat.add_categories(["Missing"]).fillna("Missing")
+    care_home = cases["care_home_at_index"].astype("string").str.strip()
+    care_home = care_home.replace("", pd.NA).fillna("Missing")
+
+    pd.concat(
+        [
+            summarise_case_group("Age at fracture", age_band),
+            summarise_case_group("Care-home status at fracture", care_home),
+        ],
+        ignore_index=True,
+    ).to_csv(output / "hip_2024_jan_jun_matching_by_case_group.csv", index=False)
+    raise SystemExit(0)
 
 registration_bands = ["Under 365 days", "365–729 days", "730+ days"]
 cases["registration_duration"] = pd.cut(
