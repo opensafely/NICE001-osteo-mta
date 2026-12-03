@@ -41,25 +41,11 @@ dummy_dataset[[var]] <- as.Date(ifelse(
 # going to create a categorical variable for age in line with the planned stratification
 # one big category 18-50, then 10 year chunks from 50 to 100
 
-#to edit and tidy up
-
-# Calculate age at study date
-df$age <- as.integer(
-  format(df$study_date, "%Y")
-) - as.integer(
-  format(df$dob, "%Y")
-)
-
-# Correct age if birthday had not yet occurred that year
-birthday_this_year <- as.Date(
-  paste0(format(df$study_date, "%Y"), "-", format(df$dob, "%m-%d"))
-)
-
-df$age <- df$age - (df$study_date < birthday_this_year)
+dummy_dataset$age <- as.numeric(dummy_dataset$index_date - dummy_dataset$dob)
 
 # Create age-group factor
-df$age_group <- cut(
-  df$age,
+dummy_dataset$age_group <- cut(
+  dummy_dataset$age,
   breaks = c(18, 50, 60, 70, 80, 90, 100),
   right = FALSE,
   labels = c(
@@ -72,12 +58,8 @@ df$age_group <- cut(
   )
 )
 
-
-
-
 # exporting dataset
 
-dummy_dataset_v2 <- dummy_dataset
+dummy_dataset_v3 <- dummy_dataset
 
-# Aggregated only: event_type, max_episodes, counts of people. No patient_id.
-write.csv(dummy_dataset_v2, "output/dummy_dataset_v2.csv", row.names=TRUE)
+write.csv(dummy_dataset_v3, "output/dummy_dataset_v3.csv", row.names=TRUE)
