@@ -22,7 +22,7 @@ def registration(start_date):
 test_data = {
     # Hospital-only eligible wrist fracture.
     1: {
-        "patients": patient(date(1980, 1, 1)),
+        "patients": patient(date(1960, 1, 1)),
         "practice_registrations": registration(date(2010, 1, 1)),
         "apcs": [
             {
@@ -47,7 +47,7 @@ test_data = {
 
     # GP-only eligible wrist fracture.
     2: {
-        "patients": patient(date(1975, 1, 1)),
+        "patients": patient(date(1965, 1, 1)),
         "practice_registrations": registration(date(2010, 1, 1)),
         "apcs": [],
         "clinical_events": [
@@ -109,7 +109,7 @@ test_data = {
 
     # The January GP fracture makes the April hospital candidate ineligible.
     4: {
-        "patients": patient(date(1990, 1, 1)),
+        "patients": patient(date(1960, 1, 1)),
         "practice_registrations": registration(date(2010, 1, 1)),
         "apcs": [
             {
@@ -136,9 +136,9 @@ test_data = {
         },
     },
 
-    # Under 18 at the candidate date.
+    # An admission at age 49 does not enter the candidate population.
     5: {
-        "patients": patient(date(2007, 1, 1)),
+        "patients": patient(date(1975, 1, 1)),
         "practice_registrations": registration(date(2010, 1, 1)),
         "apcs": [
             {
@@ -148,19 +148,12 @@ test_data = {
             },
         ],
         "clinical_events": [],
-        "expected_in_population": True,
-        "expected_columns": {
-            "candidate_wrist_hospital_1_age": 17,
-            "candidate_wrist_hospital_1_age_eligible": False,
-            "candidate_wrist_hospital_1_has_6m_registration": True,
-            "candidate_wrist_hospital_1_passes_6m_rule": True,
-            "candidate_wrist_hospital_1_is_eligible_index": False,
-        },
+        "expected_in_population": False,
     },
 
     # Less than six months of registration.
     6: {
-        "patients": patient(date(1980, 1, 1)),
+        "patients": patient(date(1960, 1, 1)),
         "practice_registrations": registration(date(2024, 1, 1)),
         "apcs": [
             {
@@ -179,9 +172,9 @@ test_data = {
         },
     },
 
-    # Exactly 18 with exactly six months of registration.
+    # Exactly 50 with exactly six months of registration.
     7: {
-        "patients": patient(date(2006, 6, 1)),
+        "patients": patient(date(1974, 6, 1)),
         "practice_registrations": registration(date(2023, 12, 1)),
         "apcs": [],
         "clinical_events": [
@@ -192,7 +185,7 @@ test_data = {
         ],
         "expected_in_population": True,
         "expected_columns": {
-            "candidate_wrist_gp_1_age": 18,
+            "candidate_wrist_gp_1_age": 50,
             "candidate_wrist_gp_1_age_eligible": True,
             "candidate_wrist_gp_1_has_6m_registration": True,
             "candidate_wrist_gp_1_passes_6m_rule": True,
@@ -202,7 +195,7 @@ test_data = {
 
     # Sixteen unique hospital candidate dates trigger hospital overflow.
     8: {
-        "patients": patient(date(1980, 1, 1)),
+        "patients": patient(date(1960, 1, 1)),
         "practice_registrations": registration(date(2010, 1, 1)),
         "apcs": [
             {
@@ -229,7 +222,7 @@ test_data = {
 
     # Sixteen unique GP candidate dates trigger GP overflow.
     9: {
-        "patients": patient(date(1980, 1, 1)),
+        "patients": patient(date(1960, 1, 1)),
         "practice_registrations": registration(date(2010, 1, 1)),
         "apcs": [],
         "clinical_events": [
@@ -255,7 +248,7 @@ test_data = {
 
     # Unrelated records do not place the patient in the wrist population.
     10: {
-        "patients": patient(date(1980, 1, 1)),
+        "patients": patient(date(1960, 1, 1)),
         "practice_registrations": registration(date(2010, 1, 1)),
         "apcs": [
             {
@@ -310,7 +303,7 @@ registration_scenarios = {
 
 for patient_id, (registrations, expected_eligible) in registration_scenarios.items():
     test_data[patient_id] = {
-        "patients": {"date_of_birth": date(1980, 1, 1)},
+        "patients": {"date_of_birth": date(1960, 1, 1)},
         "practice_registrations": registrations,
         # Record the fracture in both sources to exercise both paths.
         "apcs": [

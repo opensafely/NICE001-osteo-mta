@@ -16,6 +16,8 @@ from ehrql.tables.tpp import (
     practice_registrations,
 )
 
+MIN_CASE_AGE = 50
+
 dataset = create_dataset()
 
 hip_fracture_icd_codes = codelist_from_csv(
@@ -65,8 +67,10 @@ hip_admissions = apcs.where(
 # The study dates and COVID exclusions apply to index candidates.
 # Earlier hip fractures can still count towards the lookback.
 
+# Apply the case age cutoff before counting or enumerating candidate dates.
 candidate_hip_admissions = hip_admissions.where(
     apcs.admission_date.is_on_or_between("2019-03-01", "2026-01-31")
+    & (patients.age_on(apcs.admission_date) >= MIN_CASE_AGE)
     & ~apcs.admission_date.is_on_or_between("2020-03-23", "2020-05-30")
     & ~apcs.admission_date.is_on_or_between("2020-09-07", "2021-04-24")
     & ~apcs.admission_date.is_on_or_between("2021-05-28", "2021-12-14")
@@ -142,7 +146,7 @@ for candidate_number in range(1, MAX_CANDIDATE_DATES + 1):
 
     age_eligible = (
         candidate_date.is_not_null()
-        & (age_at_candidate_date >= 18)
+        & (age_at_candidate_date >= MIN_CASE_AGE)
     )
 
     # The GP registration active on the candidate date

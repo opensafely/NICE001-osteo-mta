@@ -7,7 +7,7 @@ test_data = {
     # A GP hip-fracture event occurs two months before the candidate admission.
     1: {    
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -47,7 +47,7 @@ test_data = {
     # One GP event is too old and the other occurs after the admission.
     2: {        
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -92,7 +92,7 @@ test_data = {
     # but it should still count in the six-month lookback.
     3: {        
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -133,7 +133,7 @@ test_data = {
     # The second candidate occurs after a six-month fracture-free interval.
     4: {
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -185,7 +185,7 @@ test_data = {
     # also be identified.
     5: {
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -236,7 +236,7 @@ test_data = {
     # candidate is included in the lookback, so the later candidate fails.
     6: {
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -281,7 +281,7 @@ test_data = {
     # columns and set the overflow flag.
     7: {
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -387,7 +387,7 @@ test_data = {
     # is not a prior event, so the candidate passes the six-month rule.
     8: {        
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -428,7 +428,7 @@ test_data = {
     # admission after the study end do not place the patient in the population.
     9: {
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -453,11 +453,11 @@ test_data = {
         "expected_in_population": False,
     },
 
-    # The patient is under 18 at the first candidate date but is 18 at the
-    # second candidate date. Both candidates pass the six-month rule.
+    # The first admission is at age 49. The later admission is at age 50
+    # and becomes the first candidate.
     10: {
         "patients": {
-            "date_of_birth": date(2006, 9, 1),
+            "date_of_birth": date(1974, 9, 1),
         },
         "practice_registrations": [
             {
@@ -481,19 +481,13 @@ test_data = {
         "clinical_events": [],
         "expected_in_population": True,
         "expected_columns": {
-            "candidate_hip_date_1": date(2024, 6, 1),
+            "candidate_hip_date_1": date(2025, 6, 1),
             "candidate_hip_passes_6m_rule_1": True,
-            "candidate_hip_age_1": 17,
-            "candidate_hip_age_eligible_1": False,
+            "candidate_hip_age_1": 50,
+            "candidate_hip_age_eligible_1": True,
             "candidate_hip_has_6m_registration_1": True,
-            "candidate_hip_is_eligible_index_1": False,
-
-            "candidate_hip_date_2": date(2025, 6, 1),
-            "candidate_hip_passes_6m_rule_2": True,
-            "candidate_hip_age_2": 18,
-            "candidate_hip_age_eligible_2": True,
-            "candidate_hip_has_6m_registration_2": True,
-            "candidate_hip_is_eligible_index_2": True,
+            "candidate_hip_is_eligible_index_1": True,
+            "candidate_hip_date_2": None,
 
             "has_more_than_15_candidate_hip_dates": False,
         },
@@ -503,7 +497,7 @@ test_data = {
     # candidate date but sufficient registration at the second candidate date.
     11: {
         "patients": {
-            "date_of_birth": date(1980, 1, 1),
+            "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
             {
@@ -544,11 +538,11 @@ test_data = {
         },
     },
 
-    # A patient who is exactly 18 and has exactly six months of continuous
+    # A patient who is exactly 50 and has exactly six months of continuous
     # registration on the candidate date meets both eligibility criteria.
     12: {
         "patients": {
-            "date_of_birth": date(2006, 6, 1),
+            "date_of_birth": date(1974, 6, 1),
             "sex": "male",
         },
         "practice_registrations": [
@@ -578,7 +572,7 @@ test_data = {
         "expected_columns": {
             "candidate_hip_date_1": date(2024, 6, 1),
             "candidate_hip_passes_6m_rule_1": True,
-            "candidate_hip_age_1": 18,
+            "candidate_hip_age_1": 50,
             "sex": "male",
             "candidate_hip_practice_1": 100,
             "candidate_hip_care_home_1": "not_care_home",
