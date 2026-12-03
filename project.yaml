@@ -1,8 +1,17 @@
 version: '5.0'
 
 actions:
-  generate_dataset:
-    run: ehrql:v1 generate-dataset analysis/dataset_definition.py --output output/dataset.csv.gz
+
+ 0_column_descs:
+    run: r:v3 analysis/0_column_descs.R
+    needs: 
+    outputs:
+      moderately_sensitive:
+        descriptives: output/summary.csv
+
+ 1_data_preparation:
+    run: r:v3 analysis/1_data_preparation.R
+    needs: 
     outputs:
       highly_sensitive:
-        dataset: output/dataset.csv.gz
+        descriptives: output/dummy_dataset_v2.csv        
