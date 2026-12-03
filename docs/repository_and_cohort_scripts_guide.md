@@ -89,7 +89,7 @@ The current code implements:
 
 - candidate dates from 1 March 2019 to 31 January 2026;
 - exclusion of specified COVID-wave index-date periods;
-- age at least 18 on the candidate date;
+- age at least 50 on the candidate date, applied before candidate dates are enumerated;
 - six months' continuous GP registration spanning the candidate date;
 - no same-type fracture in the preceding six calendar months;
 - hospital and GP records used for the six-month fracture-history check;
