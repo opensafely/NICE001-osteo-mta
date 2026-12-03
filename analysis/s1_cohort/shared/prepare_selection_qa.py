@@ -43,7 +43,37 @@ def disclosure_control(value):
 
 qa = pd.read_csv(input_file)
 
+selected = pd.read_csv(
+    f"output/selected_{fracture_type}_index_cases.csv",
+    usecols=["age_at_index"],
+)
+ages = pd.to_numeric(selected["age_at_index"], errors="raise")
+if not (ages.ge(50) & ages.mod(1).eq(0)).all():
+    raise ValueError(f"{fracture_type}: selected cases must have a recorded age of 50 or over")
+
+selected_metric = f"selected_{fracture_type}_index_cases"
+selected_total = qa.loc[qa["metric"].eq(selected_metric), "value"]
+if len(selected_total) != 1 or selected_total.iloc[0] != len(selected):
+    raise ValueError(f"{fracture_type}: selected case count disagrees with selection QA")
+
+age_counts = pd.cut(
+    ages,
+    bins=[50, 65, 75, 85, float("inf")],
+    labels=["50_to_64", "65_to_74", "75_to_84", "85_plus"],
+    right=False,
+).value_counts(sort=False)
+
+age_qa = age_counts.rename_axis("metric").reset_index(name="value")
+age_qa["metric"] = "selected_cases_age_" + age_qa["metric"].astype("string")
+age_qa["value"] = age_qa["value"].apply(disclosure_control)
+if age_counts.between(1, 7).sum() == 1:
+    # Protect a single small band from subtraction from the selected total.
+    other_bands = age_counts[age_counts.gt(7)]
+    if not other_bands.empty:
+        age_qa.loc[age_counts.index.get_loc(other_bands.idxmin()), "value"] = "[REDACTED]"
+
 qa["value"] = qa["value"].apply(disclosure_control)
+qa = pd.concat([qa, age_qa], ignore_index=True)
 qa["disclosure_control"] = (
     "Counts <=7 redacted; remaining counts rounded to nearest 5"
 )
