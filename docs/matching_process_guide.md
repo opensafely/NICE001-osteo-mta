@@ -13,14 +13,19 @@ The pipeline starts with one selected fracture per case within each fracture typ
 | `codelists/` and `local_codelists/` | Clinical code lists used by the extracts. |
 | `docs/` and `output/` | Review guides live in `docs/`. The pipeline writes its results to `output/`. |
 
-## Where to review the code
+## Matching steps (jobs in yaml)
 
-| Step | Main file | What it does |
+The job names below are shortened. In `project.yaml`, `<type>` is the fracture type and each job name ends with its quarter.
+
+| Job name | What it means | Where to look |
 | --- | --- | --- |
-| Build the control pool | [Snapshot extract](../analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py) and [input preparation](../analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py) | Uses the shared quarter-start snapshot and the quarter’s cases. Removes controls already used in earlier quarters for that fracture type. |
-| Match cases and controls | [Matching settings](../analysis/s2_matching/hip/matching_config_hip.template.json) | Selects up to four provisional controls per case, using sex, GP practice, care-home status and age within three years. |
-| Recheck on the index date | [Index-date extract](../analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py) and [final checks](../analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py) | Rechecks the match and the control’s eligibility on the case’s fracture date. Keeps cases with at least one eligible control. |
-| Carry forward used controls | [Control reservation script](../analysis/s2_matching/hip/2024/write_reserved_control_ids.py) | Adds only final controls to the list used by the next included quarter. |
+| `generate_matching_attributes` | **Build the shared control snapshot.** Extracts details on potential controls at the start of the quarter. All four fracture types start from this file. | [Snapshot extract](../analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py) |
+| `prepare_<type>_matching_inputs` | **Get the cases and controls ready to match.** Takes the quarter’s cases and the shared snapshot, removes controls already used for this fracture type, and writes two files for the matcher. | [Input preparation](../analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py) |
+| `match_<type>` | **Pick provisional controls.** Finds up to four controls per case using sex, GP practice, care-home status and age within three years. | [Matcher](../osmatching/osmatching.py) and [matching settings](../analysis/s2_matching/hip/matching_config_hip.template.json) |
+| `prepare_<type>_matched_controls_for_ehrql` | **Make the list for the recheck.** Gives ehrQL each provisional control’s ID, matched set ID and the date of their case’s fracture. | [Recheck input preparation](../analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py) |
+| `generate_<type>_matched_control_attributes` | **Look up the controls again on the case date.** Gets the details needed to check the match, GP registration and recent fracture history on that date. | [Index-date extract](../analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py) |
+| `finalise_<type>_matches` | **Keep the matches that pass.** Applies the index-date checks and keeps each case that still has at least one eligible control. | [Final checks](../analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py) |
+| `write_reserved_<type>_control_ids` | **Save the list of used controls.** Carries final control IDs forward so they cannot be used again for this fracture type. | [Control reservation script](../analysis/s2_matching/hip/2024/write_reserved_control_ids.py) |
 
 The [quarterly template](../analysis/s2_matching/hip/hip_matching_quarter.template.yaml) defines the steps once. [`scripts/create_project.R`](../scripts/create_project.R) fills in the dates and writes the actions into [`project.yaml`](../project.yaml), which OpenSAFELY runs.
 
