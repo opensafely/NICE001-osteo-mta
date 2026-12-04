@@ -121,7 +121,24 @@ main <- function() {
   )), indent = 2), "\n", fixed = TRUE)[[1]]
   blocks[[length(blocks) + 1L]] <- c("", "  # Combine final matches for analysis", combine_block[-1])
 
-  all_actions <- c(base$actions, actions, list(combine_matched_cohort = combine_action))
+  # Stage the input-preparation and finalisation QA counts alongside the combined table.
+  prepare_actions <- sub("^finalise_(.*)_matches_", "prepare_\\1_matching_inputs_", finalise_actions)
+  qa_action <- list(
+    run = "r:v2 analysis/s2_matching/shared/prepare_full_period_matching_qa.R",
+    needs = c("combine_matched_cohort", prepare_actions, finalise_actions),
+    outputs = list(moderately_sensitive = list(
+      matching_summary = "output/full_period_matching_summary_sdc.csv"
+    ))
+  )
+  qa_block <- strsplit(yaml::as.yaml(list(actions = list(
+    prepare_full_period_matching_qa = qa_action
+  )), indent = 2), "\n", fixed = TRUE)[[1]]
+  blocks[[length(blocks) + 1L]] <- c("", "  # Summarise full-period matching for Airlock", qa_block[-1])
+
+  all_actions <- c(base$actions, actions, list(
+    combine_matched_cohort = combine_action,
+    prepare_full_period_matching_qa = qa_action
+  ))
   if (anyDuplicated(names(all_actions))) {
     stop("Generated actions duplicate existing action names.", call. = FALSE)
   }

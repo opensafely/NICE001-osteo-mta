@@ -104,6 +104,19 @@ actions:
       moderately_sensitive:
         selection_qa: output/selected_vertebral_index_cases_qa_sdc.csv
 
+  generate_vertebral_overflow_qa_inputs:
+    run: ehrql:v1 generate-dataset analysis/s1_cohort/vertebral/dataset_definition_vertebral_overflow_qa.py --output output/vertebral_overflow_qa_inputs.csv.gz
+    outputs:
+      highly_sensitive:
+        overflow_inputs: output/vertebral_overflow_qa_inputs.csv.gz
+
+  prepare_vertebral_overflow_qa:
+    run: r:v2 analysis/s1_cohort/vertebral/prepare_vertebral_overflow_qa.R
+    needs: [generate_vertebral_overflow_qa_inputs]
+    outputs:
+      moderately_sensitive:
+        overflow_qa: output/vertebral_overflow_qa_sdc.csv
+
   generate_prox_humerus_candidates:
     run: ehrql:v1 generate-dataset analysis/s1_cohort/prox_humerus/dataset_definition_prox_humerus.py --test-data-file analysis/s1_cohort/prox_humerus/test_dataset_definition_prox_humerus.py --output output/prox_humerus_candidates.csv.gz
     outputs:
@@ -6981,6 +6994,223 @@ actions:
     outputs:
       highly_sensitive:
         matched_cohort: output/combined_matched_cohort.arrow
+
+  # Summarise full-period matching for Airlock
+  prepare_full_period_matching_qa:
+    run: r:v2 analysis/s2_matching/shared/prepare_full_period_matching_qa.R
+    needs:
+    - combine_matched_cohort
+    - prepare_hip_matching_inputs_quarter_2019_01_01
+    - prepare_hip_matching_inputs_quarter_2019_04_01
+    - prepare_hip_matching_inputs_quarter_2019_07_01
+    - prepare_hip_matching_inputs_quarter_2019_10_01
+    - prepare_hip_matching_inputs_quarter_2020_01_01
+    - prepare_hip_matching_inputs_quarter_2020_04_01
+    - prepare_hip_matching_inputs_quarter_2020_07_01
+    - prepare_hip_matching_inputs_quarter_2021_04_01
+    - prepare_hip_matching_inputs_quarter_2021_10_01
+    - prepare_hip_matching_inputs_quarter_2022_01_01
+    - prepare_hip_matching_inputs_quarter_2022_04_01
+    - prepare_hip_matching_inputs_quarter_2022_07_01
+    - prepare_hip_matching_inputs_quarter_2022_10_01
+    - prepare_hip_matching_inputs_quarter_2023_01_01
+    - prepare_hip_matching_inputs_quarter_2023_04_01
+    - prepare_hip_matching_inputs_quarter_2023_07_01
+    - prepare_hip_matching_inputs_quarter_2023_10_01
+    - prepare_hip_matching_inputs_quarter_2024_01_01
+    - prepare_hip_matching_inputs_quarter_2024_04_01
+    - prepare_hip_matching_inputs_quarter_2024_07_01
+    - prepare_hip_matching_inputs_quarter_2024_10_01
+    - prepare_hip_matching_inputs_quarter_2025_01_01
+    - prepare_hip_matching_inputs_quarter_2025_04_01
+    - prepare_hip_matching_inputs_quarter_2025_07_01
+    - prepare_hip_matching_inputs_quarter_2025_10_01
+    - prepare_hip_matching_inputs_quarter_2026_01_01
+    - prepare_wrist_matching_inputs_quarter_2019_01_01
+    - prepare_wrist_matching_inputs_quarter_2019_04_01
+    - prepare_wrist_matching_inputs_quarter_2019_07_01
+    - prepare_wrist_matching_inputs_quarter_2019_10_01
+    - prepare_wrist_matching_inputs_quarter_2020_01_01
+    - prepare_wrist_matching_inputs_quarter_2020_04_01
+    - prepare_wrist_matching_inputs_quarter_2020_07_01
+    - prepare_wrist_matching_inputs_quarter_2021_04_01
+    - prepare_wrist_matching_inputs_quarter_2021_10_01
+    - prepare_wrist_matching_inputs_quarter_2022_01_01
+    - prepare_wrist_matching_inputs_quarter_2022_04_01
+    - prepare_wrist_matching_inputs_quarter_2022_07_01
+    - prepare_wrist_matching_inputs_quarter_2022_10_01
+    - prepare_wrist_matching_inputs_quarter_2023_01_01
+    - prepare_wrist_matching_inputs_quarter_2023_04_01
+    - prepare_wrist_matching_inputs_quarter_2023_07_01
+    - prepare_wrist_matching_inputs_quarter_2023_10_01
+    - prepare_wrist_matching_inputs_quarter_2024_01_01
+    - prepare_wrist_matching_inputs_quarter_2024_04_01
+    - prepare_wrist_matching_inputs_quarter_2024_07_01
+    - prepare_wrist_matching_inputs_quarter_2024_10_01
+    - prepare_wrist_matching_inputs_quarter_2025_01_01
+    - prepare_wrist_matching_inputs_quarter_2025_04_01
+    - prepare_wrist_matching_inputs_quarter_2025_07_01
+    - prepare_wrist_matching_inputs_quarter_2025_10_01
+    - prepare_wrist_matching_inputs_quarter_2026_01_01
+    - prepare_vertebral_matching_inputs_quarter_2019_01_01
+    - prepare_vertebral_matching_inputs_quarter_2019_04_01
+    - prepare_vertebral_matching_inputs_quarter_2019_07_01
+    - prepare_vertebral_matching_inputs_quarter_2019_10_01
+    - prepare_vertebral_matching_inputs_quarter_2020_01_01
+    - prepare_vertebral_matching_inputs_quarter_2020_04_01
+    - prepare_vertebral_matching_inputs_quarter_2020_07_01
+    - prepare_vertebral_matching_inputs_quarter_2021_04_01
+    - prepare_vertebral_matching_inputs_quarter_2021_10_01
+    - prepare_vertebral_matching_inputs_quarter_2022_01_01
+    - prepare_vertebral_matching_inputs_quarter_2022_04_01
+    - prepare_vertebral_matching_inputs_quarter_2022_07_01
+    - prepare_vertebral_matching_inputs_quarter_2022_10_01
+    - prepare_vertebral_matching_inputs_quarter_2023_01_01
+    - prepare_vertebral_matching_inputs_quarter_2023_04_01
+    - prepare_vertebral_matching_inputs_quarter_2023_07_01
+    - prepare_vertebral_matching_inputs_quarter_2023_10_01
+    - prepare_vertebral_matching_inputs_quarter_2024_01_01
+    - prepare_vertebral_matching_inputs_quarter_2024_04_01
+    - prepare_vertebral_matching_inputs_quarter_2024_07_01
+    - prepare_vertebral_matching_inputs_quarter_2024_10_01
+    - prepare_vertebral_matching_inputs_quarter_2025_01_01
+    - prepare_vertebral_matching_inputs_quarter_2025_04_01
+    - prepare_vertebral_matching_inputs_quarter_2025_07_01
+    - prepare_vertebral_matching_inputs_quarter_2025_10_01
+    - prepare_vertebral_matching_inputs_quarter_2026_01_01
+    - prepare_prox_humerus_matching_inputs_quarter_2019_01_01
+    - prepare_prox_humerus_matching_inputs_quarter_2019_04_01
+    - prepare_prox_humerus_matching_inputs_quarter_2019_07_01
+    - prepare_prox_humerus_matching_inputs_quarter_2019_10_01
+    - prepare_prox_humerus_matching_inputs_quarter_2020_01_01
+    - prepare_prox_humerus_matching_inputs_quarter_2020_04_01
+    - prepare_prox_humerus_matching_inputs_quarter_2020_07_01
+    - prepare_prox_humerus_matching_inputs_quarter_2021_04_01
+    - prepare_prox_humerus_matching_inputs_quarter_2021_10_01
+    - prepare_prox_humerus_matching_inputs_quarter_2022_01_01
+    - prepare_prox_humerus_matching_inputs_quarter_2022_04_01
+    - prepare_prox_humerus_matching_inputs_quarter_2022_07_01
+    - prepare_prox_humerus_matching_inputs_quarter_2022_10_01
+    - prepare_prox_humerus_matching_inputs_quarter_2023_01_01
+    - prepare_prox_humerus_matching_inputs_quarter_2023_04_01
+    - prepare_prox_humerus_matching_inputs_quarter_2023_07_01
+    - prepare_prox_humerus_matching_inputs_quarter_2023_10_01
+    - prepare_prox_humerus_matching_inputs_quarter_2024_01_01
+    - prepare_prox_humerus_matching_inputs_quarter_2024_04_01
+    - prepare_prox_humerus_matching_inputs_quarter_2024_07_01
+    - prepare_prox_humerus_matching_inputs_quarter_2024_10_01
+    - prepare_prox_humerus_matching_inputs_quarter_2025_01_01
+    - prepare_prox_humerus_matching_inputs_quarter_2025_04_01
+    - prepare_prox_humerus_matching_inputs_quarter_2025_07_01
+    - prepare_prox_humerus_matching_inputs_quarter_2025_10_01
+    - prepare_prox_humerus_matching_inputs_quarter_2026_01_01
+    - finalise_hip_matches_quarter_2019_01_01
+    - finalise_hip_matches_quarter_2019_04_01
+    - finalise_hip_matches_quarter_2019_07_01
+    - finalise_hip_matches_quarter_2019_10_01
+    - finalise_hip_matches_quarter_2020_01_01
+    - finalise_hip_matches_quarter_2020_04_01
+    - finalise_hip_matches_quarter_2020_07_01
+    - finalise_hip_matches_quarter_2021_04_01
+    - finalise_hip_matches_quarter_2021_10_01
+    - finalise_hip_matches_quarter_2022_01_01
+    - finalise_hip_matches_quarter_2022_04_01
+    - finalise_hip_matches_quarter_2022_07_01
+    - finalise_hip_matches_quarter_2022_10_01
+    - finalise_hip_matches_quarter_2023_01_01
+    - finalise_hip_matches_quarter_2023_04_01
+    - finalise_hip_matches_quarter_2023_07_01
+    - finalise_hip_matches_quarter_2023_10_01
+    - finalise_hip_matches_quarter_2024_01_01
+    - finalise_hip_matches_quarter_2024_04_01
+    - finalise_hip_matches_quarter_2024_07_01
+    - finalise_hip_matches_quarter_2024_10_01
+    - finalise_hip_matches_quarter_2025_01_01
+    - finalise_hip_matches_quarter_2025_04_01
+    - finalise_hip_matches_quarter_2025_07_01
+    - finalise_hip_matches_quarter_2025_10_01
+    - finalise_hip_matches_quarter_2026_01_01
+    - finalise_wrist_matches_quarter_2019_01_01
+    - finalise_wrist_matches_quarter_2019_04_01
+    - finalise_wrist_matches_quarter_2019_07_01
+    - finalise_wrist_matches_quarter_2019_10_01
+    - finalise_wrist_matches_quarter_2020_01_01
+    - finalise_wrist_matches_quarter_2020_04_01
+    - finalise_wrist_matches_quarter_2020_07_01
+    - finalise_wrist_matches_quarter_2021_04_01
+    - finalise_wrist_matches_quarter_2021_10_01
+    - finalise_wrist_matches_quarter_2022_01_01
+    - finalise_wrist_matches_quarter_2022_04_01
+    - finalise_wrist_matches_quarter_2022_07_01
+    - finalise_wrist_matches_quarter_2022_10_01
+    - finalise_wrist_matches_quarter_2023_01_01
+    - finalise_wrist_matches_quarter_2023_04_01
+    - finalise_wrist_matches_quarter_2023_07_01
+    - finalise_wrist_matches_quarter_2023_10_01
+    - finalise_wrist_matches_quarter_2024_01_01
+    - finalise_wrist_matches_quarter_2024_04_01
+    - finalise_wrist_matches_quarter_2024_07_01
+    - finalise_wrist_matches_quarter_2024_10_01
+    - finalise_wrist_matches_quarter_2025_01_01
+    - finalise_wrist_matches_quarter_2025_04_01
+    - finalise_wrist_matches_quarter_2025_07_01
+    - finalise_wrist_matches_quarter_2025_10_01
+    - finalise_wrist_matches_quarter_2026_01_01
+    - finalise_vertebral_matches_quarter_2019_01_01
+    - finalise_vertebral_matches_quarter_2019_04_01
+    - finalise_vertebral_matches_quarter_2019_07_01
+    - finalise_vertebral_matches_quarter_2019_10_01
+    - finalise_vertebral_matches_quarter_2020_01_01
+    - finalise_vertebral_matches_quarter_2020_04_01
+    - finalise_vertebral_matches_quarter_2020_07_01
+    - finalise_vertebral_matches_quarter_2021_04_01
+    - finalise_vertebral_matches_quarter_2021_10_01
+    - finalise_vertebral_matches_quarter_2022_01_01
+    - finalise_vertebral_matches_quarter_2022_04_01
+    - finalise_vertebral_matches_quarter_2022_07_01
+    - finalise_vertebral_matches_quarter_2022_10_01
+    - finalise_vertebral_matches_quarter_2023_01_01
+    - finalise_vertebral_matches_quarter_2023_04_01
+    - finalise_vertebral_matches_quarter_2023_07_01
+    - finalise_vertebral_matches_quarter_2023_10_01
+    - finalise_vertebral_matches_quarter_2024_01_01
+    - finalise_vertebral_matches_quarter_2024_04_01
+    - finalise_vertebral_matches_quarter_2024_07_01
+    - finalise_vertebral_matches_quarter_2024_10_01
+    - finalise_vertebral_matches_quarter_2025_01_01
+    - finalise_vertebral_matches_quarter_2025_04_01
+    - finalise_vertebral_matches_quarter_2025_07_01
+    - finalise_vertebral_matches_quarter_2025_10_01
+    - finalise_vertebral_matches_quarter_2026_01_01
+    - finalise_prox_humerus_matches_quarter_2019_01_01
+    - finalise_prox_humerus_matches_quarter_2019_04_01
+    - finalise_prox_humerus_matches_quarter_2019_07_01
+    - finalise_prox_humerus_matches_quarter_2019_10_01
+    - finalise_prox_humerus_matches_quarter_2020_01_01
+    - finalise_prox_humerus_matches_quarter_2020_04_01
+    - finalise_prox_humerus_matches_quarter_2020_07_01
+    - finalise_prox_humerus_matches_quarter_2021_04_01
+    - finalise_prox_humerus_matches_quarter_2021_10_01
+    - finalise_prox_humerus_matches_quarter_2022_01_01
+    - finalise_prox_humerus_matches_quarter_2022_04_01
+    - finalise_prox_humerus_matches_quarter_2022_07_01
+    - finalise_prox_humerus_matches_quarter_2022_10_01
+    - finalise_prox_humerus_matches_quarter_2023_01_01
+    - finalise_prox_humerus_matches_quarter_2023_04_01
+    - finalise_prox_humerus_matches_quarter_2023_07_01
+    - finalise_prox_humerus_matches_quarter_2023_10_01
+    - finalise_prox_humerus_matches_quarter_2024_01_01
+    - finalise_prox_humerus_matches_quarter_2024_04_01
+    - finalise_prox_humerus_matches_quarter_2024_07_01
+    - finalise_prox_humerus_matches_quarter_2024_10_01
+    - finalise_prox_humerus_matches_quarter_2025_01_01
+    - finalise_prox_humerus_matches_quarter_2025_04_01
+    - finalise_prox_humerus_matches_quarter_2025_07_01
+    - finalise_prox_humerus_matches_quarter_2025_10_01
+    - finalise_prox_humerus_matches_quarter_2026_01_01
+    outputs:
+      moderately_sensitive:
+        matching_summary: output/full_period_matching_summary_sdc.csv
 
   # END generated quarterly matching actions
 
