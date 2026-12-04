@@ -6870,6 +6870,118 @@ actions:
       highly_sensitive:
         reserved_controls: output/reserved_prox_humerus_control_ids_quarter_2026_01_01.arrow
 
+  # Combine final matches for analysis
+  combine_matched_cohort:
+    run: r:v2 analysis/s2_matching/shared/combine_matched_cohort.R
+    needs:
+    - finalise_hip_matches_quarter_2019_01_01
+    - finalise_hip_matches_quarter_2019_04_01
+    - finalise_hip_matches_quarter_2019_07_01
+    - finalise_hip_matches_quarter_2019_10_01
+    - finalise_hip_matches_quarter_2020_01_01
+    - finalise_hip_matches_quarter_2020_04_01
+    - finalise_hip_matches_quarter_2020_07_01
+    - finalise_hip_matches_quarter_2021_04_01
+    - finalise_hip_matches_quarter_2021_10_01
+    - finalise_hip_matches_quarter_2022_01_01
+    - finalise_hip_matches_quarter_2022_04_01
+    - finalise_hip_matches_quarter_2022_07_01
+    - finalise_hip_matches_quarter_2022_10_01
+    - finalise_hip_matches_quarter_2023_01_01
+    - finalise_hip_matches_quarter_2023_04_01
+    - finalise_hip_matches_quarter_2023_07_01
+    - finalise_hip_matches_quarter_2023_10_01
+    - finalise_hip_matches_quarter_2024_01_01
+    - finalise_hip_matches_quarter_2024_04_01
+    - finalise_hip_matches_quarter_2024_07_01
+    - finalise_hip_matches_quarter_2024_10_01
+    - finalise_hip_matches_quarter_2025_01_01
+    - finalise_hip_matches_quarter_2025_04_01
+    - finalise_hip_matches_quarter_2025_07_01
+    - finalise_hip_matches_quarter_2025_10_01
+    - finalise_hip_matches_quarter_2026_01_01
+    - finalise_wrist_matches_quarter_2019_01_01
+    - finalise_wrist_matches_quarter_2019_04_01
+    - finalise_wrist_matches_quarter_2019_07_01
+    - finalise_wrist_matches_quarter_2019_10_01
+    - finalise_wrist_matches_quarter_2020_01_01
+    - finalise_wrist_matches_quarter_2020_04_01
+    - finalise_wrist_matches_quarter_2020_07_01
+    - finalise_wrist_matches_quarter_2021_04_01
+    - finalise_wrist_matches_quarter_2021_10_01
+    - finalise_wrist_matches_quarter_2022_01_01
+    - finalise_wrist_matches_quarter_2022_04_01
+    - finalise_wrist_matches_quarter_2022_07_01
+    - finalise_wrist_matches_quarter_2022_10_01
+    - finalise_wrist_matches_quarter_2023_01_01
+    - finalise_wrist_matches_quarter_2023_04_01
+    - finalise_wrist_matches_quarter_2023_07_01
+    - finalise_wrist_matches_quarter_2023_10_01
+    - finalise_wrist_matches_quarter_2024_01_01
+    - finalise_wrist_matches_quarter_2024_04_01
+    - finalise_wrist_matches_quarter_2024_07_01
+    - finalise_wrist_matches_quarter_2024_10_01
+    - finalise_wrist_matches_quarter_2025_01_01
+    - finalise_wrist_matches_quarter_2025_04_01
+    - finalise_wrist_matches_quarter_2025_07_01
+    - finalise_wrist_matches_quarter_2025_10_01
+    - finalise_wrist_matches_quarter_2026_01_01
+    - finalise_vertebral_matches_quarter_2019_01_01
+    - finalise_vertebral_matches_quarter_2019_04_01
+    - finalise_vertebral_matches_quarter_2019_07_01
+    - finalise_vertebral_matches_quarter_2019_10_01
+    - finalise_vertebral_matches_quarter_2020_01_01
+    - finalise_vertebral_matches_quarter_2020_04_01
+    - finalise_vertebral_matches_quarter_2020_07_01
+    - finalise_vertebral_matches_quarter_2021_04_01
+    - finalise_vertebral_matches_quarter_2021_10_01
+    - finalise_vertebral_matches_quarter_2022_01_01
+    - finalise_vertebral_matches_quarter_2022_04_01
+    - finalise_vertebral_matches_quarter_2022_07_01
+    - finalise_vertebral_matches_quarter_2022_10_01
+    - finalise_vertebral_matches_quarter_2023_01_01
+    - finalise_vertebral_matches_quarter_2023_04_01
+    - finalise_vertebral_matches_quarter_2023_07_01
+    - finalise_vertebral_matches_quarter_2023_10_01
+    - finalise_vertebral_matches_quarter_2024_01_01
+    - finalise_vertebral_matches_quarter_2024_04_01
+    - finalise_vertebral_matches_quarter_2024_07_01
+    - finalise_vertebral_matches_quarter_2024_10_01
+    - finalise_vertebral_matches_quarter_2025_01_01
+    - finalise_vertebral_matches_quarter_2025_04_01
+    - finalise_vertebral_matches_quarter_2025_07_01
+    - finalise_vertebral_matches_quarter_2025_10_01
+    - finalise_vertebral_matches_quarter_2026_01_01
+    - finalise_prox_humerus_matches_quarter_2019_01_01
+    - finalise_prox_humerus_matches_quarter_2019_04_01
+    - finalise_prox_humerus_matches_quarter_2019_07_01
+    - finalise_prox_humerus_matches_quarter_2019_10_01
+    - finalise_prox_humerus_matches_quarter_2020_01_01
+    - finalise_prox_humerus_matches_quarter_2020_04_01
+    - finalise_prox_humerus_matches_quarter_2020_07_01
+    - finalise_prox_humerus_matches_quarter_2021_04_01
+    - finalise_prox_humerus_matches_quarter_2021_10_01
+    - finalise_prox_humerus_matches_quarter_2022_01_01
+    - finalise_prox_humerus_matches_quarter_2022_04_01
+    - finalise_prox_humerus_matches_quarter_2022_07_01
+    - finalise_prox_humerus_matches_quarter_2022_10_01
+    - finalise_prox_humerus_matches_quarter_2023_01_01
+    - finalise_prox_humerus_matches_quarter_2023_04_01
+    - finalise_prox_humerus_matches_quarter_2023_07_01
+    - finalise_prox_humerus_matches_quarter_2023_10_01
+    - finalise_prox_humerus_matches_quarter_2024_01_01
+    - finalise_prox_humerus_matches_quarter_2024_04_01
+    - finalise_prox_humerus_matches_quarter_2024_07_01
+    - finalise_prox_humerus_matches_quarter_2024_10_01
+    - finalise_prox_humerus_matches_quarter_2025_01_01
+    - finalise_prox_humerus_matches_quarter_2025_04_01
+    - finalise_prox_humerus_matches_quarter_2025_07_01
+    - finalise_prox_humerus_matches_quarter_2025_10_01
+    - finalise_prox_humerus_matches_quarter_2026_01_01
+    outputs:
+      highly_sensitive:
+        matched_cohort: output/combined_matched_cohort.arrow
+
   # END generated quarterly matching actions
 
   # January–June hip pilot QA reads the saved matching outputs.

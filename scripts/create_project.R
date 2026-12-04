@@ -105,7 +105,23 @@ main <- function() {
     }
   }
 
-  all_actions <- c(base$actions, actions)
+  # Give the R action a direct dependency on every final matching output.
+  # It reads these same dependencies to build its list of input files.
+  finalise_actions <- grep("^finalise_.*_matches_quarter_", names(actions), value = TRUE)
+  combine_action <- list(
+    run = "r:v2 analysis/s2_matching/shared/combine_matched_cohort.R",
+    needs = finalise_actions,
+    outputs = list(highly_sensitive = list(
+      matched_cohort = "output/combined_matched_cohort.arrow"
+    ))
+  )
+  # Add the handoff to the generated section alongside the matching actions.
+  combine_block <- strsplit(yaml::as.yaml(list(actions = list(
+    combine_matched_cohort = combine_action
+  )), indent = 2), "\n", fixed = TRUE)[[1]]
+  blocks[[length(blocks) + 1L]] <- c("", "  # Combine final matches for analysis", combine_block[-1])
+
+  all_actions <- c(base$actions, actions, list(combine_matched_cohort = combine_action))
   if (anyDuplicated(names(all_actions))) {
     stop("Generated actions duplicate existing action names.", call. = FALSE)
   }
