@@ -13,5 +13,5 @@
   "index_date_variable": "index_date",
   "generate_match_index_date": "no_offset",
   "drop_cases_from_matches": false,
-  "output_suffix": "_hip_${period}"
+  "output_suffix": "_${fracture_type}_${period}"
 }

@@ -28,12 +28,17 @@ def generate_quarterly_matching(starts, previous_period=None):
         period = f"quarter_{quarter_start:%Y_%m_%d}"
         quarter = yaml.safe_load(
             template.substitute(
+                fracture_type="hip",
+                case_input_action="select_hip_index_event",
+                config_dir=MATCHING_DIR.as_posix(),
+                ehrql_fracture_args="",
+                python_fracture_args="",
                 quarter_start=quarter_start.isoformat(),
                 period=period,
                 previous_period=previous_period or period,
             )
         )
-        actions = quarter["actions"]
+        actions = {**quarter["snapshot_actions"], **quarter["actions"]}
 
         if previous_period is None:
             # The first quarter has no earlier reservations to read.
@@ -48,7 +53,7 @@ def generate_quarterly_matching(starts, previous_period=None):
                 )
 
         generated.update(actions)
-        configs[f"matching_config_hip_{period}.json"] = config_template.substitute(period=period)
+        configs[f"matching_config_hip_{period}.json"] = config_template.substitute(fracture_type="hip", period=period)
 
         # The next quarter gets the cumulative list written after finalisation.
         previous_period = period

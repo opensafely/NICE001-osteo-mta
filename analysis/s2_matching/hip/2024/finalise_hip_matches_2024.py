@@ -1,4 +1,4 @@
-"""Keep hip controls who pass every check on their case's fracture date.
+"""Keep controls who pass every check on their case's fracture date.
 
 This script joins the provisional matches to the control characteristics
 measured on that date. It keeps controls who pass all eligibility and
@@ -23,7 +23,13 @@ window.add_argument("--first-half", action="store_true")
 window.add_argument("--october", action="store_true")
 window.add_argument("--january-quarter", action="store_true")
 window.add_argument("--period")
+parser.add_argument(
+    "--fracture-type",
+    choices=("hip", "wrist", "vertebral", "prox_humerus"),
+    default="hip",
+)
 args = parser.parse_args()
+fracture_type = args.fracture_type
 
 if args.first_half:
     period = "first_half_2024"
@@ -42,16 +48,16 @@ elif args.period:
 else:
     period = "2024"
 
-MATCHED_CASES_FILE = Path(f"output/matched_cases_hip_{period}.arrow")
-MATCHED_CONTROLS_FILE = Path(f"output/matched_matches_hip_{period}.arrow")
+MATCHED_CASES_FILE = Path(f"output/matched_cases_{fracture_type}_{period}.arrow")
+MATCHED_CONTROLS_FILE = Path(f"output/matched_matches_{fracture_type}_{period}.arrow")
 EXACT_ATTRIBUTES_FILE = Path(
-    f"output/hip_matched_control_attributes_{period}.csv.gz"
+    f"output/{fracture_type}_matched_control_attributes_{period}.csv.gz"
 )
 
-FINAL_CASES_FILE = Path(f"output/final_matched_cases_hip_{period}.arrow")
-FINAL_CONTROLS_FILE = Path(f"output/final_matched_controls_hip_{period}.arrow")
-FINAL_COMBINED_FILE = Path(f"output/final_matched_combined_hip_{period}.arrow")
-QA_FILE = Path(f"output/final_hip_matching_{period}_qa.csv")
+FINAL_CASES_FILE = Path(f"output/final_matched_cases_{fracture_type}_{period}.arrow")
+FINAL_CONTROLS_FILE = Path(f"output/final_matched_controls_{fracture_type}_{period}.arrow")
+FINAL_COMBINED_FILE = Path(f"output/final_matched_combined_{fracture_type}_{period}.arrow")
+QA_FILE = Path(f"output/final_{fracture_type}_matching_{period}_qa.csv")
 
 
 def as_boolean(series):
@@ -192,12 +198,10 @@ controls["passes_registration_check"] = as_boolean(
 )
 
 controls["passes_fracture_history_check"] = as_boolean(
-    controls["no_hip_fracture_6m_index"]
+    controls[f"no_{fracture_type}_fracture_6m_index"]
 )
 
 # Every check must pass for a provisional control to stay matched.
-# In the dummy data, control 209 passes the other checks but is dropped
-# because their GP record shows a hip fracture in the six-month window.
 
 check_columns = [
     "passes_index_date_check",
@@ -249,7 +253,7 @@ eligible_controls["practice"] = eligible_controls[
 eligible_controls["care_home"] = eligible_controls[
     "care_home_at_index"
 ]
-eligible_controls["fracture_type"] = "hip"
+eligible_controls["fracture_type"] = fracture_type
 eligible_controls["match_counts"] = as_integer(
     eligible_controls["set_id"].map(final_match_counts)
 )

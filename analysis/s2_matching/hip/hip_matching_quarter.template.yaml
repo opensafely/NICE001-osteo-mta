@@ -1,86 +1,90 @@
-# Source for the generated quarterly hip action blocks.
+# Source for the generated quarterly matching action blocks.
 # The first quarter has no previous reservations, so the generator drops those inputs.
-actions:
-  generate_hip_matching_attributes_${period}:
+# Age 46 at the snapshot allows for a birthday before a case's fracture date.
+snapshot_actions:
+  generate_matching_attributes_${period}:
     run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py
       --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
-      output/hip_matching_attributes_${period}.csv.gz -- --anchor_date ${quarter_start}
+      output/matching_attributes_${period}.csv.gz -- --anchor_date ${quarter_start}
+      --fracture_type all --minimum_age_at_anchor 46
 
       '
     outputs:
       highly_sensitive:
-        attributes: output/hip_matching_attributes_${period}.csv.gz
-  prepare_hip_matching_inputs_${period}:
+        attributes: output/matching_attributes_${period}.csv.gz
+actions:
+  prepare_${fracture_type}_matching_inputs_${period}:
     run: python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matching_inputs_2024.py
-      --quarter-start ${quarter_start} --reserved-controls-file output/reserved_hip_control_ids_${previous_period}.arrow
+      --quarter-start ${quarter_start}${python_fracture_args}
+      --snapshot-file output/matching_attributes_${period}.csv.gz --reserved-controls-file output/reserved_${fracture_type}_control_ids_${previous_period}.arrow
     needs:
-    - select_hip_index_event
-    - generate_hip_matching_attributes_${period}
-    - write_reserved_hip_control_ids_${previous_period}
+    - ${case_input_action}
+    - generate_matching_attributes_${period}
+    - write_reserved_${fracture_type}_control_ids_${previous_period}
     outputs:
       highly_sensitive:
-        cases: output/hip_cases_${period}_matching.csv.gz
-        controls: output/hip_potential_controls_${period}_matching.csv.gz
-        qa: output/hip_matching_inputs_${period}_qa.csv
-  match_hip_${period}:
-    run: 'python:v2 python -m osmatching.__main__ --cases output/hip_cases_${period}_matching.csv.gz
-      --controls output/hip_potential_controls_${period}_matching.csv.gz
-      --config-file analysis/s2_matching/hip/2024/matching_config_hip_${period}.json
+        cases: output/${fracture_type}_cases_${period}_matching.csv.gz
+        controls: output/${fracture_type}_potential_controls_${period}_matching.csv.gz
+        qa: output/${fracture_type}_matching_inputs_${period}_qa.csv
+  match_${fracture_type}_${period}:
+    run: 'python:v2 python -m osmatching.__main__ --cases output/${fracture_type}_cases_${period}_matching.csv.gz
+      --controls output/${fracture_type}_potential_controls_${period}_matching.csv.gz
+      --config-file ${config_dir}/matching_config_${fracture_type}_${period}.json
 
       '
     needs:
-    - prepare_hip_matching_inputs_${period}
+    - prepare_${fracture_type}_matching_inputs_${period}
     outputs:
       highly_sensitive:
-        matched_cases: output/matched_cases_hip_${period}.arrow
-        matched_controls: output/matched_matches_hip_${period}.arrow
-        matched_combined: output/matched_combined_hip_${period}.arrow
-        report: output/matching_report_hip_${period}.txt
-  prepare_hip_matched_controls_for_ehrql_${period}:
+        matched_cases: output/matched_cases_${fracture_type}_${period}.arrow
+        matched_controls: output/matched_matches_${fracture_type}_${period}.arrow
+        matched_combined: output/matched_combined_${fracture_type}_${period}.arrow
+        report: output/matching_report_${fracture_type}_${period}.txt
+  prepare_${fracture_type}_matched_controls_for_ehrql_${period}:
     run: 'python:v2 python analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py
-      --period ${period}
+      --period ${period}${python_fracture_args}
 
       '
     needs:
-    - match_hip_${period}
+    - match_${fracture_type}_${period}
     outputs:
       highly_sensitive:
-        controls: output/hip_matched_controls_for_ehrql_${period}.csv.gz
-  generate_hip_matched_control_attributes_${period}:
+        controls: output/${fracture_type}_matched_controls_for_ehrql_${period}.csv.gz
+  generate_${fracture_type}_matched_control_attributes_${period}:
     run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py
       --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
-      output/hip_matched_control_attributes_${period}.csv.gz -- --matched_controls_file
-      output/hip_matched_controls_for_ehrql_${period}.csv.gz
+      output/${fracture_type}_matched_control_attributes_${period}.csv.gz -- --matched_controls_file
+      output/${fracture_type}_matched_controls_for_ehrql_${period}.csv.gz${ehrql_fracture_args}
 
       '
     needs:
-    - prepare_hip_matched_controls_for_ehrql_${period}
+    - prepare_${fracture_type}_matched_controls_for_ehrql_${period}
     outputs:
       highly_sensitive:
-        attributes: output/hip_matched_control_attributes_${period}.csv.gz
-  finalise_hip_matches_${period}:
+        attributes: output/${fracture_type}_matched_control_attributes_${period}.csv.gz
+  finalise_${fracture_type}_matches_${period}:
     run: 'python:v2 python analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py
-      --period ${period}
+      --period ${period}${python_fracture_args}
 
       '
     needs:
-    - match_hip_${period}
-    - generate_hip_matched_control_attributes_${period}
+    - match_${fracture_type}_${period}
+    - generate_${fracture_type}_matched_control_attributes_${period}
     outputs:
       highly_sensitive:
-        matched_cases: output/final_matched_cases_hip_${period}.arrow
-        matched_controls: output/final_matched_controls_hip_${period}.arrow
-        matched_combined: output/final_matched_combined_hip_${period}.arrow
-        qa: output/final_hip_matching_${period}_qa.csv
-  write_reserved_hip_control_ids_${period}:
+        matched_cases: output/final_matched_cases_${fracture_type}_${period}.arrow
+        matched_controls: output/final_matched_controls_${fracture_type}_${period}.arrow
+        matched_combined: output/final_matched_combined_${fracture_type}_${period}.arrow
+        qa: output/final_${fracture_type}_matching_${period}_qa.csv
+  write_reserved_${fracture_type}_control_ids_${period}:
     run: 'python:v2 python analysis/s2_matching/hip/2024/write_reserved_control_ids.py
-      --matches output/final_matched_controls_hip_${period}.arrow --previous
-      output/reserved_hip_control_ids_${previous_period}.arrow --output output/reserved_hip_control_ids_${period}.arrow
+      --matches output/final_matched_controls_${fracture_type}_${period}.arrow --previous
+      output/reserved_${fracture_type}_control_ids_${previous_period}.arrow --output output/reserved_${fracture_type}_control_ids_${period}.arrow
 
       '
     needs:
-    - finalise_hip_matches_${period}
-    - write_reserved_hip_control_ids_${previous_period}
+    - finalise_${fracture_type}_matches_${period}
+    - write_reserved_${fracture_type}_control_ids_${previous_period}
     outputs:
       highly_sensitive:
-        reserved_controls: output/reserved_hip_control_ids_${period}.arrow
+        reserved_controls: output/reserved_${fracture_type}_control_ids_${period}.arrow

@@ -1,4 +1,4 @@
-"""Prepare the case and potential-control files for the hip matcher.
+"""Prepare the case and potential-control files for the selected fracture type.
 
 The case file has one row per selected fracture case in the requested
 period. The control file has one row per potential control, with matching
@@ -27,7 +27,14 @@ window.add_argument("--october", action="store_true")
 window.add_argument("--january-quarter", action="store_true")
 window.add_argument("--quarter-start", type=date.fromisoformat)
 parser.add_argument("--reserved-controls-file")
+parser.add_argument("--snapshot-file", type=Path)
+parser.add_argument(
+    "--fracture-type",
+    choices=("hip", "wrist", "vertebral", "prox_humerus"),
+    default="hip",
+)
 args = parser.parse_args()
+fracture_type = args.fracture_type
 
 if args.april:
     period = "april_2024"
@@ -69,13 +76,20 @@ else:
     case_start, case_end = "2024-01-01", "2024-12-31"
     snapshot_period = "2024"
 
-SELECTED_CASES_FILE = Path("output/selected_hip_index_cases.csv")
-ATTRIBUTES_FILE = Path(f"output/hip_matching_attributes_{snapshot_period}.csv.gz")
-CASES_OUTPUT_FILE = Path(f"output/hip_cases_{period}_matching.csv.gz")
-CONTROLS_OUTPUT_FILE = Path(
-    f"output/hip_potential_controls_{period}_matching.csv.gz"
+if fracture_type == "hip":
+    SELECTED_CASES_FILE = Path("output/selected_hip_index_cases.csv")
+else:
+    if not args.quarter_start:
+        parser.error("--fracture-type other than hip requires --quarter-start")
+    SELECTED_CASES_FILE = Path(f"output/{fracture_type}_case_matching_attributes.csv.gz")
+ATTRIBUTES_FILE = args.snapshot_file or Path(
+    f"output/{fracture_type}_matching_attributes_{snapshot_period}.csv.gz"
 )
-QA_OUTPUT_FILE = Path(f"output/hip_matching_inputs_{period}_qa.csv")
+CASES_OUTPUT_FILE = Path(f"output/{fracture_type}_cases_{period}_matching.csv.gz")
+CONTROLS_OUTPUT_FILE = Path(
+    f"output/{fracture_type}_potential_controls_{period}_matching.csv.gz"
+)
+QA_OUTPUT_FILE = Path(f"output/{fracture_type}_matching_inputs_{period}_qa.csv")
 
 
 def as_boolean(series):
@@ -103,6 +117,10 @@ selected_cases = pd.read_csv(
     ],
 )
 
+# Shared quarterly inputs carry the date a control's age changes within the quarter.
+# Historical inputs still use snapshot age alone.
+age_columns = ["age_increase_date"] if args.snapshot_file else []
+
 # The two eligibility flags are used for snapshot QA counts.
 attributes = pd.read_csv(
     ATTRIBUTES_FILE,
@@ -113,8 +131,8 @@ attributes = pd.read_csv(
         "practice",
         "care_home",
         "has_6m_registration_at_anchor",
-        "no_hip_fracture_6m_anchor",
-    ],
+        f"no_{fracture_type}_fracture_6m_anchor",
+    ] + age_columns,
 )
 
 selected_cases["index_date"] = pd.to_datetime(
@@ -122,14 +140,14 @@ selected_cases["index_date"] = pd.to_datetime(
     errors="coerce",
 )
 
-cases_2024 = selected_cases.loc[
+cases_in_period = selected_cases.loc[
     selected_cases["index_date"].between(
         case_start,
         case_end,
     )
 ].copy()
 
-cases = cases_2024.rename(
+cases = cases_in_period.rename(
     columns={
         "age_at_index": "age",
         "practice_at_index": "practice",
@@ -166,7 +184,7 @@ cases = cases.loc[complete_case_attributes].copy()
 # Keep the anchor pool broad. Registration and fracture eligibility are
 # checked after controls inherit their matched case's exact index date.
 
-# Keep people who later become hip fracture cases in the candidate pool.
+# Keep people who later become fracture cases in the candidate pool.
 # They can serve as controls if they qualify on another case's fracture date.
 # The matcher prevents anyone from being matched to themselves.
 
@@ -231,7 +249,7 @@ cases[
     compression="gzip",
 )
 
-controls[matching_columns].to_csv(
+controls[matching_columns + age_columns].to_csv(
     CONTROLS_OUTPUT_FILE,
     index=False,
     compression="gzip",
@@ -240,23 +258,27 @@ controls[matching_columns].to_csv(
 qa = pd.DataFrame(
     {
         "metric": [
-            "selected_hip_cases_in_2024",
+            (
+                "selected_hip_cases_in_2024"
+                if fracture_type == "hip"
+                else f"selected_{fracture_type}_cases_in_quarter"
+            ),
             "cases_with_complete_index_attributes",
             "cases_missing_index_attributes",
             "potential_controls_at_anchor",
             "potential_controls_with_6m_registration_at_anchor",
-            "potential_controls_without_hip_fracture_6m_anchor",
+            f"potential_controls_without_{fracture_type}_fracture_6m_anchor",
         ],
         "value": [
-            len(cases_2024),
+            len(cases_in_period),
             len(cases),
-            len(cases_2024) - len(cases),
+            len(cases_in_period) - len(cases),
             len(controls),
             as_boolean(
                 controls["has_6m_registration_at_anchor"]
             ).sum(),
             as_boolean(
-                controls["no_hip_fracture_6m_anchor"]
+                controls[f"no_{fracture_type}_fracture_6m_anchor"]
             ).sum(),
         ],
     }

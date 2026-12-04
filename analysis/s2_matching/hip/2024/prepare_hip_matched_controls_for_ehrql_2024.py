@@ -1,4 +1,4 @@
-"""Prepare provisional hip controls for the fracture-date recheck.
+"""Prepare provisional controls for the fracture-date recheck.
 
 The matcher supplies each control's patient ID, matched set ID and
 inherited fracture date. This script checks the provisional matches
@@ -23,7 +23,13 @@ window.add_argument("--first-half", action="store_true")
 window.add_argument("--october", action="store_true")
 window.add_argument("--january-quarter", action="store_true")
 window.add_argument("--period")
+parser.add_argument(
+    "--fracture-type",
+    choices=("hip", "wrist", "vertebral", "prox_humerus"),
+    default="hip",
+)
 args = parser.parse_args()
+fracture_type = args.fracture_type
 
 if args.first_half:
     period = "first_half_2024"
@@ -42,10 +48,10 @@ elif args.period:
 else:
     period = "2024"
 
-suffix = f"hip_{period}"
+suffix = f"{fracture_type}_{period}"
 
 INPUT_FILE = Path(f"output/matched_matches_{suffix}.arrow")
-OUTPUT_FILE = Path(f"output/hip_matched_controls_for_ehrql_{period}.csv.gz")
+OUTPUT_FILE = Path(f"output/{fracture_type}_matched_controls_for_ehrql_{period}.csv.gz")
 
 
 matched_controls = pd.read_feather(INPUT_FILE)

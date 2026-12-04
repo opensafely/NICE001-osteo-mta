@@ -1,9 +1,9 @@
-"""Recheck provisional hip controls on the date of their matched case's fracture.
+"""Recheck provisional controls on the date of their matched case's fracture.
 
 The input has one row per provisional control, with the matched set ID
 and the case's fracture date. We use that date to measure the control's
 age, GP practice, registration duration and care-home status, and to check
-for recent hip fractures.
+for recent fractures of the same type.
 
 The output keeps one row per provisional control. The finalisation script
 uses these values and flags to decide which controls stay matched.
@@ -13,7 +13,6 @@ import datetime
 
 from ehrql import (
     case,
-    codelist_from_csv,
     create_dataset,
     months,
     table_from_file,
@@ -22,11 +21,11 @@ from ehrql import (
 )
 from ehrql.tables.tpp import (
     addresses,
-    apcs,
-    clinical_events,
     patients,
     practice_registrations,
 )
+
+from control_fracture_history import no_fracture_in_window
 
 
 MATCHED_CONTROLS_FILE = get_parameter(
@@ -42,16 +41,7 @@ matched_controls = table_from_file(
     },
 )
 
-hip_fracture_icd_codes = codelist_from_csv(
-    "local_codelists/hip-fracture-incident-icd10-md.csv",
-    column="code",
-)
-
-hip_fracture_snomed_codes = codelist_from_csv(
-    "local_codelists/hip-fracture-incident-snomed-pm.csv",
-    column="code",
-)
-
+fracture_type = get_parameter("fracture_type", default="hip")
 index_date = matched_controls.index_date
 
 # Use the GP registration active on the case's fracture date.
@@ -81,33 +71,6 @@ has_6m_registration_at_index = (
     )
 )
 
-# For controls, a hip fracture in either hospital or GP records fails the
-# history check. The window includes the fracture date inherited from the
-# case and the date exactly six calendar months before it.
-
-hip_admissions_in_6m_window = apcs.where(
-    apcs.all_diagnoses.contains_any_of(hip_fracture_icd_codes)
-    & apcs.admission_date.is_on_or_between(
-        index_date - months(6),
-        index_date,
-    )
-)
-
-hip_gp_events_in_6m_window = clinical_events.where(
-    clinical_events.snomedct_code.is_in(
-        hip_fracture_snomed_codes
-    )
-    & clinical_events.date.is_on_or_between(
-        index_date - months(6),
-        index_date,
-    )
-)
-
-has_hip_fracture_in_6m_window = (
-    hip_admissions_in_6m_window.exists_for_patient()
-    | hip_gp_events_in_6m_window.exists_for_patient()
-)
-
 dataset = create_dataset()
 
 dataset.define_population(
@@ -129,6 +92,9 @@ dataset.has_6m_registration_at_index = (
 dataset.registration_days_at_index = (
     index_date - registration_at_index.start_date
 ).days
-dataset.no_hip_fracture_6m_index = (
-    ~has_hip_fracture_in_6m_window
+# The window includes the inherited case date and the date six months earlier.
+setattr(
+    dataset,
+    f"no_{fracture_type}_fracture_6m_index",
+    no_fracture_in_window(fracture_type, index_date - months(6), index_date),
 )
