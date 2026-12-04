@@ -7,11 +7,21 @@ actions:
     needs: 
     outputs:
       moderately_sensitive:
-        descriptives: output/summary.csv
+        variables_summary: output/0_summary.csv
 
  1_data_preparation:
     run: r:v3 analysis/1_data_preparation.R
-    needs: 
+    needs: [0_column_descs]
     outputs:
+      moderately_sensitive:
+        variables_summary: output/1_summary_v2.csv    
       highly_sensitive:
-        descriptives: output/dummy_dataset_v3.csv        
+        dataset: analysis/dummy_dataset_v2.csv        
+
+ 2_data_checking:
+    run: r:v3 analysis/2_data_checking.R
+    needs: [1_data_preparation]
+    outputs:
+      moderately_sensitive:
+        variable_inspection: output/2_variable_inspection.csv
+        data_quality: output/2_data_quality_checks.csv       

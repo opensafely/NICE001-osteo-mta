@@ -21,4 +21,4 @@ glimpse <- function(df) {
 summary <- glimpse(df_input)
 
 # Aggregated only: event_type, max_episodes, counts of people. No patient_id.
-write.csv(summary, "output/summary.csv", row.names=TRUE)
+write.csv(summary, "output/0_summary.csv", row.names=TRUE)

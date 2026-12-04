@@ -1,9 +1,9 @@
-# file is going to format 
+# file is going to format the raw dummy data file, and also manipulate the outcome event dates and patient ages
+# before analysis is run to match what we'll expect in the real data
 
 # load in libraries that might be useful and the data
 
 library('tidyverse')
-library('dplyr')
 
 dummy_dataset <- read_csv(
   here::here("analysis", "dummy_dataset.csv")
@@ -20,9 +20,9 @@ for (var in char_vars) {
 }
 
 
-
-# now going to bring forward by a month from the event dates only of people who had a fracture
+# now going to bring forward by a month and a half the event dates only of people who had a fracture
 # this is to create an association between fracture and higher hazard in the synthetic data
+# note the condition this will only be allowed if doesn't bring the subsequent event before the index date
 
 outcome_vars <- c("subsequent_death", "subsequent_care_home_admission",
 "subsequent_registration_end", "subsequent_hip_frac_date", "subsequent_vert_frac_date",
@@ -31,25 +31,30 @@ outcome_vars <- c("subsequent_death", "subsequent_care_home_admission",
 for (var in outcome_vars) {
 
 dummy_dataset[[var]] <- as.Date(ifelse(
-  dummy_dataset$index_fracture_indicator == 1 & (dummy_dataset[[var]] - 45) >= dummy_dataset$index_date,
-  dummy_dataset[[var]] - 30,
+  dummy_dataset$index_fracture_indicator == 1 & (dummy_dataset[[var]] - 50) >= dummy_dataset$index_date,
+  dummy_dataset[[var]] - 45,
   dummy_dataset[[var]]
 ))
 
 }
 
-# going to create a categorical variable for age in line with the planned stratification
-# one big category 18-50, then 10 year chunks from 50 to 100
+# create age variable ahead of categorising patients in age groups
+# also going to add 33 years to the age of everyone aged 18-49, 
+# to make them 51-84 and match real data which will be ages 50-99
 
-dummy_dataset$age <- as.numeric(dummy_dataset$index_date - dummy_dataset$dob)
+dummy_dataset$age <- as.numeric(dummy_dataset$index_date - dummy_dataset$dob)/365.25
+
+dummy_dataset$age[dummy_dataset$age < 50] <- dummy_dataset$age[dummy_dataset$age < 50] + 35
+
+# going to create a categorical variable for age in line with the planned stratification
+# 10 year chunks from 50 to 100
 
 # Create age-group factor
 dummy_dataset$age_group <- cut(
   dummy_dataset$age,
-  breaks = c(18, 50, 60, 70, 80, 90, 100),
+  breaks = c(50, 60, 70, 80, 90, 100),
   right = FALSE,
   labels = c(
-    "18-49",
     "50-59",
     "60-69",
     "70-79",
@@ -58,8 +63,24 @@ dummy_dataset$age_group <- cut(
   )
 )
 
-# exporting dataset
+# going to make and output a new table describing the data frame following the changes
 
-dummy_dataset_v3 <- dummy_dataset
+glimpse <- function(df) {
+  data.frame(
+    col_name = colnames(df),
+    col_index = 1:ncol(df),
+    col_class = sapply(df, class),
+    row.names = NULL
+  )
+}
 
-write.csv(dummy_dataset_v3, "output/dummy_dataset_v3.csv", row.names=TRUE)
+summary_v2 <- glimpse(dummy_dataset)
+
+write.csv(summary_v2, "output/1_summary_v2.csv", row.names=TRUE)
+
+
+# exporting modified dataset itself as well
+
+dummy_dataset_v2 <- dummy_dataset
+
+write.csv(dummy_dataset_v2, "analysis/dummy_dataset_v2.csv", row.names=TRUE)
