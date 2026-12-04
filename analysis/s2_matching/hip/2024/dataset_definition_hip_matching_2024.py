@@ -1,24 +1,27 @@
-"""Build a snapshot of potential controls for the 2024 hip fracture pilot.
+"""Build a snapshot of potential controls for one quarter.
 
 Each row represents one potential control on the requested snapshot date.
-The matcher uses sex and the age, GP practice and care-home status
-recorded for that snapshot. After provisional matching, we recheck each
-control on the fracture date of their matched case.
+The shared snapshot includes the date a control's age changes within the
+quarter so the provisional matcher can use their age on the case's date.
+GP practice and care-home status are recorded at the snapshot and rechecked
+with the other eligibility rules on the case's fracture date.
 
-The six-month registration and hip fracture history flags in this extract
+The six-month registration and fracture history flags in this extract
 are for QA counts. Final eligibility is checked on the case's fracture date.
 """
 from datetime import date
-from ehrql import case, codelist_from_csv, create_dataset, get_parameter, when
+from ehrql import case, create_dataset, get_parameter, months, when, years
 from ehrql.tables.tpp import (
     addresses,
-    apcs,
-    clinical_events,
     patients,
     practice_registrations,
 )
 
+from control_fracture_history import FRACTURE_CODELISTS, no_fracture_in_window
+
+
 ANCHOR_DATE = get_parameter("anchor_date", default="2024-01-01")
+minimum_age_at_anchor = get_parameter("minimum_age_at_anchor", type=int, default=17)
 anchor_date = date.fromisoformat(ANCHOR_DATE)
 if anchor_date.day != 1 or anchor_date.month not in (1, 4, 7, 10):
     raise ValueError("The snapshot date must be the first day of a calendar quarter")
@@ -35,16 +38,6 @@ FRACTURE_WINDOW_START = date(lookback_year, lookback_month, 1).isoformat()
 
 dataset = create_dataset()
 
-hip_fracture_icd_codes = codelist_from_csv(
-    "local_codelists/hip-fracture-incident-icd10-md.csv",
-    column="code",
-)
-
-hip_fracture_snomed_codes = codelist_from_csv(
-    "local_codelists/hip-fracture-incident-snomed-pm.csv",
-    column="code",
-)
-
 registration_at_anchor = practice_registrations.for_patient_on(
     ANCHOR_DATE
 )
@@ -60,29 +53,6 @@ has_6m_registration_at_anchor = (
     .exists_for_patient()
 )
 
-hip_admissions_in_anchor_window = apcs.where(
-    apcs.all_diagnoses.contains_any_of(hip_fracture_icd_codes)
-    & apcs.admission_date.is_on_or_between(
-        FRACTURE_WINDOW_START,
-        ANCHOR_DATE,
-    )
-)
-
-hip_gp_events_in_anchor_window = clinical_events.where(
-    clinical_events.snomedct_code.is_in(
-        hip_fracture_snomed_codes
-    )
-    & clinical_events.date.is_on_or_between(
-        FRACTURE_WINDOW_START,
-        ANCHOR_DATE,
-    )
-)
-
-has_hip_fracture_in_anchor_window = (
-    hip_admissions_in_anchor_window.exists_for_patient()
-    | hip_gp_events_in_anchor_window.exists_for_patient()
-)
-
 age_at_anchor = patients.age_on(ANCHOR_DATE)
 
 care_home_status_at_anchor = case(
@@ -95,9 +65,7 @@ care_home_status_at_anchor = case(
 # Require an active registration and address to construct the snapshot pool.
 dataset.define_population(
     patients.exists_for_patient()
-    # Include patients who may turn 18 before the case date. Exact age is checked
-    # later using the inherited case index date.
-    & (age_at_anchor >= 17)
+    & (age_at_anchor >= minimum_age_at_anchor)
     & patients.sex.is_not_null()
     & registration_at_anchor.exists_for_patient()
     & address_at_anchor.exists_for_patient()
@@ -110,6 +78,19 @@ dataset.care_home = care_home_status_at_anchor
 dataset.has_6m_registration_at_anchor = (
     has_6m_registration_at_anchor
 )
-dataset.no_hip_fracture_6m_anchor = (
-    ~has_hip_fracture_in_anchor_window
-)
+# The shared snapshot carries a separate QA history flag for each fracture type.
+# Keep the single hip flag as the default for older direct invocations.
+fracture_type = get_parameter("fracture_type", default="hip")
+if fracture_type == "all":
+    next_birthday = patients.date_of_birth + years(age_at_anchor + 1)
+    next_quarter_start = ANCHOR_DATE + months(3)
+    dataset.age_increase_date = case(
+        when(next_birthday.is_before(next_quarter_start)).then(next_birthday)
+    )
+fracture_types = FRACTURE_CODELISTS if fracture_type == "all" else (fracture_type,)
+for cohort in fracture_types:
+    setattr(
+        dataset,
+        f"no_{cohort}_fracture_6m_anchor",
+        no_fracture_in_window(cohort, FRACTURE_WINDOW_START, ANCHOR_DATE),
+    )

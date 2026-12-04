@@ -1,4 +1,4 @@
-# Generate the quarterly hip actions in project.yaml from the study schedule.
+# Generate the quarterly matching actions in project.yaml from the study schedule.
 # Run from the repository root with Rscript scripts/create_project.R.
 # The yaml package is required locally.
 main <- function() {
@@ -20,10 +20,10 @@ main <- function() {
   starts <- anchors[!anchors %in% excluded_quarters]
 
   project <- readLines(project_path, warn = FALSE)
-  begin <- which(project == "  # BEGIN generated hip matching actions")
-  end <- which(project == "  # END generated hip matching actions")
+  begin <- which(project == "  # BEGIN generated quarterly matching actions")
+  end <- which(project == "  # END generated quarterly matching actions")
   if (length(begin) != 1 || length(end) != 1 || begin >= end) {
-    stop("Expected one generated hip matching section in project.yaml.", call. = FALSE)
+    stop("Expected one generated quarterly matching section in project.yaml.", call. = FALSE)
   }
 
   before <- head(project, begin)
@@ -33,47 +33,76 @@ main <- function() {
                     collapse = "\n")
   config_template <- readLines(file.path(hip_dir, "matching_config_hip.template.json"))
   periods <- format(starts, "quarter_%Y_%m_%d")
-  blocks <- vector("list", length(periods))
-  configs <- vector("list", length(periods))
+  blocks <- list()
+  configs <- list()
   actions <- list()
 
-  for (index in seq_along(periods)) {
-    period <- periods[index]
-    start <- format(starts[index], "%Y-%m-%d")
-    previous <- periods[max(1, index - 1)]
-
-    rendered <- gsub("${period}", period, template, fixed = TRUE)
-    rendered <- gsub("${quarter_start}", start, rendered, fixed = TRUE)
-    rendered <- gsub("${previous_period}", previous, rendered, fixed = TRUE)
-    quarter <- yaml::yaml.load(rendered)$actions
-
-    if (index == 1) {
-      # The first snapshot has no reservation file from an earlier quarter.
-      options <- c(prepare_hip_matching_inputs = "--reserved-controls-file",
-                   write_reserved_hip_control_ids = "--previous")
-      writer <- paste0("write_reserved_hip_control_ids_", period)
-      reserved_file <- paste0("output/reserved_hip_control_ids_", period, ".arrow")
-      for (prefix in names(options)) {
-        name <- paste0(prefix, "_", period)
-        action <- quarter[[name]]
-        action$needs <- setdiff(action$needs, writer)
-        action$run <- sub(paste(options[[prefix]], reserved_file), "", action$run, fixed = TRUE)
-        quarter[[name]] <- action
-      }
+  fracture_types <- c("hip", "wrist", "vertebral", "prox_humerus")
+  for (fracture_type in fracture_types) {
+    case_input_action <- paste0("generate_", fracture_type, "_case_matching_attributes")
+    config_dir <- file.path("analysis", "s2_matching", fracture_type)
+    python_args <- paste0(" --fracture-type ", fracture_type)
+    if (fracture_type == "hip") {
+      # Hip already has index-date attributes in its selected case file.
+      case_input_action <- "select_hip_index_event"
+      config_dir <- file.path(config_dir, "2024")
+      python_args <- ""
+      ehrql_args <- ""
+    } else {
+      ehrql_args <- paste0(" --fracture_type ", fracture_type)
     }
 
-    actions <- c(actions, quarter)
-    # Preserve YAML sequences even when an action has a single dependency.
-    actions_for_yaml <- lapply(quarter, function(action) {
-      if (!is.null(action$needs)) {
-        action$needs <- as.list(action$needs)
+    for (index in seq_along(periods)) {
+      period <- periods[index]
+      start <- format(starts[index], "%Y-%m-%d")
+      # Only the previous included quarter of this fracture type supplies reservations.
+      previous <- periods[max(1, index - 1)]
+      values <- c(fracture_type = fracture_type, case_input_action = case_input_action,
+                  config_dir = config_dir, ehrql_fracture_args = ehrql_args,
+                  python_fracture_args = python_args, period = period,
+                  quarter_start = start, previous_period = previous)
+      rendered <- template
+      for (key in names(values)) {
+        rendered <- gsub(paste0("${", key, "}"), values[[key]], rendered, fixed = TRUE)
       }
-      action
-    })
-    block <- strsplit(yaml::as.yaml(list(actions = actions_for_yaml), indent = 2),
-                      "\n", fixed = TRUE)[[1]]
-    blocks[[index]] <- c("", paste("  # Hip matching from", start), block[-1])
-    configs[[index]] <- gsub("${period}", period, config_template, fixed = TRUE)
+      rendered_quarter <- yaml::yaml.load(rendered)
+      quarter <- rendered_quarter$actions
+      if (fracture_type == fracture_types[1]) {
+        # One extract per quarter, used by each fracture type's input action.
+        quarter <- c(rendered_quarter$snapshot_actions, quarter)
+      }
+
+      if (index == 1) {
+        # The first snapshot for this fracture type has no earlier reservations.
+        prefixes <- c(paste0("prepare_", fracture_type, "_matching_inputs"),
+                      paste0("write_reserved_", fracture_type, "_control_ids"))
+        options <- setNames(c("--reserved-controls-file", "--previous"), prefixes)
+        writer <- paste0(prefixes[2], "_", period)
+        reserved_file <- paste0("output/reserved_", fracture_type, "_control_ids_", period, ".arrow")
+        for (prefix in names(options)) {
+          name <- paste0(prefix, "_", period)
+          action <- quarter[[name]]
+          action$needs <- setdiff(action$needs, writer)
+          action$run <- sub(paste(options[[prefix]], reserved_file), "", action$run, fixed = TRUE)
+          quarter[[name]] <- action
+        }
+      }
+
+      actions <- c(actions, quarter)
+      # Preserve YAML sequences even when an action has a single dependency.
+      actions_for_yaml <- lapply(quarter, function(action) {
+        if (!is.null(action$needs)) {
+          action$needs <- as.list(action$needs)
+        }
+        action
+      })
+      block <- strsplit(yaml::as.yaml(list(actions = actions_for_yaml), indent = 2),
+                        "\n", fixed = TRUE)[[1]]
+      blocks[[length(blocks) + 1L]] <- c("", paste("  # Matching", fracture_type, "from", start), block[-1])
+      config_path <- file.path(config_dir, paste0("matching_config_", fracture_type, "_", period, ".json"))
+      config <- gsub("${fracture_type}", fracture_type, config_template, fixed = TRUE)
+      configs[[config_path]] <- gsub("${period}", period, config, fixed = TRUE)
+    }
   }
 
   all_actions <- c(base$actions, actions)
@@ -93,8 +122,7 @@ main <- function() {
     stop("Generated YAML changed an action while writing the project.", call. = FALSE)
   }
 
-  config_paths <- file.path(hip_dir, "2024", paste0("matching_config_hip_", periods, ".json"))
-  files <- c(setNames(list(updated), project_path), setNames(configs, config_paths))
+  files <- c(setNames(list(updated), project_path), configs)
   for (path in names(files)) {
     if (file.exists(path) && identical(readLines(path, warn = FALSE), files[[path]])) {
       next
@@ -102,9 +130,10 @@ main <- function() {
     if (check_only) {
       stop("Generated file is out of date: ", path, call. = FALSE)
     }
+    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
     writeLines(files[[path]], path, useBytes = TRUE)
   }
-  cat(sprintf("%d hip quarters and %d matching actions.\n", length(starts), length(actions)))
+  cat(sprintf("%d quarters per fracture type and %d matching actions.\n", length(starts), length(actions)))
 }
 
 main()

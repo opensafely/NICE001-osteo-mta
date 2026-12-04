@@ -295,7 +295,15 @@ def match(
     ## Add set_id variable
     cases, matches = add_variables(cases, matches, match_config.indicator_variable_name)
 
-    indices = pre_calculate_indices(cases, matches, match_config.match_variables)
+    # Quarterly control inputs can carry an in-quarter age change date. A
+    # control may gain one year, so allow for that in the cached age lookup.
+    age_tolerance = match_config.match_variables.get("age")
+    age_increase_dates = None
+    lookup_variables = match_config.match_variables
+    if "age_increase_date" in matches and type(age_tolerance) is int:
+        age_increase_dates = pd.to_datetime(matches.pop("age_increase_date"))
+        lookup_variables = {**match_config.match_variables, "age": age_tolerance + 1}
+    indices = pre_calculate_indices(cases, matches, lookup_variables)
     matching_report([f"Completed pre-calculating indices at {datetime.now()}"])
 
     if match_config.match_index_date_offset:
@@ -327,6 +335,13 @@ def match(
         )
         eligible_matches &= matches.index != case_id
         matched_rows = matches.loc[eligible_matches]
+
+        if age_increase_dates is not None:
+            case_date = case_row[match_config.index_date_variable]
+            ages = matched_rows["age"] + age_increase_dates.loc[matched_rows.index].le(case_date)
+            matched_rows = matched_rows.loc[(ages - case_row["age"]).abs().le(age_tolerance)]
+            # Rank using age on the case date. Leave the stored snapshot age intact.
+            matched_rows = matched_rows.assign(age=ages.loc[matched_rows.index])
 
         ## Determine match index date
         if not match_config.match_index_date_offset:
