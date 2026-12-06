@@ -4,6 +4,7 @@
 
 library(ggplot2)
 library('tidyverse')
+library(knitr)
 
 dummy_dataset_v2 <- read_csv(
   here::here("analysis", "dummy_dataset_v2.csv")

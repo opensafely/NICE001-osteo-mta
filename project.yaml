@@ -24,4 +24,11 @@ actions:
     outputs:
       moderately_sensitive:
         variable_inspection: output/2_variable_inspection.csv
-        data_quality: output/2_data_quality_checks.csv       
+        data_quality: output/2_data_quality_checks.csv  
+
+ 3_descriptive_results:
+    run: r:v3 analysis/3_descriptive_results.R
+    needs: [1_data_preparation]
+    outputs:
+      moderately_sensitive:
+        descriptive_table: output/3_descriptive_results.csv
