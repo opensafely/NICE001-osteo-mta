@@ -6,7 +6,7 @@
 
 **Shared development branch:** `cohortbuild_md`
 
-**Scope:** Repository structure and Stage 1 index-cohort scripts. Matching is described separately in `matching_process_guide.md`.
+**Scope:** Repository structure and Stage 1 index-cohort scripts. See the [matching guide](matching_process_guide.md) for the downstream workflow.
 
 ## 1. How to read this repository
 
@@ -42,8 +42,14 @@ NICE001-osteo-mta/
 │   │   ├── wrist/
 │   │   ├── vertebral/
 │   │   └── prox_humerus/
-│   └── s2_matching/
-│       └── hip/2024/
+│   ├── s2_matching/
+│   │   ├── shared/
+│   │   ├── hip/2024/
+│   │   ├── wrist/
+│   │   ├── vertebral/
+│   │   └── prox_humerus/
+│   └── s3_baseline_variables/
+├── scripts/
 ├── local_codelists/
 ├── codelists/
 └── docs/
@@ -55,7 +61,9 @@ NICE001-osteo-mta/
 | -------------------------- | ---------------------------------------------------------------------------- |
 | `project.yaml`             | Defines the complete action pipeline and output sensitivity levels           |
 | `analysis/s1_cohort/`      | Builds and validates the four index-fracture cohorts                         |
-| `analysis/s2_matching/`    | Contains the current 2024 hip matching prototype                             |
+| `analysis/s2_matching/`    | Builds full-period matched sets and prepares the baseline extraction inputs |
+| `analysis/s3_baseline_variables/` | Holds baseline variable extraction code                               |
+| `scripts/create_project.R` | Generates the quarterly matching actions and configuration files            |
 | `local_codelists/`         | Project-specific ICD-10 and SNOMED codelist CSV files used directly by eHRQL |
 | `codelists/codelists.txt`  | Human-readable codelist manifest                                             |
 | `codelists/codelists.json` | Machine-readable codelist manifest                                           |
@@ -109,7 +117,7 @@ The COVID exclusions apply to potential index dates only. A fracture record occu
 | Vertebral        | Hospital APCS and GP clinical events | Same-day hospital and GP records are combined as `both`   | Age only                                              |
 | Proximal humerus | Hospital APCS and GP clinical events | Same-day hospital and GP records are combined as `both`   | Age only                                              |
 
-This difference matters for future matching work. The other three cohorts will need exact case-date sex, practice and care-home attributes added before the hip matching design can be reused.
+For wrist, vertebral and proximal humerus, Stage 2 uses [a shared ehrQL definition](../analysis/s2_matching/shared/dataset_definition_case_matching_attributes.py) to add sex, practice and care-home status on the selected index date before matching. The hip selection output already carries these attributes.
 
 ## 6. Hip cohort files
 
@@ -258,7 +266,7 @@ output/vertebral_index_selection_check.txt
 
 The selected-case schema is the same as wrist, replacing the fracture-specific event-count field with `number_of_eligible_vertebral_index_events`.
 
-Airlock QA showed that vertebral overflow (eligible candidate dates higher than 15) was higher (\~400) than in other cohorts (mostly very few or redacted). It was mainly associated with hospital records (affecting about 0.4% of otherwise eligible patients). Since the threshold worked well for other cohorts and the impact on the final number of cases is negligible, we may not need to review this further or make any coding changes.&#x20;
+Hospital candidate overflow means a patient has more than 15 distinct hospital candidate dates before applying the candidate-level eligibility checks. The `prepare_vertebral_overflow_qa` action investigates those patients separately. Its Airlock output, `output/vertebral_overflow_qa_sdc.csv`, summarises diagnosis position and how many of the first 15 dates pass the six-month fracture-history rule and all index eligibility checks. The diagnostic uses the same eligibility logic as cohort selection.
 
 ## 9. Proximal-humerus cohort files
 
@@ -286,10 +294,11 @@ The selected-case schema replaces the event-count field with `number_of_eligible
 
 ### `analysis/s1_cohort/shared/prepare_selection_qa.py`
 
-This script is shared by all four cohorts. It takes a fracture type as a command-line argument, reads:
+This script is shared by all four cohorts. It takes a fracture type as a command-line argument and reads both the selected case file and its QA counts:
 
 ```text
 output/selected_<fracture_type>_index_cases_qa.csv
+output/selected_<fracture_type>_index_cases.csv
 ```
 
 and writes:
@@ -298,11 +307,14 @@ and writes:
 output/selected_<fracture_type>_index_cases_qa_sdc.csv
 ```
 
+Before writing the table, it checks that selected ages are recorded as whole years aged 50 or over and that the selected case count agrees with the QA total. It also summarises ages 50–64, 65–74, 75–84 and 85+.
+
 Disclosure control:
 
 - zero remains `0`;
 - counts from 1 to 7 become `[REDACTED]`;
-- remaining counts are rounded to the nearest five.
+- remaining counts are rounded to the nearest five;
+- the smallest age band above seven is also redacted when exactly one age band has a small count.
 
 The raw QA is highly sensitive. The transformed QA is marked moderately sensitive for working review in Airlock.
 
@@ -401,9 +413,8 @@ Successful action logs on the Jobs site confirm that code ran, but sensitive out
 ## 16. Current status and known limitations
 
 - All four Stage 1 selection chains have run successfully on TPP and their disclosure-controlled QA has been inspected in Airlock.
-- The 15 candidate-date limit is an agreed project rule. Overflow patients are excluded. Subject to further QA/review.
-- The 2024 hip matching branch contains additional exact-date attributes in the hip selected-case output.
-- The selected outputs for wrist, vertebral and proximal humerus currently contain age but not sex, practice or care-home status.
+- Patients whose candidate histories exceed the 15-date-per-source limit are excluded at selection. The separate vertebral diagnostic supports review of this rule.
+- Stage 2 uses the selected index cohorts to build matched sets across the study period. The [matching guide](matching_process_guide.md#final-output) lists the outputs used for baseline extraction.
 - This guide is the current technical explanation of the Stage 1 scripts and should be updated whenever the cohort-building structure or rules change.
 
 ## 17. Suggested workflow for a new developer
@@ -422,8 +433,7 @@ Successful action logs on the Jobs site confirm that code ran, but sensitive out
 
 See `docs/matching_process_guide.md` for:
 
-- the 2024 hip matching pipeline;
+- the full-period quarterly matching pipeline for all four fracture types;
 - matching input and output schemas;
 - exact-date validation;
-- real-data validation routes;
-- the planned all-years and all-fracture implementation.
+- real-data validation and the handoff to baseline extraction.

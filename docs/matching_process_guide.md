@@ -40,6 +40,16 @@ The [quarterly template](../analysis/s2_matching/hip/hip_matching_quarter.templa
 
 `output/final_matched_combined_<fracture_type>_<quarter>.arrow` has one row per person in a matched set. A case with four controls gives five rows with the same set ID and index date. A final set can have one to four controls, depending on how many are found and pass the recheck. The file includes the patient ID, fracture type and case/control flag. There are also separate files for final cases and final controls.
 
+### Full-period QA and baseline extraction
+
+| Action | Output | Use |
+| --- | --- | --- |
+| `combine_matched_cohort` | `output/combined_matched_cohort.arrow` | Stacks final matched sets across all included quarters and fracture types. |
+| `prepare_full_period_matching_qa` | `output/full_period_matching_summary_sdc.csv` | Checks the combined rows against the quarterly outputs and summarises matching in Airlock. |
+| `prepare_baseline_cohort_inputs` | `output/baseline_input_<fracture_type>_<role>.arrow` | Writes one full-period case file and one control file per fracture type. Each file has one row per patient. |
+
+The combined table has one row per person in a matched set, identified by `fracture_type`, `set_id` and `patient_id`. A person can appear in more than one set with different index dates. The baseline split retains the matching fields and creates eight patient-level files inside TPP. Use `cases` and `controls` for `<role>` and `hip`, `vertebral`, `wrist` and `prox_humerus` for `<fracture_type>`.
+
 ## Quarterly schedule across the cohorts
 
 The same workflow now runs separately for hip, wrist, vertebral and proximal humerus. The three newer cohorts use a [shared script to extract case attributes](../analysis/s2_matching/shared/dataset_definition_case_matching_attributes.py) on their fracture dates. Each cohort uses its own fracture history codelists and keeps its own list of used controls.
