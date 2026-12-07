@@ -20,7 +20,7 @@ for (var in char_vars) {
 }
 
 
-# now going to bring forward by a month and a half the event dates only of people who had a fracture
+# now going to bring forward by 6 months the event dates only of people who had a fracture
 # this is to create an association between fracture and higher hazard in the synthetic data
 # note the condition this will only be allowed if doesn't bring the subsequent event before the index date
 
@@ -31,8 +31,8 @@ outcome_vars <- c("subsequent_death", "subsequent_care_home_admission",
 for (var in outcome_vars) {
 
 dummy_dataset[[var]] <- as.Date(ifelse(
-  dummy_dataset$index_fracture_indicator == 1 & (dummy_dataset[[var]] - 50) >= dummy_dataset$index_date,
-  dummy_dataset[[var]] - 45,
+  dummy_dataset$index_fracture_indicator == 1 & (dummy_dataset[[var]] - 200) >= dummy_dataset$index_date,
+  dummy_dataset[[var]] - 180,
   dummy_dataset[[var]]
 ))
 
