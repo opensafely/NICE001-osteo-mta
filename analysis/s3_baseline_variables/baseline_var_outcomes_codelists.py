@@ -166,3 +166,252 @@ smoking_snomed_unit = codelist_from_csv(
     column="code",
     category_column = "mod_unit",
 )
+
+# ------------------------------------------------------------------------------
+# eFI
+# ------------------------------------------------------------------------------
+
+efi_activity_limitation_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-activity-limiation.csv",
+    column="code",)
+
+efi_anaemia_haematinic_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-anaemia-and-haematinic-deficiency.csv",
+    column="code",)
+
+efi_arthritis_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-arthritis.csv",
+    column="code",)
+
+efi_af_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-atrial-fibrillation.csv",
+    column="code",)
+
+efi_cerebrovascular_disease_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-cerebrovascular-disease.csv",
+    column="code",)
+
+efi_ckd_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-chronic-kidney-disease.csv",
+    column="code",)
+
+efi_diabetes_snomed = codelist_from_csv(
+    "codelists/opensafely-diabetes-snomed.csv",
+    column="id",)
+
+efi_dizziness_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-dizziness.csv",
+    column="code",)
+
+efi_dyspnoea_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-dyspnoea.csv",
+    column="code",)
+
+efi_falls_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-falls.csv",
+    column="code",)
+
+efi_foot_prob_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-foot-problems.csv",
+    column="code",)
+
+efi_fragility_frac_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-fragility-fracture.csv",
+    column="code",) 
+
+efi_hearing_impairment_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-hearing-impairment.csv",
+    column="code",) 
+
+efi_hf_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-heart-failure.csv",
+    column="code",) 
+
+efi_heart_valve_disease_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-heart-valve-disease.csv",
+    column="code",) 
+
+efi_housebound_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-housebound.csv",
+    column="code",) 
+
+efi_hypertension_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-hypertension.csv",
+    column="code",) 
+
+efi_hypotension_syncope_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-hypertensionsyncope.csv",
+    column="code",) 
+
+efi_ihd_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-ischaemic-heart-disease.csv",
+    column="code",) 
+
+efi_memory_prob_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-memory-and-cognitive-problems.csv",
+    column="code",) 
+
+efi_mobility_prob_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-mobility-and-transfer-problems.csv",
+    column="code",) 
+
+efi_osteoporosis_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-osteoporosis.csv",
+    column="code",) 
+
+efi_parkinsonism_tremor_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-parkinsonism-and-tremor.csv",
+    column="code",) 
+
+efi_peptic_ulcer_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-peptic-ulcer.csv",
+    column="code",) 
+
+efi_pvd_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-peripheral-vascular-disease.csv",
+    column="code",) 
+
+efi_needs_care_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-requirement-for-care.csv",
+    column="code",) 
+
+efi_resp_disease_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-respiratory-disease.csv",
+    column="code",) 
+
+efi_skin_ulcer_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-skin-ulcer.csv",
+    column="code",) 
+
+efi_sleep_disturbance_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-sleep-disturbance.csv",
+    column="code",)
+
+efi_social_vulnerability_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-social-vulnerability.csv",
+    column="code",)
+
+efi_thyroid_disease_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-thyroid-disease.csv",
+    column="code",)
+
+efi_urinary_incontinence_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-urinary-incontinence.csv",
+    column="code",)
+
+efi_urinary_disease_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-urinary-system-disease.csv",
+    column="code",)
+
+efi_visual_impairment_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-visual-impairment.csv",
+    column="code",)
+
+efi_weight_loss_anorexia_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-weight-loss-and-anorexia.csv",
+    column="code",)
+
+# FRAILTY LISTS - NUMERIC
+efi_barthel_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-barthel-index.csv",
+    column="code",)
+
+efi_haem1 = codelist_from_csv(
+    "codelists/user-gseghezzo-haemoglobin-estimation-1.csv",
+    column="code",)
+
+efi_haem2 = codelist_from_csv(
+    "codelists/user-gseghezzo-haemoglobin-estimation-2.csv",
+    column="code",)
+
+efi_af1 = codelist_from_csv(
+    "codelists/user-gseghezzo-afib-numeric-1.csv",
+    column="code",)
+
+efi_af2 = codelist_from_csv(
+    "codelists/user-gseghezzo-afib-numeric-2.csv",
+    column="code",)
+
+efi_af3 = codelist_from_csv(
+    "codelists/user-gseghezzo-afib-numeric-3.csv",
+    column="code",)
+
+efi_af4 = codelist_from_csv(
+    "codelists/user-gseghezzo-afib-numeric-4.csv",
+    column="code",)
+
+efi_af5 = codelist_from_csv(
+    "codelists/user-gseghezzo-afib-numeric-5.csv",
+    column="code",)
+
+efi_gfr = codelist_from_csv(
+    "codelists/user-gseghezzo-glomerular-filtration-rate-ckd.csv",
+    column="code",)
+
+efi_albumin = codelist_from_csv(
+    "codelists/user-gseghezzo-urine-albumin-level-ckd.csv",
+    column="code",)
+
+efi_urineacr = codelist_from_csv(
+    "codelists/user-gseghezzo-urine-albumincreatinine-ratio-ckd.csv",
+    column="code",)
+
+efi_urinema = codelist_from_csv(
+    "codelists/user-gseghezzo-urine-microalbumin-level-ckd.csv",
+    column="code",)
+
+efi_urine_protein = codelist_from_csv(
+    "codelists/user-gseghezzo-urine-protein-level-ckd.csv",
+    column="code",)
+
+efi_urine_totprotein = codelist_from_csv(
+    "codelists/user-gseghezzo-urine-total-protein.csv",
+    column="code",)
+
+efi_urine_pcindex = codelist_from_csv(
+    "codelists/user-gseghezzo-urine-proteincreatinine-index-ckd.csv",
+    column="code",)
+
+efi_urine_pcratio = codelist_from_csv(
+    "codelists/user-gseghezzo-urine-proteincreatinine-ratio.csv",
+    column="code",)
+
+efi_fallsnum = codelist_from_csv(
+    "codelists/user-gseghezzo-falls-numeric.csv",
+    column="code",)
+
+efi_dbp = codelist_from_csv(
+    "codelists/user-gseghezzo-diastolic-hypertension-numeric.csv",
+    column="code",)
+
+efi_sbp = codelist_from_csv(
+    "codelists/user-gseghezzo-systolic-hypertension-numeric.csv",
+    column="code",)
+
+efi_memorynum = codelist_from_csv(
+    "codelists/user-gseghezzo-six-item-cog-test.csv",
+    column="code",)
+
+efi_osteonum = codelist_from_csv(
+    "codelists/user-gseghezzo-hip-dxa-tscore.csv",
+    column="code",)
+
+efi_ap_index = codelist_from_csv(
+    "codelists/user-gseghezzo-ankle-pressure-index.csv",
+    column="code",)
+
+efi_resp_diseasenum = codelist_from_csv(
+    "codelists/user-gseghezzo-copd-exacerbations-numeric.csv",
+    column="code",)
+
+efi_tsh_level = codelist_from_csv(
+    "codelists/user-gseghezzo-tsh-level.csv",
+    column="code",)
+
+efi_serum_tsh_level = codelist_from_csv(
+    "codelists/user-gseghezzo-serum-tsh-level.csv",
+    column="code",)
+
+efi_weight_lossnum = codelist_from_csv(
+    "codelists/user-gseghezzo-malnutrition-tool-score.csv",
+    column="code",)

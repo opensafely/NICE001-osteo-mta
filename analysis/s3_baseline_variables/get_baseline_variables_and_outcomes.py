@@ -13,6 +13,7 @@ from ehrql import (
     when,
     maximum_of,
     minimum_of,
+    weeks,
 )
 
 from ehrql.tables.tpp import (
@@ -46,6 +47,41 @@ from baseline_var_outcomes_codelists import (
     alcohol_snomed_class,
     alcohol_snomed_unit,
     smoking_snomed_class,
+    efi_activity_limitation_snomed,
+    efi_anaemia_haematinic_snomed,
+    efi_arthritis_snomed,
+    efi_af_snomed,
+    efi_cerebrovascular_disease_snomed,
+    efi_ckd_snomed,
+    efi_diabetes_snomed,
+    efi_dizziness_snomed,
+    efi_dyspnoea_snomed,
+    efi_falls_snomed,
+    efi_foot_prob_snomed,
+    efi_fragility_frac_snomed,
+    efi_hearing_impairment_snomed,
+    efi_hf_snomed,
+    efi_heart_valve_disease_snomed,
+    efi_housebound_snomed,
+    efi_hypertension_snomed,
+    efi_hypotension_syncope_snomed,
+    efi_ihd_snomed,
+    efi_memory_prob_snomed,
+    efi_mobility_prob_snomed,
+    efi_osteoporosis_snomed,
+    efi_parkinsonism_tremor_snomed,
+    efi_peptic_ulcer_snomed,
+    efi_pvd_snomed,
+    efi_needs_care_snomed,
+    efi_resp_disease_snomed,
+    efi_skin_ulcer_snomed,
+    efi_sleep_disturbance_snomed,
+    efi_social_vulnerability_snomed,
+    efi_thyroid_disease_snomed,
+    efi_urinary_incontinence_snomed,
+    efi_urinary_disease_snomed,
+    efi_visual_impairment_snomed,
+    efi_weight_loss_anorexia_snomed,
 )
 
 # Specify paths for files
@@ -66,11 +102,11 @@ cohort = table_from_file(
     columns={
         "index_date": datetime.date,
         "fracture_type": str,
-        # "age": int,
-        # "sex": str,
+        "age": int,
+        "sex": str,
         "practice": int,
         "care_home": str,
-        # "set_id": int,
+        "set_id": int,
         "case": int,
     },
 )
@@ -169,7 +205,7 @@ count_6m_corticosteroid_use = (
 
 # Add indicator for whether patient had two records of oral corticosteroids in the 6 months
 # before the index date
-dataset.corticosteroids_use = (count_6m_corticosteroid_use >= 2)
+dataset.corticosteroids_use = (count_6m_corticosteroid_use >= 2).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # History of rheumatoid arthritis or SLE
@@ -193,7 +229,7 @@ sle = (
 )
 
 # Add indicator for whether patient had any GP record of rheumatoid arthritis or SLE before the index date
-dataset.rheum_sle = (rheum & sle)
+dataset.rheum_sle = (rheum & sle).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # Family history of osteoporosis 
@@ -204,6 +240,7 @@ dataset.fh_osteoporosis = (
     .where(clinical_events.snomedct_code.is_in(fh_parental_hip_fracture_osteoporosis_snomed))
     .where(clinical_events.date.is_before(cohort.index_date))
     .exists_for_patient()
+    .as_int()
 )
 
 # -------------------------------------------------------------------------------------------------
@@ -392,10 +429,6 @@ dataset.smoking = latest_smoking_category_max.map_values(
 )
 
 # -------------------------------------------------------------------------------------------------
-# eFI 
-# -------------------------------------------------------------------------------------------------
-
-# -------------------------------------------------------------------------------------------------
 # Hospital admissions in previous 5 years 
 # -------------------------------------------------------------------------------------------------
 # Add count of number of hospital admission spells in the 5 years before the index date
@@ -425,7 +458,7 @@ prev_hip_frac_hes = (
 )
 
 # Add indicator for whether patient had vertebral fracture admission before the index date
-dataset.prev_hip_frac = (prev_hip_frac_gp | prev_hip_frac_hes)
+dataset.prev_hip_frac = (prev_hip_frac_gp | prev_hip_frac_hes).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # Previous vertebral fracture 
@@ -447,7 +480,7 @@ prev_vert_frac_hes = (
 )
 
 # Add indicator for whether patient had vertebral fracture admission before the index date
-dataset.prev_vert_frac = (prev_vert_frac_gp | prev_vert_frac_hes)
+dataset.prev_vert_frac = (prev_vert_frac_gp | prev_vert_frac_hes).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # Previous wrist fracture 
@@ -469,7 +502,7 @@ prev_wrist_frac_hes = (
 )
 
 # Add indicator for whether patient had wrist fracture admission before the index date
-dataset.prev_wrist_frac = (prev_wrist_frac_gp | prev_wrist_frac_hes)
+dataset.prev_wrist_frac = (prev_wrist_frac_gp | prev_wrist_frac_hes).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # Previous proximal humerus fracture 
@@ -491,7 +524,7 @@ prev_hum_frac_hes = (
 )
 
 # Add indicator for whether patient had proximal humerus fracture admission before the index date
-dataset.prev_hum_frac = (prev_hum_frac_gp | prev_hum_frac_hes)
+dataset.prev_hum_frac = (prev_hum_frac_gp | prev_hum_frac_hes).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # 1-year osteoporosis medication use
@@ -503,6 +536,7 @@ dataset.osteo_meds_use = (
     .where(medications.dmd_code.is_in(osteoporosis_medicines_dmd))
     .where(medications.date.is_on_or_between(cohort.index_date - years(1), cohort.index_date - days(1)))
     .exists_for_patient()
+    .as_int()
 )
 
 # -------------------------------------------------------------------------------------------------
@@ -575,12 +609,22 @@ dataset.subsequent_care_home_admission = subsequent_care_home_addresses.start_da
 # -------------------------------------------------------------------------------------------------
 # Subsequent hip fracture
 # -------------------------------------------------------------------------------------------------
+# Set start date to capture subsequent events
+# If the patients are in the hip fracture cohort (cases and controls),
+# set the start date to (day after) 6 months after their index date to avoid capturing 
+# readmission or re-recording of the same fracture
+# For other fracture cohorts, capture any event after the index date
+hip_frac_event_start = case(
+    when(cohort.fracture_type == "hip").then(cohort.index_date + months(6)),
+    otherwise = cohort.index_date
+)
+
 # Get earliest admission spell for hip fracture after the index date
 subsequent_hip_frac_hes = (
     apcs
     .where(apcs.all_diagnoses.contains_any_of(hip_fracture_icd))
     .where(
-        apcs.admission_date.is_after(cohort.index_date) 
+        apcs.admission_date.is_after(hip_frac_event_start) 
         & apcs.admission_date.is_on_or_before(study_end_date)
     )
     .sort_by(apcs.admission_date)
@@ -593,12 +637,22 @@ dataset.subsequent_hip_frac_date = subsequent_hip_frac_hes.admission_date
 # -------------------------------------------------------------------------------------------------
 # Subsequent vertebral fracture
 # -------------------------------------------------------------------------------------------------
+# Set start date to capture subsequent events
+# If the patients are in the vertebral fracture cohort (cases and controls),
+# set the start date to (day after) 6 months after their index date to avoid capturing 
+# readmission or re-recording of the same fracture
+# For other fracture cohorts, capture any event after the index date
+vert_frac_event_start = case(
+    when(cohort.fracture_type == "vertebral").then(cohort.index_date + months(6)),
+    otherwise = cohort.index_date
+)
+
 # Get earliest GP record for vertebral fracture after the index date
 subsequent_vert_frac_gp = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(vertebral_fracture_snomed))
     .where(
-        clinical_events.date.is_after(cohort.index_date)
+        clinical_events.date.is_after(vert_frac_event_start)
         & clinical_events.date.is_on_or_before(study_end_date)
     )
     .sort_by(clinical_events.date)
@@ -610,7 +664,7 @@ subsequent_vert_frac_hes = (
     apcs
     .where(apcs.all_diagnoses.contains_any_of(vertebral_fracture_icd))
     .where(
-        apcs.admission_date.is_after(cohort.index_date) 
+        apcs.admission_date.is_after(vert_frac_event_start) 
         & apcs.admission_date.is_on_or_before(study_end_date)
     )
     .sort_by(apcs.admission_date)
@@ -626,12 +680,22 @@ dataset.subsequent_vert_frac_date = minimum_of(
 # -------------------------------------------------------------------------------------------------
 # Subsequent wrist fracture
 # -------------------------------------------------------------------------------------------------
+# Set start date to capture subsequent events
+# If the patients are in the wrist fracture cohort (cases and controls),
+# set the start date to (day after) 6 months after their index date to avoid capturing 
+# readmission or re-recording of the same fracture
+# For other fracture cohorts, capture any event after the index date
+wrist_frac_event_start = case(
+    when(cohort.fracture_type == "wrist").then(cohort.index_date + months(6)),
+    otherwise = cohort.index_date
+)
+
 # Get earliest GP record for wrist fracture after the index date
 subsequent_wrist_frac_gp = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(wrist_fracture_snomed))
     .where(
-        clinical_events.date.is_after(cohort.index_date)
+        clinical_events.date.is_after(wrist_frac_event_start)
         & clinical_events.date.is_on_or_before(study_end_date)
     )
     .sort_by(clinical_events.date)
@@ -643,7 +707,7 @@ subsequent_wrist_frac_hes = (
     apcs
     .where(apcs.all_diagnoses.contains_any_of(wrist_fracture_icd))
     .where(
-        apcs.admission_date.is_after(cohort.index_date) 
+        apcs.admission_date.is_after(wrist_frac_event_start) 
         & apcs.admission_date.is_on_or_before(study_end_date)
     )
     .sort_by(apcs.admission_date)
@@ -659,12 +723,22 @@ dataset.subsequent_wrist_frac_date = minimum_of(
 # -------------------------------------------------------------------------------------------------
 # Subsequent proximal humerus fracture
 # -------------------------------------------------------------------------------------------------
+# Set start date to capture subsequent events
+# If the patients are in the proximal humerus fracture cohort (cases and controls),
+# set the start date to (day after) 6 months after their index date to avoid capturing 
+# readmission or re-recording of the same fracture
+# For other fracture cohorts, capture any event after the index date
+hum_frac_event_start = case(
+    when(cohort.fracture_type == "prox_humerus").then(cohort.index_date + months(6)),
+    otherwise = cohort.index_date
+)
+
 # Get earliest GP record for proximal humerus fracture after the index date
 subsequent_hum_frac_gp = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(prox_humerus_fracture_snomed))
     .where(
-        clinical_events.date.is_after(cohort.index_date)
+        clinical_events.date.is_after(hum_frac_event_start)
         & clinical_events.date.is_on_or_before(study_end_date)
     )
     .sort_by(clinical_events.date)
@@ -676,7 +750,7 @@ subsequent_hum_frac_hes = (
     apcs
     .where(apcs.all_diagnoses.contains_any_of(prox_humerus_fracture_icd))
     .where(
-        apcs.admission_date.is_after(cohort.index_date) 
+        apcs.admission_date.is_after(hum_frac_event_start) 
         & apcs.admission_date.is_on_or_before(study_end_date)
     )
     .sort_by(apcs.admission_date)
@@ -688,3 +762,77 @@ dataset.subsequent_hum_frac_date = minimum_of(
     subsequent_hum_frac_gp.date, 
     subsequent_hum_frac_hes.admission_date
 )
+
+# -------------------------------------------------------------------------------------------------
+# eFI 
+# -------------------------------------------------------------------------------------------------
+
+def efi_deficit_exists_week_before_index(codelist):
+    return(
+        clinical_events
+        .where(clinical_events.snomedct_code.is_in(codelist))
+        .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+        .exists_for_patient()
+    )
+
+# Binary indicator only
+efi_arthritis = efi_deficit_exists_week_before_index(efi_arthritis_snomed)
+efi_cerebrovascular_disease = efi_deficit_exists_week_before_index(efi_cerebrovascular_disease_snomed)
+efi_diabetes = efi_deficit_exists_week_before_index(efi_diabetes_snomed)
+efi_dizziness = efi_deficit_exists_week_before_index(efi_dizziness_snomed)
+efi_dyspnoea = efi_deficit_exists_week_before_index(efi_dyspnoea_snomed)
+efi_foot_prob = efi_deficit_exists_week_before_index(efi_foot_prob_snomed)
+efi_fragility_frac = efi_deficit_exists_week_before_index(efi_fragility_frac_snomed)
+efi_hearing_impairment = efi_deficit_exists_week_before_index(efi_hearing_impairment_snomed)
+efi_hf = efi_deficit_exists_week_before_index(efi_hf_snomed)
+efi_heart_valve_disease = efi_deficit_exists_week_before_index(efi_heart_valve_disease_snomed)
+efi_housebound = efi_deficit_exists_week_before_index(efi_housebound_snomed)
+efi_hypotension_syncope = efi_deficit_exists_week_before_index(efi_hypotension_syncope_snomed)
+efi_ihd = efi_deficit_exists_week_before_index(efi_ihd_snomed)
+efi_mobility_prob = efi_deficit_exists_week_before_index(efi_mobility_prob_snomed)
+efi_parkinsonism_tremor = efi_deficit_exists_week_before_index(efi_parkinsonism_tremor_snomed)
+efi_peptic_ulcer = efi_deficit_exists_week_before_index(efi_peptic_ulcer_snomed)
+efi_needs_care = efi_deficit_exists_week_before_index(efi_needs_care_snomed)
+efi_skin_ulcer = efi_deficit_exists_week_before_index(efi_skin_ulcer_snomed)
+efi_sleep_disturbance = efi_deficit_exists_week_before_index(efi_sleep_disturbance_snomed)
+efi_social_vulnerability = efi_deficit_exists_week_before_index(efi_social_vulnerability_snomed)
+efi_urinary_incontinence = efi_deficit_exists_week_before_index(efi_urinary_incontinence_snomed)
+efi_urinary_disease = efi_deficit_exists_week_before_index(efi_urinary_disease_snomed)
+efi_visual_impairment = efi_deficit_exists_week_before_index(efi_visual_impairment_snomed)
+
+# Additional
+efi_activity_limitation = efi_deficit_exists_week_before_index(efi_activity_limitation_snomed)
+# Original method uses Barthel index, but not including here as there are different scales
+
+efi_anaemia_haematinic = efi_deficit_exists_week_before_index(efi_anaemia_haematinic_snomed)
+# haem calc
+
+efi_af = efi_deficit_exists_week_before_index(efi_af_snomed)
+# Chads score
+
+efi_ckd = efi_deficit_exists_week_before_index(efi_ckd_snomed)
+# eGFR
+
+efi_falls = efi_deficit_exists_week_before_index(efi_falls_snomed)
+# falls num
+
+efi_hypertension = efi_deficit_exists_week_before_index(efi_hypertension_snomed)
+# sys bp dias bp
+
+efi_memory_prob = efi_deficit_exists_week_before_index(efi_memory_prob_snomed)
+# mem num
+
+efi_osteoporosis = efi_deficit_exists_week_before_index(efi_osteoporosis_snomed)
+# dxa
+
+efi_pvd = efi_deficit_exists_week_before_index(efi_pvd_snomed)
+# abpi
+
+efi_resp_disease = efi_deficit_exists_week_before_index(efi_resp_disease_snomed)
+# copd 
+
+efi_thyroid_disease = efi_deficit_exists_week_before_index(efi_thyroid_disease_snomed)
+# tsh
+
+efi_weight_loss_anorexia = efi_deficit_exists_week_before_index(efi_weight_loss_anorexia_snomed)
+
