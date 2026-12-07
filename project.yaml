@@ -184,6 +184,21 @@ actions:
       highly_sensitive:
         attributes: output/prox_humerus_case_matching_attributes.csv.gz
 
+  # Prepare one ehrQL input per fracture type and matching role.
+  prepare_baseline_cohort_inputs:
+    run: python:v2 python analysis/s2_matching/shared/prepare_baseline_cohort_inputs.py
+    needs: [combine_matched_cohort]
+    outputs:
+      highly_sensitive:
+        hip_cases: output/baseline_input_hip_cases.arrow
+        hip_controls: output/baseline_input_hip_controls.arrow
+        vertebral_cases: output/baseline_input_vertebral_cases.arrow
+        vertebral_controls: output/baseline_input_vertebral_controls.arrow
+        wrist_cases: output/baseline_input_wrist_cases.arrow
+        wrist_controls: output/baseline_input_wrist_controls.arrow
+        prox_humerus_cases: output/baseline_input_prox_humerus_cases.arrow
+        prox_humerus_controls: output/baseline_input_prox_humerus_controls.arrow
+
   # Regenerate this section with Rscript scripts/create_project.R.
   # BEGIN generated quarterly matching actions
 
