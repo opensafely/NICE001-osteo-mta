@@ -1,5 +1,4 @@
 
-
 # load in libraries that might be useful and the data
 
 library(ggplot2)
@@ -46,11 +45,11 @@ index_hip_outcome_hip_cox_data <- tte_fracture_dataset %>%
 
 index_hip_outcome_hip_cox_data_split <- survSplit(
   Surv(time, event) ~ ., data = index_hip_outcome_hip_cox_data,
-  cut = c(182, 365, 730, 1095, 1460, 1825, 3650),
+  cut = c(365),
   start = "tstart", episode = "period"
 ) %>%
   mutate(period = factor(period, labels =
-    c("0-6m", "6-12m", "12-24m", "24-36m", "36-48m","48-60m", ">5 years")))
+    c("0-12m", ">12m")))
 
     # fit the model
 
