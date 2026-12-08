@@ -47,4 +47,4 @@ actions:
     needs: [4_tte_fracture_descs]
     outputs:
       moderately_sensitive:
-        modelling_results: output/4_tte_index_hip_outcome_hip_results.csv
+        modelling_results: output/4_index_hip_outcome_hip_combined_results.csv
