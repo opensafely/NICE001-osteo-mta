@@ -33,9 +33,18 @@ actions:
       moderately_sensitive:
         descriptive_table: output/3_descriptive_results.csv
 
- 4_tte_fracture:
-    run: r:v3 analysis/4_tte_fracture.R
+ 4_tte_fracture_descs:
+    run: r:v3 analysis/4_tte_fracture_descs.R
     needs: [1_data_preparation]
     outputs:
       moderately_sensitive:
         descriptive_table: output/4_tte_descriptives.csv
+      highly_sensitive:
+        dataset: analysis/4_tte_fracture_dataset.csv   
+
+ 4_tte_fracture_modelling:
+    run: r:v3 analysis/4_tte_fracture_modelling.R
+    needs: [4_tte_fracture_descs]
+    outputs:
+      moderately_sensitive:
+        modelling_results: output/4_tte_index_hip_outcome_hip_results.csv
