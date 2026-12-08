@@ -4,13 +4,6 @@ from ehrql import codelist_from_csv
 # Read in codelists 
 # -------------------------------------------------------------------------------------------------
 
-# # Xi's ethnicity codes
-# ethnicity_snomed = codelist_from_csv(
-#     "local_codelists/user-xixiong-ethnicity-with-class.csv",
-#     column = "code",
-#     category_column = "class",
-# )
-
 ethnicity_snomed = codelist_from_csv(
     "codelists/opensafely-ethnicity-snomed-0removed.csv",
     column = "code",

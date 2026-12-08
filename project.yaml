@@ -248,3 +248,102 @@ actions:
     outputs:
       moderately_sensitive:
         qa: output/final_hip_matching_2024_qa_sdc.csv
+
+  get_baseline_variables_and_outcomes_hip_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/baseline_variables_and_outcomes_hip_cases.arrow
+      --
+      --input_file output/baseline_input_hip_cases.arrow
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/baseline_variables_and_outcomes_hip_cases.arrow
+  
+  get_baseline_variables_and_outcomes_hip_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/baseline_variables_and_outcomes_hip_controls.arrow
+      --
+      --input_file output/baseline_input_hip_controls.arrow
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/baseline_variables_and_outcomes_hip_controls.arrow
+
+  get_baseline_variables_and_outcomes_vertebral_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/baseline_variables_and_outcomes_vertebral_cases.arrow
+      --
+      --input_file output/baseline_input_vertebral_cases.arrow
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/baseline_variables_and_outcomes_vertebral_cases.arrow
+
+  get_baseline_variables_and_outcomes_vertebral_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/baseline_variables_and_outcomes_vertebral_controls.arrow
+      --
+      --input_file output/baseline_input_vertebral_controls.arrow
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/baseline_variables_and_outcomes_vertebral_controls.arrow
+
+  get_baseline_variables_and_outcomes_wrist_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/baseline_variables_and_outcomes_wrist_cases.arrow
+      --
+      --input_file output/baseline_input_wrist_cases.arrow
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/baseline_variables_and_outcomes_wrist_cases.arrow
+
+  get_baseline_variables_and_outcomes_wrist_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/baseline_variables_and_outcomes_wrist_controls.arrow
+      --
+      --input_file output/baseline_input_wrist_controls.arrow
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/baseline_variables_and_outcomes_wrist_controls.arrow
+
+  get_baseline_variables_and_outcomes_prox_humerus_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/baseline_variables_and_outcomes_prox_humerus_cases.arrow
+      --
+      --input_file output/baseline_input_prox_humerus_cases.arrow
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/baseline_variables_and_outcomes_prox_humerus_cases.arrow
+
+  get_baseline_variables_and_outcomes_prox_humerus_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/baseline_variables_and_outcomes_prox_humerus_controls.arrow
+      --
+      --input_file output/baseline_input_prox_humerus_controls.arrow
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/baseline_variables_and_outcomes_prox_humerus_controls.arrow
+
+
+  

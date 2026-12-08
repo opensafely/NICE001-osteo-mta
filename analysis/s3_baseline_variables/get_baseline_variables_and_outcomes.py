@@ -3,6 +3,8 @@
 # Currently for hip fracture cases with index date in 2024 and their controls only
 # Change input file path when ready
 
+from pathlib import Path
+
 import datetime
 
 from ehrql import (
@@ -16,6 +18,7 @@ from ehrql import (
     maximum_of,
     minimum_of,
     weeks,
+    get_parameter,
 )
 
 from ehrql.tables.tpp import (
@@ -103,11 +106,9 @@ from baseline_var_outcomes_codelists import (
     efi_score_snomed,
 )
 
-# Specify paths for files
-# File with final cases and controls
-cases_and_controls_file = (
-    "output/matched_combined_hip_2024.arrow"
-)
+# Get path for file with final cases or controls for a fracture type, after matching
+# output/baseline_input_<fracture_type>_<role>.arrow
+input_file = get_parameter("input_file", type=Path)
 
 # Set parameters
 study_end_date = "2026-01-31"
@@ -117,7 +118,7 @@ study_end_date = "2026-01-31"
 # -------------------------------------------------------------------------------------------------
 # Read in patient ID for cases and controls and their index date
 cohort = table_from_file(
-    cases_and_controls_file,
+    input_file,
     columns={
         "index_date": datetime.date,
         "fracture_type": str,
