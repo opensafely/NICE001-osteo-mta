@@ -69,6 +69,7 @@ index_hip_outcome_hip_cox_data_split <- survSplit(
 
 # One row per expected comparison
 # Define exact ordering
+# note all numeric values from model set to 9999
 ages <- c("50-59", "60-69", "70-79", "80-89", "90-99")
 sexes <- c("0", "1")
 periods <- c("0-12m", ">12m")
@@ -132,7 +133,8 @@ index_hip_outcome_hip_model_x <- safe_cox(
 # moving on to extracting output
 
 # list of variables adjusted for in model which will not be included in the output, so need to be removed from emmeans() which follows
-# call these nuisance, will call a couple of times below
+# otherwise they'll clog up the output table
+# call these nuisance, will use a couple of times below
 nuisance <- c(
   "ethnicity", "corticosteroid_use", "rheum_sle",
   "fh_osteoporosis", "alcohol", "smoking",
@@ -196,8 +198,9 @@ index_hip_outcome_hip_results_x <- if (!is.null(index_hip_outcome_hip_model_x)) 
 
 
 # p-value for likelihood ratio test between the two models, i.e. test for improvement from addition of the age/sex interaction
-
 # Use 9999 if either model or the test fails
+# and further condition setting it to 9999 if it's still na
+
 index_hip_outcome_hip_p_value_x <- if (!is.null(index_hip_outcome_hip_model) && !is.null(index_hip_outcome_hip_model_x)) {
   tryCatch(
     anova(index_hip_outcome_hip_model, index_hip_outcome_hip_model_x, test = "Chisq")[2, "Pr(>|Chi|)"],
@@ -209,13 +212,18 @@ if (is.na(index_hip_outcome_hip_p_value_x))
   index_hip_outcome_hip_p_value_x <- 9999
 
 
-# Combine successful results
+# Combine results from the two models
 actual <- bind_rows(
   index_hip_outcome_hip_results,
   index_hip_outcome_hip_results_x
 )
 
-# Only modify if results exist
+# Now only modify the placeholder results if some results from the models exist (i.e. object "actual" has a non-zero number of rows)
+# the actual replacement of values is done using rows_update()
+
+# this just sets age and sex to NA for the instance where these were previously defined as 'all' in model output - this is just
+# to exactly match the expected output in the placeholder table which leaves these NA for the model not stratifying by age and sex
+# can change at some point but not broken
 if (nrow(actual) > 0) {
   actual <- actual %>%
     mutate(
@@ -224,6 +232,7 @@ if (nrow(actual) > 0) {
     )
 }
 
+# now do the row update, takes placeholder table and insert actual values where they match on the listed characteristics
 # Replace placeholders with available estimates
 combined_results <- if (nrow(actual) > 0) {
   rows_update(
@@ -235,6 +244,7 @@ combined_results <- if (nrow(actual) > 0) {
   placeholder
 } 
 
+# now just some formatting and rearranging of columns in the results table
 combined_results <- combined_results %>%
   mutate(
     lrt_p_value = index_hip_outcome_hip_p_value_x,
