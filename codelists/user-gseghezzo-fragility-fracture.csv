@@ -1,0 +1,844 @@
+code,term
+10310006,Open fracture of C1-C4 level with incomplete spinal cord lesion
+10575009,Open fracture of vertebral column with spinal cord injury
+10817981000119109,Open fracture of midcervical section of right femur
+10820181000119103,Open fracture of distal end of left femur
+10821851000119109,Open fracture of base of neck of right femur
+10821891000119104,Open fracture of base of neck of left femur
+10822371000119100,Open fracture of distal end of right femur
+10834301000119104,Open subcapital fracture of right femur
+10838021000119103,Open subcapital fracture of left femur
+10838061000119108,Open fracture of midcervical section of left femur
+111633007,Open fracture of sacrum AND/OR coccyx with complete cauda equina lesion
+111640008,Closed fracture of radius
+111641007,Open fracture of neck of radius
+11306121000119102,Open avulsion fracture of anterior inferior spine of right ilium
+11306161000119107,Open avulsion fracture of anterior inferior spine of left ilium
+11306521000119109,Open fracture of right ilium
+11306561000119104,Open fracture of left ilium
+11306841000119101,Multiple closed anterior-posterior compression fractures of pelvis with stable pelvic ring
+11306881000119106,Multiple closed anterior-posterior compression fractures of pelvis with unstable pelvic ring
+11307081000119101,Closed fracture of anterior column of right acetabulum
+11307161000119109,Closed transverse and posterior wall fracture of right acetabulum
+11307201000119104,Closed fracture of right acetabulum
+11307241000119102,Closed transverse and posterior wall fracture of left acetabulum
+11307281000119107,Closed fracture of left acetabulum
+11307561000119101,Closed fracture of roof of right acetabulum
+11307601000119101,Closed fracture of roof of left acetabulum
+11307961000119106,Pathologic fracture of pelvis at site of neoplasm
+11308801000119104,Multiple open anterior-posterior compression fractures of pelvis with unstable pelvic ring
+11308841000119102,Multiple open lateral compression fractures of pelvis with unstable pelvic ring
+11308881000119107,Multiple open vertical shear fractures of pelvis with unstable pelvic ring
+11308921000119100,Multiple open anterior-posterior compression fractures of pelvis with stable pelvic ring
+11308961000119105,Multiple open lateral compression fractures of pelvis with stable pelvic ring
+11310521000119109,Closed fracture of first thoracic vertebra
+11310561000119104,Closed fracture of second thoracic vertebra
+11310601000119104,Closed fracture of third thoracic vertebra
+11310641000119102,Closed fracture of fourth thoracic vertebra
+11310841000119101,Closed fracture of first lumbar vertebra
+11310881000119106,Closed fracture of second lumbar vertebra
+11310921000119104,Closed fracture of third lumbar vertebra
+11310961000119109,Closed fracture of fourth lumbar vertebra
+11311001000119101,Closed fracture of fifth lumbar vertebra
+11311041000119104,Open fracture of first thoracic vertebra
+11311081000119109,Open fracture of second thoracic vertebra
+11311121000119106,Open fracture of third thoracic vertebra
+11311161000119101,Open fracture of fourth thoracic vertebra
+11311361000119103,Secondary osteoporotic fracture of thoracic vertebra
+11311401000119107,Pathological fracture of thoracic vertebra due to neoplastic disease
+11311441000119109,Secondary osteoporotic fracture of lumbar vertebra
+11311481000119104,Pathologic fracture of lumbar vertebra at site of neoplasm
+11311521000119104,Secondary osteoporotic fracture of cervical vertebra
+11311561000119109,Pathologic fracture of cervical vertebra at site of neoplasm
+11311601000119109,Osteoporotic fracture of vertebra
+11311641000119106,Osteoporotic fracture of sacral vertebra
+11311681000119101,Pathologic fracture of vertebra at site of neoplasm
+11311721000119107,Pathologic fracture of sacral vertebra at site of neoplasm
+11311761000119102,Pathological fracture of sacral vertebra
+11311801000119105,Secondary osteoporotic fracture of vertebra
+11311841000119107,Secondary osteoporotic fracture of sacral vertebra
+11311881000119102,Open fracture of first lumbar vertebra
+11311921000119109,Open fracture of second lumbar vertebra
+11311961000119104,Open fracture of third lumbar vertebra
+11312001000119108,Open fracture of fourth lumbar vertebra
+11312041000119105,Open fracture of fifth lumbar vertebra
+11312081000119100,Stress fracture of occipito atlanto axial vertebra
+11312121000119103,Stress fracture of cervical vertebra
+11312161000119108,Stress fracture of thoracic vertebra
+11312201000119103,Stress fracture of lumbar vertebra
+11314841000119105,Secondary osteoporotic fracture
+1144497004,Pathological fracture of pelvis and femur
+1144498009,Fracture malunion of pelvis and femur
+11783081000119106,Closed traumatic posterior dislocation of right hip joint
+11783121000119108,Closed traumatic posterior dislocation of left hip joint
+11783241000119105,Closed traumatic anterior dislocation of right hip joint
+11783281000119100,Closed traumatic anterior dislocation of left hip joint
+11783321000119105,Closed traumatic dislocation of right hip joint
+11783361000119100,Closed traumatic dislocation of left hip joint
+11874341000119106,Osteoporotic fracture of left rib
+11874381000119101,Osteoporotic fracture of right rib
+123534001,Cauda equina injury co-occurrent and due to closed fracture of sacrum AND/OR coccyx
+123535000,Cauda equina injury co-occurrent and due to open fracture of sacrum AND/OR coccyx
+123618009,Closed reverse Colles' fracture
+123619001,Open reverse Colles' fracture
+123971006,Colles' fracture
+123972004,Reversed Colles' fracture
+125606003,Fracture of cervical spine
+125607007,Fracture of thoracic spine
+125608002,Fracture of lumbar spine
+125871005,Fracture of coccyx
+125872003,Fracture of sacrum
+1259199002,Revision of open reduction of fracture of bone of spine and internal fixation using bone screw internal spinal fixation system
+12676007,Fracture of radius
+1269459006,Central cord syndrome of cervical spinal cord. due to open fracture at C1-C4 level
+1269461002,Central cord syndrome of cervical spinal cord due to open fracture at C5-C7 level
+1269520004,Injury of cervical spinal cord due to closed fracture of cervical spine
+1269521000,Injury of cervical spinal cord due to open fracture of cervical spine
+127287001,Intertrochanteric fracture
+12746007,Open transcervical fracture of femur
+1279741006,Open fracture of metaphysis of distal radius
+1279876004,Central cord syndrome of lumbar spinal cord due to open spinal fracture
+1279877008,Central cord syndrome of lumbar spinal cord due to closed spinal fracture
+1279881008,Closed fracture of metaphysis of distal end of radius
+1279898008,Central cord syndrome of thoracic spinal cord due to closed fracture at T1-T6 level
+1279909006,Central cord syndrome of thoracic spinal cord due to closed fracture at T7-T12 level
+1279915006,Central cord syndrome of thoracic spinal cord due to open fracture at T1-T6 level
+1279921005,Central cord syndrome of thoracic spinal cord due to open fracture at T7-T12 level
+1285724007,Fracture of distal end of left radius
+1287944007,Open reduction of fracture of femur and internal fixation using cable
+1290438001,Central cord syndrome of cervical spinal cord due to closed fracture at C1-C4 level
+1290439009,Central cord syndrome of cervical spinal cord due to closed fracture at C5-C7 level
+1292974007,Fracture of ramus of pubis
+1292980004,Closed fracture of pubic ramus
+1292981000,Open fracture of pubic ramus
+1295480004,Osteoporotic fracture due to idiopathic osteoporosis
+1295483002,Osteoporotic fracture due to postmenopausal osteoporosis
+1295484008,Osteoporotic fracture due to disuse osteoporosis
+12960001000004104,Fracture of left radius
+1303377000,Fracture of bone of left femur
+1303378005,Fracture of bone of right femur
+13194006,Anterior cord syndrome co-occurrent and due to closed fracture of T7-T12 level
+1340005000,Fracture of distal epiphysis of femur
+13456001,Closed fracture of T1-T6 level with incomplete spinal cord lesion
+137721000119102,History of vertebral stress fracture
+137731000119104,History of traumatic vertebral fracture
+137741000119108,History of hip stress fracture
+137751000119105,History of pathological vertebral fracture
+137761000119107,History of fracture of hip due to traumatic event
+137771000119101,History of pathological hip fracture
+13960001000004106,Fracture of pubic tubercle
+14493003,Anterior cord syndrome co-occurrent and due to closed fracture of T1-T6 level
+15474008,Open fracture of pelvis
+15724005,Fracture of vertebral column without spinal cord injury
+15911931000119102,Open fracture of head of left femur
+15912091000119107,Open fracture of head of right femur
+15912331000119106,Closed fracture of head of left femur
+15912431000119100,Closed fracture of head of right femur
+15912531000119101,Closed fracture of trochanter of left femur
+15912631000119102,Closed fracture of trochanter of right femur
+15970001000004108,Periprosthetic fracture of proximal femur
+16542861000119107,Closed fracture of metaphysis of distal end of left radius
+16542901000119101,Closed fracture of metaphysis of distal end of right radius
+16543151000119106,Open fracture of metaphysis of distal right radius
+16543671000119105,Open fracture of metaphysis of distal left radius
+16695002,Open fracture of T1-T6 level with spinal cord injury
+16769891000119103,Closed fracture of anterior column of left acetabulum
+1705000,Closed fracture of base of neck of femur
+17222009,Closed fracture of distal end of radius
+1734006,Fracture of vertebral column with spinal cord injury
+17616007,Closed fracture of ilium
+178726008,Revision to open reduction spinal fracture and external fixation
+178741008,Revision to open reduction spinal fracture and internal fixation with wire
+178742001,Revision to open reduction spinal fracture and internal fixation with plate
+178743006,Revision to open reduction spinal fracture and internal fixation with rod system
+178744000,Revision to open reduction spinal fracture and internal fixation with segmental wire system
+178745004,Revision to open reduction spinal fracture and internal fixation with internal fixator
+179011007,Primary open reduction & fixation fracture neck femur with named variants: [screw] or [nail] or [plate] or [multiple pins]
+179018001,Primary open reduction and internal fixation of proximal femoral fracture with screw/nail and intramedullary device
+179064006,Revision to open reduction and external fixation of proximal femoral fracture
+179066008,Revision to open reduction and internal fixation of proximal femoral fracture with screw/nail and intramedullary device
+179067004,Revision to open reduction and internal fixation of proximal femoral fracture with screw/nail and plate device
+179074009,Revision to open reduction of fracture and external fixation
+179076006,Revision to open reduction of fracture and locked reamed intramedullary nail fixation
+179077002,Revision to open reduction of fracture and locked unreamed intramedullary nail fixation
+179078007,Revision to open reduction of fracture and unlocked reamed intramedullary nail fixation
+179079004,Revision to open reduction of fracture and unlocked unreamed intramedullary nail fixation
+179080001,Revision to open reduction of fracture and internal fixation with K-wire
+179081002,Revision to open reduction of fracture and internal fixation with tension band wiring
+179082009,Revision to open reduction of fracture and internal fixation with cerclage wiring
+179083004,Revision to open reduction of fracture and internal fixation with screw(s)
+179084005,Revision to open reduction of fracture and internal fixation with plate
+179085006,Revision to open reduction of fracture and internal fixation with multiple implant types
+179087003,Revision to open reduction of fracture and intramedullary nail fixation
+179091008,Closed reduction and internal fixation proximal femoral fracture with screw/nail device alone (& [Smith-Petersen nail] or [Garden screw] or [Richard's screw])
+179097007,Primary internal fixation(without reduction) of proximal femoral fracture with screw/nail and intramedullary device
+179102005,Revision to internal fixation(without reduction) of proximal femoral fracture with screw/nail and plate device
+179104006,Primary closed reduction and internal fixation of proximal femoral fracture with screw/nail and intramedullary device
+179105007,Primary closed reduction and internal fixation of proximal femoral fracture with screw/nail and plate device
+179106008,Revision to closed reduction and internal fixation of proximal femoral fracture with screw/nail device alone
+179107004,Revision to closed reduction and internal fixation of proximal femoral fracture with screw/nail and intramedullary device
+179138003,Primary closed reduction and external fixation of proximal femoral fracture
+179139006,Revision to closed reduction and external fixation of proximal femoral fracture
+179159005,Closed reduction of fracture of hip
+179172006,Closed reduction of fracture of radius and/or ulna
+179691007,Revision to open reduction of fracture dislocation and fixation with wire(s)
+179692000,Revision to open reduction of fracture dislocation and external fixation
+179694004,Revision to open reduction of fracture dislocation and fixation with screw(s)
+179695003,Revision to open reduction of fracture dislocation and fixation with plate(s)
+18310001000004100,Fracture of distal end of right radius
+18960001000004105,Burst fracture of fourth thoracic vertebra
+18960007,Closed fracture of T7-T12 level with incomplete spinal cord lesion
+19259001,Closed fracture of upper end of radius AND ulna
+19652000,Open fracture of femoral condyle of femur
+198741000000106,"Closed fracture of femur, upper epiphysis"
+198751000000109,"Open fracture of femur, upper epiphysis"
+20100009,Closed fracture of intracapsular section of femur
+202831001,Fatigue fracture of vertebra
+203374004,Non-traumatic acute slipped upper femoral epiphysis
+203375003,Non-traumatic acute-on-chronic slipped upper femoral epiphysis
+203376002,Non-traumatic chronic slipped upper femoral epiphysis
+203441000,(Fracture: [pathological] or [spontaneous]) or (collapse of: [spine NOS] or [vertebra (NOS) or (osteoporotic)])
+203444008,Osteoporotic fracture due to postoophorectomy osteoporosis
+203446005,Pathological fracture co-occurrent and due to post-surgical malabsorption osteoporosis
+203447001,Osteoporotic fracture due to drug-induced osteoporosis
+203450003,Osteoporotic fracture of lumbar vertebra
+203451004,Osteoporotic fracture of thoracic vertebra
+203452006,Osteoporotic fracture of cervical vertebra
+20377001,Open fracture of C5-C7 level with incomplete spinal cord lesion
+206213006,Fracture of femur due to birth trauma
+207884008,Fracture of neck and trunk
+207895002,"Closed fracture atlas, isolated arch or articular process"
+207896001,"Closed fracture atlas, comminuted"
+207897005,"Closed fracture axis, odontoid process"
+207898000,"Closed fracture axis, spondylolysis"
+207899008,"Closed fracture axis, spinous process"
+207900003,"Closed fracture axis, transverse process"
+207901004,"Closed fracture axis, posterior arch"
+207902006,"Closed fracture axis, tricolumnar"
+207903001,"Closed fracture cervical vertebra, burst"
+207904007,"Closed fracture cervical vertebra, wedge"
+207905008,"Closed fracture cervical vertebra, spondylolysis"
+207906009,"Closed fracture cervical vertebra, spinous process"
+207907000,"Closed fracture cervical vertebra, transverse process"
+207908005,"Closed fracture cervical vertebra, posterior arch"
+207909002,"Closed fracture cervical vertebra, tricolumnar"
+207910007,Multiple closed fractures of cervical vertebrae
+207921003,"Open fracture atlas, isolated arch or articular process"
+207922005,"Open fracture atlas, comminuted"
+207923000,"Open fracture axis, odontoid process"
+207924006,"Open fracture axis, spondylolysis"
+207925007,"Open fracture axis, spinous process"
+207926008,"Open fracture axis, transverse process"
+207927004,"Open fracture axis, posterior arch"
+207928009,"Open fracture axis, tricolumnar"
+207929001,"Open fracture cervical vertebra, burst"
+207930006,"Open fracture cervical vertebra, wedge"
+207931005,"Open fracture cervical vertebra, spondylolysis"
+207932003,"Open fracture cervical vertebra, spinous process"
+207933008,"Open fracture cervical vertebra, transverse process"
+207934002,"Open fracture cervical vertebra, posterior arch"
+207935001,"Open fracture cervical vertebra, tricolumnar"
+207936000,Multiple open fractures of cervical vertebrae
+207938004,Closed fracture thoracic vertebra
+207939007,"Closed fracture thoracic vertebra, burst"
+207940009,"Closed fracture thoracic vertebra, wedge"
+207941008,"Closed fracture thoracic vertebra, spondylolysis"
+207942001,"Closed fracture thoracic vertebra, spinous process"
+207943006,"Closed fracture thoracic vertebra, transverse process"
+207944000,"Closed fracture thoracic vertebra, posterior arch"
+207945004,"Closed fracture thoracic vertebra, tricolumnar"
+207949005,Open fracture thoracic vertebra
+207950005,"Open fracture thoracic vertebra, burst"
+207951009,"Open fracture thoracic vertebra, wedge"
+207952002,"Open fracture thoracic vertebra, spondylolysis"
+207953007,"Open fracture thoracic vertebra, spinous process"
+207954001,"Open fracture thoracic vertebra, transverse process"
+207955000,"Open fracture thoracic vertebra, posterior arch"
+207956004,"Open fracture thoracic vertebra, tricolumnar"
+207957008,Closed fracture lumbar vertebra
+207958003,"Closed fracture lumbar vertebra, burst"
+207959006,"Closed fracture lumbar vertebra, wedge"
+207960001,"Closed fracture lumbar vertebra, spondylolysis"
+207961002,"Closed fracture lumbar vertebra, spinous process"
+207962009,"Closed fracture lumbar vertebra, transverse process"
+207963004,"Closed fracture lumbar vertebra, posterior arch"
+207964005,"Closed fracture lumbar vertebra, tricolumnar"
+207965006,Open fracture lumbar vertebra
+207966007,"Open fracture lumbar vertebra, burst"
+207967003,"Open fracture lumbar vertebra, wedge"
+207968008,"Open fracture lumbar vertebra, spondylolysis"
+207969000,"Open fracture lumbar vertebra, spinous process"
+207970004,"Open fracture lumbar vertebra, transverse process"
+207971000,"Open fracture lumbar vertebra, posterior arch"
+207972007,"Open fracture lumbar vertebra, tricolumnar"
+207974008,Closed fracture sacrum
+207975009,Closed compression fracture sacrum
+207976005,Closed vertical fracture of sacrum
+207977001,Open fracture sacrum
+207978006,Open compression fracture sacrum
+207979003,Open vertical fracture of sacrum
+207983003,Fracture of first cervical vertebra
+207984009,Fracture of second cervical vertebra
+207985005,Multiple fractures of cervical spine
+207986006,Fracture of lumbar spine and/or pelvis
+207993005,Multiple fractures of lumbar spine and/or pelvis
+208000003,"Closed spinal fracture with complete cervical cord lesion, C1-4"
+208001004,"Closed spinal fracture with anterior cervical cord lesion, C1-4"
+208003001,"Closed spinal fracture with posterior cervical cord lesion, C1-4"
+208006009,"Closed spinal fracture with complete cervical cord lesion, C5-7"
+208007000,"Closed spinal fracture with anterior cervical cord lesion, C5-7"
+208009002,"Closed spinal fracture with posterior cervical cord lesion, C5-7"
+208014003,"Open spinal fracture with complete cervical cord lesion, C1-4"
+208017005,"Open spinal fracture with posterior cervical cord lesion, C1-4"
+208020002,"Open spinal fracture with complete cervical cord lesion, C5-7"
+208022005,"Open spinal fracture with central cervical cord lesion, C5-7"
+208023000,"Open spinal fracture with posterior cervical cord lesion, C5-7"
+208026008,Closed fracture of thoracic spine with spinal cord lesion
+208028009,"Closed spinal fracture with complete thoracic cord lesion, T1-6"
+208029001,"Closed spinal fracture with anterior thoracic cord lesion, T1-6"
+208031005,"Closed spinal fracture with posterior thoracic cord lesion, T1-6"
+208034002,"Closed spinal fracture with complete thoracic cord lesion,T7-12"
+208035001,"Closed spinal fracture with anterior thoracic cord lesion,T7-12"
+208037009,"Closed spinal fracture with posterior thoracic cord lesion, T7-12"
+208042001,"Open spinal fracture with complete thoracic cord lesion, T1-6"
+208043006,"Open spinal fracture with anterior thoracic cord lesion, T1-6"
+208045004,"Open spinal fracture with posterior thoracic cord lesion, T1-6"
+208048002,"Open spinal fracture with complete thoracic cord lesion, T7-12"
+208051009,"Open spinal fracture with posterior thoracic cord lesion, T7-12"
+208054001,Closed fracture of lumbar spine with spinal cord lesion
+208056004,Closed spinal fracture with complete lumbar cord lesion
+208057008,Closed spinal fracture with anterior lumbar cord lesion
+208059006,Closed spinal fracture with posterior lumbar cord lesion
+208060001,Cauda equina lesion co-occurrent and due to closed spinal fracture
+208063004,Open spinal fracture with complete lumbar cord lesion
+208064005,Open spinal fracture with anterior lumbar cord lesion
+208066007,Open spinal fracture with posterior lumbar cord lesion
+208067003,Cauda equina lesion co-occurrent and due to open spinal fracture
+208071000,Complete cauda equina lesion co-occurrent and due to closed fracture of sacrum
+208078006,Complete cauda equina lesion co-occurrent and due to open fracture of sacrum
+208148000,"Closed fracture acetabulum, anterior column"
+208149008,"Closed fracture acetabulum, posterior column"
+208150008,"Closed fracture acetabulum, floor"
+208151007,"Closed fracture acetabulum, double column transverse"
+208157006,"Open fracture acetabulum, anterior column"
+208158001,"Open fracture acetabulum, posterior column"
+208159009,"Open fracture acetabulum, floor"
+208160004,"Open fracture acetabulum, double column transverse"
+208164008,Closed fracture pubis
+208166005,Closed stable fracture of multiple pubic rami
+208168006,Closed unstable fracture of multiple pubic rami
+208173000,Open stable fracture of multiple pubic rami
+208174006,Open unstable fracture of multiple pubic rami
+208181004,"Closed fracture pelvis, ischial tuberosity"
+208182006,"Closed fracture pelvis, anterior superior iliac spine"
+208183001,"Closed fracture pelvis, anterior inferior iliac spine"
+208184007,"Closed fracture pelvis, iliac wing"
+208185008,Closed vertical fracture of ilium
+208192003,"Open fracture pelvis, ischial tuberosity"
+208193008,"Open fracture pelvis, anterior superior iliac spine"
+208194002,"Open fracture pelvis, anterior inferior iliac spine"
+208195001,"Open fracture pelvis, iliac wing"
+208197009,Open vertical fracture of ilium
+208215006,Multiple fractures of thoracic spine
+208292008,Fracture of radius &/or ulna
+208296006,"Closed fracture proximal radius, comminuted"
+208304003,"Open fracture proximal radius, comminuted"
+208309008,"Closed fracture radius and ulna, middle"
+208312006,Open fracture of midshaft of radius and ulna
+208316009,Closed fracture: [Colles'] or [Smith's]
+208322000,Closed Galeazzi fracture
+208323005,Closed volar Barton's fracture
+208324004,Closed dorsal Barton's fracture
+208325003,Closed fracture radial styloid
+208326002,"Closed fracture distal radius, intra-articular, die-punch"
+208340001,Smith's fracture - open
+208341002,Open Galeazzi fracture
+208342009,Open volar Barton's fracture
+208343004,Open dorsal Barton's fracture
+208344005,Open fracture radial styloid
+208345006,"Open fracture distal radius, intra-articular, die-punch"
+208520007,Fracture: [neck of femur] or [hip]
+208521006,"Closed fracture proximal femur, transcervical"
+208523009,"Closed fracture proximal femur, transepiphyseal"
+208526001,Closed fracture of head of femur
+208528000,"Closed fracture proximal femur, subcapital, Garden grade I"
+208529008,"Closed fracture proximal femur, subcapital, Garden grade II"
+208530003,"Closed fracture proximal femur, subcapital, Garden grade III"
+208531004,"Closed fracture proximal femur, subcapital, Garden grade IV"
+208536009,"Open fracture proximal femur, transepiphyseal"
+208540000,"Open fracture proximal femur,subcapital, Garden grade unspec"
+208541001,Open subcapital fracture of proximal femur Garden grade I
+208542008,Open subcapital fracture of proximal femur Garden grade II
+208543003,Open subcapital fracture of proximal femur Garden grade III
+208544009,Open subcapital fracture of proximal femur Garden grade IV
+208548007,"Closed fracture of proximal femur, pertrochanteric"
+208549004,"Closed fracture of femur: [proximal, trochanteric section, unspecified] or [greater trochanter] or [lesser trochanter]"
+208550004,"Closed fracture proximal femur, intertrochanteric, two part"
+208551000,"Closed fracture proximal femur, subtrochanteric"
+208552007,"Closed fracture proximal femur, intertrochanteric, comminuted"
+208555009,"Open fracture of proximal femur, pertrochanteric"
+208557001,"Open fracture proximal femur, intertrochanteric, two part"
+208558006,"Open fracture proximal femur, subtrochanteric"
+208559003,"Open fracture proximal femur, intertrochanteric, comminuted"
+208562000,Pertrochanteric fracture
+208566002,(Closed fracture of neck of femur) or (hip fracture NOS)
+208578003,Closed fracture of lower epiphysis of femur
+208579006,"Closed fracture distal femur, medial condyle"
+208580009,"Closed fracture distal femur, lateral condyle"
+208581008,"Closed fracture distal femur, bicondylar (T-Y fracture)"
+208582001,"Closed fracture distal femur, comminuted/intra-articular"
+208587007,Open fracture of lower epiphysis of femur
+208588002,"Open fracture distal femur, medial condyle"
+208589005,"Open fracture distal femur, lateral condyle"
+208590001,"Open fracture distal femur, bicondylar (T-Y fracture)"
+208591002,"Open fracture distal femur, comminuted/intra-articular"
+208731002,Multiple fractures of femur
+208892001,Closed traumatic dislocation of hip
+208894000,"Closed traumatic dislocation hip joint, posterior"
+208895004,Closed traumatic obturator dislocation of hip
+208896003,"Closed traumatic dislocation hip joint, anterior"
+208904009,Closed traumatic subluxation hip joint
+208906006,"Closed traumatic subluxation hip joint, posterior"
+208907002,"Closed traumatic subluxation hip joint, anterior"
+209334003,Fracture dislocation or subluxation hip
+209335002,Closed fracture dislocation of hip joint
+209336001,Open fracture dislocation of hip joint
+209337005,Closed fracture subluxation of hip joint
+209338000,Open fracture subluxation of hip joint
+209390009,Closed fracture dislocation of pelvis
+209395004,Open fracture dislocation of pelvis
+209400003,Closed fracture subluxation of pelvis
+209405008,Open fracture subluxation of pelvis
+213350006,Fractures involving thorax with lower back and pelvis
+213361003,Fractures involving thorax with lower back and pelvis with limb(s)
+21978005,Anterior cord syndrome co-occurrent and due to open fracture of C1-C4 level
+22802006,Closed pertrochanteric fracture
+22973003,Closed fracture of vertebral column with spinal cord injury
+23813004,Open fracture of proximal end of radius
+239281003,Primary open reduction of fracture of neck of femur and open fixation using Deyerle multiple hip pinning
+239284006,Primary open reduction of fracture of neck of femur and open fixation using Charnley compression screw
+239285007,Primary open reduction of fracture of neck of femur and open fixation using dynamic hip screw
+239286008,Primary open reduction of fracture of neck of femur and open fixation using Richards screw
+239288009,Closed reduction and internal fixation of proximal femoral fracture with Richard's cannulated hip screw
+239290005,Closed reduction of intracapsular fracture of neck of femur and fixation using Smith-Petersen nail
+239291009,Primary open reduction of fracture of neck of femur and open fixation using Holt nail
+239292002,Primary open reduction of fracture of neck of femur and open fixation using Ross Brown nail
+240198002,Osteoporotic vertebral collapse
+25415003,Closed fracture of femur
+25529004,Open fracture of distal end of radius
+263067005,Fracture dislocation of symphysis pubis
+263068000,Fracture dislocation of spine
+263069008,Fracture dislocation of cervical spine
+263070009,Traumatic subluxation of intervertebral symphysis between axis and third cervical vertebra with fracture of pars interarticularis of axis
+263071008,Fracture dislocation of thoracic spine
+263072001,Fracture dislocation of lumbar spine
+263088001,Fracture dislocation of hip joint
+263096006,Fracture subluxation of symphysis pubis
+263179007,Fracture of transverse process of spine with spinal cord lesion
+263180005,Jefferson fracture
+263195007,Fracture of proximal end of radius
+263196008,Fracture of radial head
+263197004,Fracture of radial neck
+263198009,Fracture of shaft of radius
+263199001,Fracture of distal end of radius
+263200003,Volar Barton's fracture
+263201004,Dorsal Barton's fracture
+263206009,Fracture of proximal end of radius and ulna
+263208005,Fracture of distal end of radius and ulna
+263216001,Vertical fracture of ilium
+263217005,Fracture of iliac crest
+263219008,Fracture of multiple pubic rami
+263220002,Fracture of ischium
+263221003,Fracture of ischial tuberosity
+263222005,Multiple pelvic fractures
+263225007,Fracture of proximal end of femur
+263226008,Subcapital fracture of neck of femur
+263227004,Midcervical fracture of neck of femur
+263228009,Basicervical fracture of neck of femur
+263229001,Subtrochanteric fracture of femur
+263231005,Open fracture of base of neck of femur
+263232003,Fracture of distal end of femur
+263233008,"Closed fracture of femur, distal end"
+263234002,"Open fracture of femur, distal end"
+263235001,Supracondylar fracture femur
+263236000,Fracture of femoral condyle
+26442006,Closed fracture of shaft of femur
+265132005,Primary open reduction and internal fixation of proximal femoral fracture with screw/nail and plate device
+269061001,Fracture of vertebra without spinal cord lesion
+269062008,Closed fracture of cervical spine
+269063003,Closed fracture atlas
+269064009,Closed fracture axis
+269065005,Closed fracture of third cervical vertebra
+269066006,Closed fracture of fourth cervical vertebra
+269067002,Closed fracture of fifth cervical vertebra
+269068007,Closed fracture of sixth cervical vertebra
+269069004,Closed fracture of seventh cervical vertebra
+269070003,Open fracture of cervical spine
+269071004,Open fracture atlas
+269072006,Open fracture axis
+269073001,Open fracture of third cervical vertebra
+269074007,Open fracture of fourth cervical vertebra
+269075008,Open fracture of fifth cervical vertebra
+269076009,Open fracture of sixth cervical vertebra
+269077000,Open fracture of seventh cervical vertebra
+269083002,Closed Colles' fracture
+26938002,Open intertrochanteric fracture
+270507001,Pathological fracture of thoracic vertebra
+270508006,Pathological fracture of lumbar vertebra
+27094009,Skillern's fracture
+271576001,Galeazzi fracture dislocation
+271963003,Fracture of iliac wing
+272300006,Closed reduction of fracture of femur with internal fixation
+274146004,Pathological fracture of vertebra
+274155001,Fracture of lumbar spine - no cord lesion
+274156000,Fracture of cervical spine with cord lesion
+274157009,Fracture of thoracic spine with cord lesion
+274158004,Fracture of lumbar spine with cord lesion
+275338001,Closed subcapital fracture of femur
+275339009,Open subcapital fracture of femur
+275340006,Closed fracture of greater trochanter of femur
+275341005,Closed fracture of lesser trochanter of femur
+275342003,Open fracture of lesser trochanter of femur
+275343008,Open fracture of greater trochanter of femur
+275365008,Birth fracture of radius
+27937002,Anterior cord syndrome co-occurrent and due to open fracture of T7-T12 level
+281527002,Fracture of radial styloid
+281907005,Fracture dislocation of thoracolumbar junction
+281908000,Fracture dislocation of cervicothoracic junction
+281909008,Fracture dislocation of lumbosacral junction
+281910003,Fracture of odontoid peg
+281911004,Teardrop fracture of cervical vertebra
+281912006,Wedge fracture of cervical vertebra
+281913001,Crush fracture of cervical vertebra
+281914007,Burst fracture of cervical vertebra
+281915008,Fracture of pedicle of cervical vertebra
+281916009,Fracture of transverse process of cervical vertebra
+281917000,Fracture of lamina of cervical vertebra
+281918005,Fracture of spinous process of cervical vertebra
+281919002,Two column fracture of cervical vertebra
+281920008,Three column fracture of cervical vertebra
+281921007,Teardrop fracture of thoracic vertebra
+281922000,Wedge fracture of thoracic vertebra
+281923005,Crush fracture of thoracic vertebra
+281924004,Burst fracture of thoracic vertebra
+281925003,Fracture of pedicle of thoracic vertebra
+281926002,Fracture of transverse process of thoracic vertebra
+281927006,Fracture of lamina of thoracic vertebra
+281928001,Fracture of spinous process of thoracic vertebra
+281929009,Two column fracture of thoracic vertebra
+281930004,Three column fracture of thoracic vertebra
+281931000,Teardrop fracture of lumbar vertebra
+281932007,Wedge fracture of lumbar vertebra
+281933002,Crush fracture of lumbar vertebra
+281934008,Burst fracture of lumbar vertebra
+281935009,Fracture of pedicle of lumbar vertebra
+281936005,Fracture of transverse process of lumbar vertebra
+281937001,Fracture of lamina of lumbar vertebra
+281938006,Fracture of spinous process of lumbar vertebra
+281940001,Two column fracture of lumbar vertebra
+281941002,Three column fracture of lumbar vertebra
+28490001000004108,Compression fracture of second lumbar vertebra
+28576007,Open fracture of femur
+29110001000004106,Fracture of pedicle of fourth cervical vertebra
+29120001000004103,Fracture of pedicle of fifth cervical vertebra
+29580001000004102,Burst fracture of ninth thoracic vertebra
+30060003,Duverney's fracture
+301032005,Fracture of superior pubic ramus
+301033000,Fracture of inferior pubic ramus
+301034006,Fracture of greater trochanter
+301757009,Central fracture dislocation acetabulum
+302034009,Fracture subluxation of hip joint
+30489009,Open fracture of intracapsular section of femur
+306171000000106,Fragility fracture
+307137009,Anterior wedge fracture of vertebra
+307712005,Open Barton's fracture
+307713000,Closed Barton's fracture
+308145001,Pathological fracture of cervical vertebra
+30905007,Closed supracondylar fracture of femur
+31033002,Closed fracture of T1-T6 level with posterior cord syndrome
+311426001,Revision open reduction and fixation of fracture
+311806008,Osteoporotic collapse of cervical vertebra
+311814002,Closed multiple fractures of thoracic spine
+311815001,Open multiple fracture of thoracic spine
+311848001,Open fractures involving head with neck
+311862008,Closed fracture involving thorax with lower back and pelvis and limbs
+311864009,Open fracture involving thorax with lower back and pelvis and limbs
+311890007,Osteoporotic collapse of lumbar vertebra
+311891006,Osteoporotic collapse of thoracic vertebra
+31235003,Anterior cord syndrome co-occurrent and due to closed fracture of C5-C7 level
+313330006,Closed reduction of intracapsular fracture of neck of femur and internal fixation using a dynamic hip screw
+314667001,Burst fracture of vertebra
+314668006,Wedge fracture of vertebra
+31580001000004106,Bilateral sacral insufficiency fracture
+31882001,Closed fracture of T1-T6 level with spinal cord injury
+3228009,Closed fracture of shaft of radius
+328821000119104,Multiple closed fractures of pelvis without disruption of pelvic circle
+33118001,Closed fracture of acetabulum
+33147008,Open fracture of C1-C4 level with posterior cord syndrome
+33192001,Closed fracture of lower end of radius AND ulna
+335771000000106,Stress fracture of pars interarticularis
+3446000,Open fracture of T7-T12 level with spinal cord injury
+35403005,Closed fracture of C5-C7 level with posterior cord syndrome
+359820003,Closed fracture of neck of femur
+361119006,Open fracture of neck of femur
+36127009,Fracture of pubis
+36417005,Closed fracture of ischium
+390986009,Torus fracture of radius
+391092009,History of fragility fracture
+391093004,History of hip fracture
+391094005,History of vertebral fracture
+39408006,Closed fracture of innominate bone
+39993000,Open fracture of shaft of radius and ulna
+409666003,Pathological fracture of neck of femur
+409667007,Pathological fracture of femur
+41133002,Closed fracture of T7-T12 level with posterior cord syndrome
+41191003,Open fracture of head of femur
+41455002,Complete cauda equina lesion co-occurrent and due to closed fracture of sacrum AND/OR coccyx
+42157000,Closed fracture of vertebral column
+426115002,Pathological fracture of pelvis
+426382004,Closed avulsion fracture of greater trochanter of femur
+426467005,Hutchinson's fracture
+426646004,Compression fracture of lumbar spine
+426679004,Closed avulsion fracture of anterior inferior iliac spine of pelvis
+426962008,Closed fracture of acetabulum with dislocation of hip
+427509002,Closed Salter-Harris type I fracture of lower epiphysis of femur
+427584009,Closed Salter-Harris type II fracture of lower epiphysis of femur
+427688003,Closed avulsion fracture of lesser trochanter of femur
+427826000,Closed Salter-Harris type IV fracture of lower epiphysis of femur
+428000009,Multiple unstable closed lateral compression fractures of pelvis
+428112005,Malunion of fracture of proximal femur
+428232002,Closed Salter-Harris type V fracture of lower epiphysis of femur
+428357005,Closed Salter-Harris type III fracture of lower epiphysis of femur
+428512002,Multiple unstable closed vertical shear fractures of pelvis
+428723000,Closed avulsion fracture of anterior superior iliac spine of pelvis
+429186005,Multiple closed anterior-posterior compression fractures of pelvis
+429342005,Closed osteochondral fracture of distal femur
+42942008,Compression fracture of vertebral column
+42945005,Open fracture of radius
+429552008,Multiple stable closed lateral compression fractures of pelvis
+429655000,Closed torus fracture of radius
+429766001,Closed fracture of triradiate cartilage and epiphysis of acetabulum
+430907000,Stress fracture of pelvis
+430948002,Compression fracture of cervical spine
+431031001,Osteoporotic fracture of neck of femur
+43405004,Anterior cord syndrome co-occurrent and due to open fracture of C5-C7 level
+439423002,Closed manual reduction of fracture of head of femur
+439995008,Closed reduction of fracture of greater trochanter of femur
+440302000,Closed reduction of intertrochanteric fracture of femur
+440304004,Closed reduction of fracture of head of femur
+440361009,Closed manual reduction of intertrochanteric fracture of femur
+440376001,Closed reduction of peritrochanteric fracture of femur
+440417002,Closed reduction of fracture of acetabulum
+440572003,Closed manual reduction of peritrochanteric fracture of femur
+440573008,Open reduction of fracture of greater trochanter of femur with internal fixation
+441499007,Stress fracture of pubis
+441881007,Stress fracture of sacrum
+442448003,Fracture of head of radius with dislocation of distal radioulnar joint and interosseous membrane disruption
+442903009,"Open reduction of intertrochanteric fracture of femur with internal fixation using intramedullary implant, screw, and cerclage wiring"
+443165006,Osteoporotic fracture of bone
+44434003,Closed fracture of thoracic spine with spinal cord injury
+445537004,Pathological fracture of distal radius
+445733003,Open comminuted supracondylar fracture of femur
+445734009,Fracture of body of vertebra
+445875009,Fracture of trochanter of femur
+445899009,Closed fracture of trochanter of femur
+446461000124103,Fracture of right radius
+447394009,Closed comminuted supracondylar fracture of femur
+448355005,Greenstick fracture of distal radius
+448788000,Open fracture of lumbar spine with incomplete lesion of lumbar spinal cord
+448838000,Closed extraarticular fracture of distal radius
+45455009,Multiple open fractures of lower end of femur
+46272008,Open fracture of innominate bone
+46281000087107,Fracture of proximal end of left radius
+46311000087105,Fracture of proximal end of right radius
+46357007,Open multiple fractures of upper end of radius
+46391000087104,Fracture of distal epiphysis of left femur
+46401000087101,Fracture of distal epiphysis of right femur
+46481000087108,Fracture of neck of left femur
+46491000087105,Fracture of neck of right femur
+46995009,Closed fracture of C5-C7 level with spinal cord injury
+473435002,Two column classification system burst fracture of vertebra
+473436001,Three column classification system burst fracture of vertebra
+473438000,Chance flexion distraction fracture of vertebra
+48956000,Open fracture of lumbar vertebra with spinal cord injury
+49497005,Anterior cord syndrome co-occurrent and due to open fracture of T1-T6 level
+49747005,Closed fracture of lumbar vertebra with spinal cord injury
+50448004,Fracture of vertebral column
+51258005,Open fracture of T7-T12 level with posterior cord syndrome
+51514006,Closed fracture of C1-C4 level with posterior cord syndrome
+52450003,Closed fracture of midcervical section of femur
+53627009,Closed fracture of radius AND ulna
+53868003,Anterior cord syndrome co-occurrent and due to closed fracture of C1-C4 level
+54441004,Fracture of shaft of femur
+54645004,Barton's fracture
+54819005,Closed fracture of shaft of radius and ulna
+57470004,Open reduction of fracture of femur with internal fixation
+58722007,Moore's fracture
+5895007,Closed multiple fractures of upper end of radius
+5913000,Fracture of neck of femur
+59962009,Multiple closed fractures of pelvis with disruption of pelvic circle
+60214001,Open fracture of ilium
+608821005,Open reduction of epiphyseal fracture of femur with internal fixation
+62125005,Closed fracture of epiphysis of femur
+64306000,Fracture of spinous process of vertebra
+64455005,Fracture of acetabulum
+64728002,Fracture of spine due to birth trauma
+65775005,Open fracture of upper end of radius AND ulna
+66020004,Open fracture of C5-C7 level with posterior cord syndrome
+66158003,Closed fracture of C5-C7 level with incomplete spinal cord lesion
+66246007,Open fracture of shaft of radius
+6628008,Open fracture of shaft of femur
+66483005,Open pertrochanteric fracture
+66926007,Closed fracture of femoral condyle of femur
+68854005,Closed fracture of head of radius
+69427008,Open fracture of head of radius
+698077007,Compression fracture of thoracic spine
+69830008,Multiple closed fractures of lower end of femur
+703994007,Closed intra-articular fracture of head of femur
+704059008,Stress fracture of radius
+704060003,Stress fracture of pubic rami
+704061004,Stress fracture of lateral condyle of femur
+704063001,Stress fracture of neck of femur
+704067000,Stress fracture of femur
+704068005,Stress fracture of shaft of femur
+704170004,Pathological fracture of radius
+704171000,Pathological fracture of proximal end of femur
+704208000,Closed fracture of proximal epiphysis of radius
+704212006,Closed fracture of distal epiphysis of radius
+704247003,Pathologic fracture of radius at site of neoplasm
+704249000,Pathologic fracture of proximal femur at site of neoplasm
+704253003,Pathologic fracture of femur at site of neoplasm
+704282002,Secondary osteoporotic fracture of ulna
+704283007,Secondary osteoporotic fracture of tibia
+704284001,Secondary osteoporotic fracture of scapula
+704285000,Secondary osteoporotic fracture of radius
+704286004,Secondary osteoporotic fracture of humerus
+704287008,Secondary osteoporotic fracture of proximal femur
+704288003,Secondary osteoporotic fracture of hand
+704289006,Secondary osteoporotic fracture of foot
+704290002,Secondary osteoporotic fracture of fibula
+704291003,Secondary osteoporotic fracture of femur
+704292005,Secondary osteoporotic fracture of clavicle
+704293000,Secondary osteoporotic fracture of ankle
+704328003,Osteoporotic fracture of ankle
+704329006,Osteoporotic fracture of clavicle
+704330001,Osteoporotic fracture of femur
+704331002,Osteoporotic fracture of fibula
+704332009,Osteoporotic fracture of bone of foot
+704333004,Osteoporotic fracture of hand
+704334005,Osteoporotic fracture of proximal femur
+704335006,Osteoporotic fracture of humerus
+704336007,Osteoporotic fracture of radius
+704337003,Osteoporotic fracture of scapula
+704338008,Osteoporotic fracture of tibia
+704339000,Osteoporotic fracture of ulna
+704398006,Open transverse fracture of acetabulum
+704451004,Closed transverse fracture of acetabulum
+704483005,Open fracture of anterior wall of acetabulum
+704484004,Open fracture of posterior wall of acetabulum
+705090003,Closed fracture of apophysis of femur
+705091004,Closed fracture of epiphyseal plate of distal femur
+705093001,Open fracture of apophysis of femur
+705104001,Closed fracture of anterior wall of acetabulum
+705120006,Open fracture of medial wall of acetabulum
+705121005,Closed fracture of medial wall of acetabulum
+705122003,Open fracture of anterior column and posterior column of acetabulum
+705123008,Closed fracture of anterior column and posterior column of acetabulum
+705124002,Open intra-articular fracture of head of femur
+705125001,Closed fracture of posterior wall of acetabulum
+705134006,Open fracture of roof of acetabulum
+705135007,Closed fracture of roof of acetabulum
+705136008,Open transverse and posterior wall fracture of acetabulum
+705137004,Closed transverse and posterior wall fracture of acetabulum
+708898008,Closed reduction of fracture of proximal femur and internal fixation using bone screw
+708899000,Closed reduction of fracture of femur and internal fixation using dynamic condylar screw plate
+708900005,Closed reduction of fracture of proximal femur and internal fixation using bone wire
+708902002,Closed reduction of fracture of femur and internal fixation using bone plate
+708903007,Closed reduction of fracture of proximal femur and internal fixation using bone nail
+708904001,Closed reduction of fracture of femur and internal fixation using bone nail
+708905000,Closed reduction of fracture of femur and internal fixation using dynamic hip screw plate
+708906004,Closed reduction of fracture of femur and internal fixation using locking nail
+708926000,Open reduction of fracture of femur and internal fixation using locking nail
+710052000,Pathological fracture of distal radius and distal ulna
+71139009,Closed fracture of proximal end of radius
+71220005,Open fracture of pubis
+71620000,Fracture of femur
+721342001,Fracture of posterior arch of first cervical vertebra
+721343006,Fracture of lateral mass of first cervical vertebra
+721344000,Type I fracture of odontoid process of axis
+721345004,Type II fracture of odontoid process of axis
+721346003,Type III fracture of odontoid process of axis
+721347007,Fracture of third cervical vertebra
+721348002,Fracture of fourth cervical vertebra
+721349005,Fracture of fifth cervical vertebra
+721350005,Fracture of sixth cervical vertebra
+721351009,Fracture of seventh cervical vertebra
+721415001,Fracture of first thoracic vertebra
+721416000,Fracture of second thoracic vertebra
+721417009,Fracture of third thoracic vertebra
+721418004,Fracture of fourth thoracic vertebra
+721419007,Fracture of fifth thoracic vertebra
+721420001,Fracture of sixth thoracic vertebra
+721421002,Fracture of seventh thoracic vertebra
+721422009,Fracture of eighth thoracic vertebra
+721423004,Fracture of ninth thoracic vertebra
+721424005,Fracture of tenth thoracic vertebra
+721425006,Fracture of eleventh thoracic vertebra
+721426007,Fracture of twelfth thoracic vertebra
+721494003,Fracture of first lumbar vertebra
+721495002,Fracture of second lumbar vertebra
+721496001,Fracture of third lumbar vertebra
+721497005,Fracture of fourth lumbar vertebra
+721498000,Fracture of fifth lumbar vertebra
+722641001,Unstable burst fracture of first cervical vertebra
+722651000,Fracture of pelvic ring with incomplete disruption of posterior arch
+722652007,Fracture of pelvic ring with complete disruption of posterior arch
+723144001,Stable burst fracture of first cervical vertebra
+72497001,Closed fracture of neck of radius
+72513001,Closed fracture of T7-T12 level with spinal cord injury
+733235002,Fracture of shaft of ulna and radius
+733276006,Fracture of head of femur
+735087005,Closed reduction of fracture of left femur and internal fixation using dynamic hip screw plate
+735088000,Closed reduction of fracture of right femur and internal fixation using dynamic hip screw plate
+737261002,Fracture of lower end of radius with dorsal tilt
+737262009,Fracture of lower end of radius with volar tilt
+75857000,Fracture of radius AND ulna
+76435008,Open fracture of C1-C4 level with spinal cord injury
+766775007,Closed fracture of coccyx
+767262002,Open fracture of coccyx
+7687006,Fracture of ilium
+76911006,Open fracture of ischium
+77493009,Fracture of pelvis
+77598002,Open fracture of acetabulum
+78085003,Open fracture of T7-T12 level with incomplete spinal cord lesion
+78211006,Open fracture of thoracic spine with spinal cord injury
+788892006,Complex fracture of lower end of femur not extending into joint
+788943004,Fracture of proximal epiphysis of femur
+789045000,Simple fracture of lower end of femur not extending into joint
+789058004,Wedge fracture of lower end of femur not extending into joint
+79484004,Closed transcervical fracture of femur
+79978005,Open supracondylar fracture of femur
+80411001,Open Colles' fracture
+80980003,Open fracture of C5-C7 level with spinal cord injury
+81966000,Open fracture of radius AND ulna
+82419009,Open fracture of vertebral column
+82640004,Stieda's fracture
+8303001,Closed fracture of sixth cervical vertebra without spinal cord injury
+83635002,Fracture of transverse process of vertebra
+84320000,Open fracture of midcervical section of femur
+8459005,Closed fracture of C1-C4 level with incomplete cord lesion
+849671000000101,Open extra-articular fracture of distal radius
+849681000000104,Open intra-articular fracture of distal radius
+852231000000109,Primary open reduction of fracture of neck of femur and open fixation using proximal femoral nail antirotation
+85262003,Open fracture of T1-T6 level with posterior cord syndrome
+8530001000004108,Closed Malgaigne fracture
+8540001000004109,Open Malgaigne fracture
+866087009,Pathologic fracture of vertebra at site of metastatic neoplasm
+86731008,Multiple open fractures of pelvis with disruption of pelvic circle
+87173003,Open fracture of epiphysis of femur
+88116004,Open fracture of lower end of radius AND ulna
+8840000,Closed fracture of C1-C4 level with spinal cord injury
+890095006,Atypical fracture of femur
+89820008,Closed intertrochanteric fracture
+91037003,Closed fracture of pelvis
+9966008,Fracture of neural arch

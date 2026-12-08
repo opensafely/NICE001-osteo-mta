@@ -324,6 +324,11 @@ efi_haem2 = codelist_from_csv(
     "codelists/user-gseghezzo-haemoglobin-estimation-2.csv",
     column="code",)
 
+efi_haemoglobin_snomed = (
+    efi_haem1 
+    + efi_haem2
+)
+
 efi_af1 = codelist_from_csv(
     "codelists/user-gseghezzo-afib-numeric-1.csv",
     column="code",)
@@ -344,63 +349,75 @@ efi_af5 = codelist_from_csv(
     "codelists/user-gseghezzo-afib-numeric-5.csv",
     column="code",)
 
-efi_gfr = codelist_from_csv(
-    "codelists/user-gseghezzo-glomerular-filtration-rate-ckd.csv",
+efi_chads_snomed = (
+    efi_af1
+    + efi_af2
+    + efi_af3
+    + efi_af4
+    + efi_af5
+)
+
+efi_creatinine_snomed = codelist_from_csv(
+    "codelists/user-bangzheng-creatinine-value.csv",
     column="code",)
 
-efi_albumin = codelist_from_csv(
-    "codelists/user-gseghezzo-urine-albumin-level-ckd.csv",
-    column="code",)
-
-efi_urineacr = codelist_from_csv(
+efi_urine_acr_snomed = codelist_from_csv(
     "codelists/user-gseghezzo-urine-albumincreatinine-ratio-ckd.csv",
     column="code",)
 
-efi_urinema = codelist_from_csv(
-    "codelists/user-gseghezzo-urine-microalbumin-level-ckd.csv",
-    column="code",)
+# efi_gfr = codelist_from_csv(
+#     "codelists/user-gseghezzo-glomerular-filtration-rate-ckd.csv",
+#     column="code",)
 
-efi_urine_protein = codelist_from_csv(
-    "codelists/user-gseghezzo-urine-protein-level-ckd.csv",
-    column="code",)
+# efi_albumin_snomed = codelist_from_csv(
+#     "codelists/user-gseghezzo-urine-albumin-level-ckd.csv",
+#     column="code",)
 
-efi_urine_totprotein = codelist_from_csv(
-    "codelists/user-gseghezzo-urine-total-protein.csv",
-    column="code",)
+# efi_urinema_snomed = codelist_from_csv(
+#     "codelists/user-gseghezzo-urine-microalbumin-level-ckd.csv",
+#     column="code",)
 
-efi_urine_pcindex = codelist_from_csv(
-    "codelists/user-gseghezzo-urine-proteincreatinine-index-ckd.csv",
-    column="code",)
+# efi_urine_protein_snomed = codelist_from_csv(
+#     "codelists/user-gseghezzo-urine-protein-level-ckd.csv",
+#     column="code",)
 
-efi_urine_pcratio = codelist_from_csv(
-    "codelists/user-gseghezzo-urine-proteincreatinine-ratio.csv",
-    column="code",)
+# efi_urine_totprotein_snomed = codelist_from_csv(
+#     "codelists/user-gseghezzo-urine-total-protein.csv",
+#     column="code",)
 
-efi_fallsnum = codelist_from_csv(
+# efi_urine_pcindex_snomed = codelist_from_csv(
+#     "codelists/user-gseghezzo-urine-proteincreatinine-index-ckd.csv",
+#     column="code",)
+
+# efi_urine_pcratio_snomed = codelist_from_csv(
+#     "codelists/user-gseghezzo-urine-proteincreatinine-ratio.csv",
+#     column="code",)
+
+efi_falls_n_snomed = codelist_from_csv(
     "codelists/user-gseghezzo-falls-numeric.csv",
     column="code",)
 
-efi_dbp = codelist_from_csv(
-    "codelists/user-gseghezzo-diastolic-hypertension-numeric.csv",
-    column="code",)
-
-efi_sbp = codelist_from_csv(
+efi_sys_bp_snomed = codelist_from_csv(
     "codelists/user-gseghezzo-systolic-hypertension-numeric.csv",
     column="code",)
 
-efi_memorynum = codelist_from_csv(
+efi_dias_bp_snomed = codelist_from_csv(
+    "codelists/user-gseghezzo-diastolic-hypertension-numeric.csv",
+    column="code",)
+
+efi_6cit_snomed = codelist_from_csv(
     "codelists/user-gseghezzo-six-item-cog-test.csv",
     column="code",)
 
-efi_osteonum = codelist_from_csv(
+efi_hip_dxa_tscore_snomed = codelist_from_csv(
     "codelists/user-gseghezzo-hip-dxa-tscore.csv",
     column="code",)
 
-efi_ap_index = codelist_from_csv(
+efi_abpi_snomed = codelist_from_csv(
     "codelists/user-gseghezzo-ankle-pressure-index.csv",
     column="code",)
 
-efi_resp_diseasenum = codelist_from_csv(
+efi_copd_exacerbations_snomed = codelist_from_csv(
     "codelists/user-gseghezzo-copd-exacerbations-numeric.csv",
     column="code",)
 
@@ -412,6 +429,41 @@ efi_serum_tsh_level = codelist_from_csv(
     "codelists/user-gseghezzo-serum-tsh-level.csv",
     column="code",)
 
-efi_weight_lossnum = codelist_from_csv(
+efi_tsh_snomed = (
+    efi_tsh_level
+    + efi_serum_tsh_level
+)
+
+efi_must_snomed = codelist_from_csv(
     "codelists/user-gseghezzo-malnutrition-tool-score.csv",
+    column="code",)
+
+efi_bnf_ch1to15_dmd = codelist_from_csv(
+    "local_codelists/user-vkam-bnf-chapters-1-to-15-5a8923ab-dmd-class.csv",
+    column="dmd_id",
+    category_column="bnf_chemical_substance")
+
+mildfrailty_snomed = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-mildfrailty_cod.csv",
+    column="code",
+    category_column="term")
+
+modfrailty_snomed = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-modfrailty_cod.csv",
+    column="code",
+    category_column="term")
+
+sevfrailty_snomed = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-sevfrailty_cod.csv",
+    column="code",
+    category_column="term")
+
+frailty_snomed = (
+    mildfrailty_snomed
+    + modfrailty_snomed
+    + sevfrailty_snomed
+)
+
+efi_score_snomed = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-efi_cod.csv",
     column="code",)

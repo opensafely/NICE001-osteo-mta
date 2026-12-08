@@ -59,6 +59,360 @@
       "url": "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/",
       "downloaded_at": "2026-11-30 16:38:45.676554+00:00Z",
       "sha": "d95a2f826299563aa57f6fa99009e6e13a65151b"
+    },
+    "user-gseghezzo-activity-limiation.csv": {
+      "id": "user/gseghezzo/activity-limiation/3deb3d5b",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/activity-limiation/3deb3d5b/",
+      "downloaded_at": "2026-12-02 11:51:14.660507+00:00Z",
+      "sha": "81cc8840e32af5e58e08e27f35dbf104154cbbb0"
+    },
+    "user-gseghezzo-barthel-index.csv": {
+      "id": "user/gseghezzo/barthel-index/0666d705",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/barthel-index/0666d705/",
+      "downloaded_at": "2026-12-02 11:53:01.183495+00:00Z",
+      "sha": "9f61ad7a18fbe4fb03317de074e074f96a1a9edf"
+    },
+    "user-gseghezzo-anaemia-and-haematinic-deficiency.csv": {
+      "id": "user/gseghezzo/anaemia-and-haematinic-deficiency/24dbca26",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/anaemia-and-haematinic-deficiency/24dbca26/",
+      "downloaded_at": "2026-12-02 11:53:01.321584+00:00Z",
+      "sha": "5d237a166aa46a27aec9ba5cbd22769bc2a56584"
+    },
+    "user-gseghezzo-haemoglobin-estimation-1.csv": {
+      "id": "user/gseghezzo/haemoglobin-estimation-1/6d5763cf",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/haemoglobin-estimation-1/6d5763cf/",
+      "downloaded_at": "2026-12-02 11:53:01.430918+00:00Z",
+      "sha": "fe3cfa33147df8c675a1077024caa3707e2b044e"
+    },
+    "user-gseghezzo-haemoglobin-estimation-2.csv": {
+      "id": "user/gseghezzo/haemoglobin-estimation-2/5447f09a",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/haemoglobin-estimation-2/5447f09a/",
+      "downloaded_at": "2026-12-02 11:53:01.524581+00:00Z",
+      "sha": "b65c85a7e511ea71b573efb8bf223bc6786c85cb"
+    },
+    "user-gseghezzo-arthritis.csv": {
+      "id": "user/gseghezzo/arthritis/7072320b",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/arthritis/7072320b/",
+      "downloaded_at": "2026-12-02 11:53:01.730194+00:00Z",
+      "sha": "18dd5d486140fc4abbe49e2334d70baf2436147d"
+    },
+    "user-gseghezzo-atrial-fibrillation.csv": {
+      "id": "user/gseghezzo/atrial-fibrillation/0bcc56f1",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/atrial-fibrillation/0bcc56f1/",
+      "downloaded_at": "2026-12-02 11:53:01.825107+00:00Z",
+      "sha": "89ddf036cd7d7119420a5b0e145cdd12f8ec4f17"
+    },
+    "user-gseghezzo-afib-numeric-1.csv": {
+      "id": "user/gseghezzo/afib-numeric-1/3b387d65",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/afib-numeric-1/3b387d65/",
+      "downloaded_at": "2026-12-02 11:53:01.967940+00:00Z",
+      "sha": "becb5a6cdca60d744851edd601819ce15ce74126"
+    },
+    "user-gseghezzo-afib-numeric-2.csv": {
+      "id": "user/gseghezzo/afib-numeric-2/22290a30",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/afib-numeric-2/22290a30/",
+      "downloaded_at": "2026-12-02 11:53:02.237109+00:00Z",
+      "sha": "3c4c132110ed62bed2da4bbbb1b36748c8003957"
+    },
+    "user-gseghezzo-afib-numeric-3.csv": {
+      "id": "user/gseghezzo/afib-numeric-3/091996fb",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/afib-numeric-3/091996fb/",
+      "downloaded_at": "2026-12-02 11:53:02.395363+00:00Z",
+      "sha": "021ed180a6c39def110462fdff0389c334093f52"
+    },
+    "user-gseghezzo-afib-numeric-4.csv": {
+      "id": "user/gseghezzo/afib-numeric-4/700a23c5",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/afib-numeric-4/700a23c5/",
+      "downloaded_at": "2026-12-02 11:53:02.562464+00:00Z",
+      "sha": "a2351069d7bdfa074f0a2cca0235f2b62b558648"
+    },
+    "user-gseghezzo-afib-numeric-5.csv": {
+      "id": "user/gseghezzo/afib-numeric-5/56fab090",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/afib-numeric-5/56fab090/",
+      "downloaded_at": "2026-12-02 11:53:02.661049+00:00Z",
+      "sha": "8559e9aae2760c7b988a52c290d6722d805f3260"
+    },
+    "user-gseghezzo-cerebrovascular-disease.csv": {
+      "id": "user/gseghezzo/cerebrovascular-disease/788a71ed",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/cerebrovascular-disease/788a71ed/",
+      "downloaded_at": "2026-12-02 11:53:02.785943+00:00Z",
+      "sha": "ad066d55fc2284e01f15a405897c8217812abc25"
+    },
+    "user-gseghezzo-chronic-kidney-disease.csv": {
+      "id": "user/gseghezzo/chronic-kidney-disease/72bce3bb",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/chronic-kidney-disease/72bce3bb/",
+      "downloaded_at": "2026-12-02 11:53:02.869715+00:00Z",
+      "sha": "3a6b286b5263dcd45923b6d4166ec065234cc0f2"
+    },
+    "user-gseghezzo-urine-albumincreatinine-ratio-ckd.csv": {
+      "id": "user/gseghezzo/urine-albumincreatinine-ratio-ckd/7e4e9722",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/urine-albumincreatinine-ratio-ckd/7e4e9722/",
+      "downloaded_at": "2026-12-02 11:53:03.217977+00:00Z",
+      "sha": "9e8550ffdccc0a8747009fb32fc3fd3918ffd6ee"
+    },
+    "opensafely-diabetes-snomed.csv": {
+      "id": "opensafely/diabetes-snomed/7a3271cd",
+      "url": "https://www.opencodelists.org/codelist/opensafely/diabetes-snomed/7a3271cd/",
+      "downloaded_at": "2026-12-02 11:53:03.915199+00:00Z",
+      "sha": "c255576081fb4ee8c4daf71445d54b0f1ef0a10e"
+    },
+    "user-gseghezzo-dizziness.csv": {
+      "id": "user/gseghezzo/dizziness/64e07ea4",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/dizziness/64e07ea4/",
+      "downloaded_at": "2026-12-02 11:53:04.141464+00:00Z",
+      "sha": "51b4d7a09f960f7ada0a6677bc46633627b72cd9"
+    },
+    "user-gseghezzo-dyspnoea.csv": {
+      "id": "user/gseghezzo/dyspnoea/4bd10b6f",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/dyspnoea/4bd10b6f/",
+      "downloaded_at": "2026-12-02 11:53:04.258117+00:00Z",
+      "sha": "252461816854bb63d85791afa9188f7d0d7d3423"
+    },
+    "user-gseghezzo-falls.csv": {
+      "id": "user/gseghezzo/falls/59ad7086",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/falls/59ad7086/",
+      "downloaded_at": "2026-12-02 11:53:04.366042+00:00Z",
+      "sha": "00d687eab8955310ecacad4d79fa984433803977"
+    },
+    "user-gseghezzo-falls-numeric.csv": {
+      "id": "user/gseghezzo/falls-numeric/67f1e3e3",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/falls-numeric/67f1e3e3/",
+      "downloaded_at": "2026-12-02 11:53:04.490915+00:00Z",
+      "sha": "7aab6b38ad437c35c2ea0c1a3863a228faf4403d"
+    },
+    "user-gseghezzo-foot-problems.csv": {
+      "id": "user/gseghezzo/foot-problems/19b22505",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/foot-problems/19b22505/",
+      "downloaded_at": "2026-12-02 11:53:04.583876+00:00Z",
+      "sha": "4b0bdf776e6b901c880995f913ca6f1eb0b9f56d"
+    },
+    "user-gseghezzo-fragility-fracture.csv": {
+      "id": "user/gseghezzo/fragility-fracture/51368b5b",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/fragility-fracture/51368b5b/",
+      "downloaded_at": "2026-12-02 11:53:04.721556+00:00Z",
+      "sha": "01360263e4bccd45e90e454a8ddc099bad955222"
+    },
+    "user-gseghezzo-hearing-impairment.csv": {
+      "id": "user/gseghezzo/hearing-impairment/38271826",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/hearing-impairment/38271826/",
+      "downloaded_at": "2026-12-02 11:53:04.854764+00:00Z",
+      "sha": "e8ea63a123b108539e7961f3c5a66a98f6d6a411"
+    },
+    "user-gseghezzo-heart-failure.csv": {
+      "id": "user/gseghezzo/heart-failure/1f17a4f1",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/heart-failure/1f17a4f1/",
+      "downloaded_at": "2026-12-02 11:53:04.985312+00:00Z",
+      "sha": "78e9ee7fd280e2c3fe4c1e64fff16e399bcb3b1e"
+    },
+    "user-gseghezzo-heart-valve-disease.csv": {
+      "id": "user/gseghezzo/heart-valve-disease/060831bc",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/heart-valve-disease/060831bc/",
+      "downloaded_at": "2026-12-02 11:53:05.083436+00:00Z",
+      "sha": "197d2e14749ea2330c51aacd6b7195f756c04f57"
+    },
+    "user-gseghezzo-housebound.csv": {
+      "id": "user/gseghezzo/housebound/6cf8be86",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/housebound/6cf8be86/",
+      "downloaded_at": "2026-12-02 11:53:05.178572+00:00Z",
+      "sha": "3345ad8d75db05accbe224edced847e7d3d4788a"
+    },
+    "user-gseghezzo-hypertension.csv": {
+      "id": "user/gseghezzo/hypertension/409dfd51",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/hypertension/409dfd51/",
+      "downloaded_at": "2026-12-02 11:53:05.303886+00:00Z",
+      "sha": "a3e975cca88b127e91a502d5ddcb3518e7f23e46"
+    },
+    "user-gseghezzo-diastolic-hypertension-numeric.csv": {
+      "id": "user/gseghezzo/diastolic-hypertension-numeric/628c63f7",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/diastolic-hypertension-numeric/628c63f7/",
+      "downloaded_at": "2026-12-02 11:53:05.405434+00:00Z",
+      "sha": "4160bbc80da17784dfd6a05de5ea7b9366d4657d"
+    },
+    "user-gseghezzo-systolic-hypertension-numeric.csv": {
+      "id": "user/gseghezzo/systolic-hypertension-numeric/497cf0c2",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/systolic-hypertension-numeric/497cf0c2/",
+      "downloaded_at": "2026-12-02 11:53:05.507900+00:00Z",
+      "sha": "f25f8540ad688d867db545f06cab42d9e3595a30"
+    },
+    "user-gseghezzo-hypertensionsyncope.csv": {
+      "id": "user/gseghezzo/hypertensionsyncope/18eb7176",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/hypertensionsyncope/18eb7176/",
+      "downloaded_at": "2026-12-02 11:53:05.591214+00:00Z",
+      "sha": "7aff55f431aff5b137de70e02b5ac773bd92c785"
+    },
+    "user-gseghezzo-ischaemic-heart-disease.csv": {
+      "id": "user/gseghezzo/ischaemic-heart-disease/53e94b51",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/ischaemic-heart-disease/53e94b51/",
+      "downloaded_at": "2026-12-02 11:53:05.681946+00:00Z",
+      "sha": "e716ef91e283f4bdc66db8c6990704fe8a14421d"
+    },
+    "user-gseghezzo-memory-and-cognitive-problems.csv": {
+      "id": "user/gseghezzo/memory-and-cognitive-problems/0e7f16e7",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/memory-and-cognitive-problems/0e7f16e7/",
+      "downloaded_at": "2026-12-02 11:53:05.800042+00:00Z",
+      "sha": "4d4374b3fbf44ce8d694c9e62db59d489211a003"
+    },
+    "user-gseghezzo-six-item-cog-test.csv": {
+      "id": "user/gseghezzo/six-item-cog-test/4ee270ae",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/six-item-cog-test/4ee270ae/",
+      "downloaded_at": "2026-12-02 11:53:05.925444+00:00Z",
+      "sha": "747184496fe52c0e227a0c81d24d2d141e7ec383"
+    },
+    "user-gseghezzo-mobility-and-transfer-problems.csv": {
+      "id": "user/gseghezzo/mobility-and-transfer-problems/21ca64e7",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/mobility-and-transfer-problems/21ca64e7/",
+      "downloaded_at": "2026-12-02 11:53:07.147848+00:00Z",
+      "sha": "3164fbc34ff621824d13d7d21a17b41b915750cf"
+    },
+    "user-gseghezzo-osteoporosis.csv": {
+      "id": "user/gseghezzo/osteoporosis/756fa3b1",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/osteoporosis/756fa3b1/",
+      "downloaded_at": "2026-12-02 11:53:07.262181+00:00Z",
+      "sha": "44428bca0f8c730af515419822ea882c4c6a8117"
+    },
+    "user-gseghezzo-hip-dxa-tscore.csv": {
+      "id": "user/gseghezzo/hip-dxa-tscore/1cc38a44",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/hip-dxa-tscore/1cc38a44/",
+      "downloaded_at": "2026-12-02 11:53:07.358660+00:00Z",
+      "sha": "cbe83c35c51f73f53ae72b8628625f8e1ebb2783"
+    },
+    "user-gseghezzo-parkinsonism-and-tremor.csv": {
+      "id": "user/gseghezzo/parkinsonism-and-tremor/6fab7e7c",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/parkinsonism-and-tremor/6fab7e7c/",
+      "downloaded_at": "2026-12-02 11:53:07.464440+00:00Z",
+      "sha": "65ee226644ff86682e789dc99970cdf31c6e1b76"
+    },
+    "user-gseghezzo-peptic-ulcer.csv": {
+      "id": "user/gseghezzo/peptic-ulcer/569c0b47",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/peptic-ulcer/569c0b47/",
+      "downloaded_at": "2026-12-02 11:53:07.562583+00:00Z",
+      "sha": "2f60bbeaf1dffc13689b171938fc1e1751ec4fd3"
+    },
+    "user-gseghezzo-peripheral-vascular-disease.csv": {
+      "id": "user/gseghezzo/peripheral-vascular-disease/5c60307c",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/peripheral-vascular-disease/5c60307c/",
+      "downloaded_at": "2026-12-02 11:53:07.634106+00:00Z",
+      "sha": "e6361624789e60ab34a0acdbb375c5a3fd8b1a4c"
+    },
+    "user-gseghezzo-ankle-pressure-index.csv": {
+      "id": "user/gseghezzo/ankle-pressure-index/782263a7",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/ankle-pressure-index/782263a7/",
+      "downloaded_at": "2026-12-02 11:53:07.764106+00:00Z",
+      "sha": "aa89fb3fddd0500f2fdc3cef7ce134b042e04173"
+    },
+    "user-gseghezzo-requirement-for-care.csv": {
+      "id": "user/gseghezzo/requirement-for-care/10d33194",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/requirement-for-care/10d33194/",
+      "downloaded_at": "2026-12-02 11:53:07.849795+00:00Z",
+      "sha": "fbad25443c6c12fbbc4d69fcf0a146f578d3cd5b"
+    },
+    "user-gseghezzo-respiratory-disease.csv": {
+      "id": "user/gseghezzo/respiratory-disease/4350bd47",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/respiratory-disease/4350bd47/",
+      "downloaded_at": "2026-12-02 11:53:07.975376+00:00Z",
+      "sha": "517c2a8f5193178973291a077442da8c8f917864"
+    },
+    "user-gseghezzo-copd-exacerbations-numeric.csv": {
+      "id": "user/gseghezzo/copd-exacerbations-numeric/6aa4a3d9",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/copd-exacerbations-numeric/6aa4a3d9/",
+      "downloaded_at": "2026-12-02 11:53:08.083824+00:00Z",
+      "sha": "6bef630f30b0bdd8dad43f69aae95f2830cf33c7"
+    },
+    "user-gseghezzo-skin-ulcer.csv": {
+      "id": "user/gseghezzo/skin-ulcer/45a4d7f4",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/skin-ulcer/45a4d7f4/",
+      "downloaded_at": "2026-12-02 11:53:08.192475+00:00Z",
+      "sha": "37fd2990c409abde5e5076c9a2ed9b4cf77f4fb3"
+    },
+    "user-gseghezzo-sleep-disturbance.csv": {
+      "id": "user/gseghezzo/sleep-disturbance/1385f18a",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/sleep-disturbance/1385f18a/",
+      "downloaded_at": "2026-12-02 11:53:08.284815+00:00Z",
+      "sha": "73c83b8939fb2975b4616c3b268bd25eaf9a5b38"
+    },
+    "user-gseghezzo-social-vulnerability.csv": {
+      "id": "user/gseghezzo/social-vulnerability/7a767e54",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/social-vulnerability/7a767e54/",
+      "downloaded_at": "2026-12-02 11:53:08.397995+00:00Z",
+      "sha": "f43f262a55a2b6356b01de71edbaafd1237baa63"
+    },
+    "user-gseghezzo-thyroid-disease.csv": {
+      "id": "user/gseghezzo/thyroid-disease/2a414a12",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/thyroid-disease/2a414a12/",
+      "downloaded_at": "2026-12-02 11:53:08.506798+00:00Z",
+      "sha": "f8cd24426c4ab6df6eb53c2c3a76d727e17c6451"
+    },
+    "user-gseghezzo-tsh-level.csv": {
+      "id": "user/gseghezzo/tsh-level/519530a4",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/tsh-level/519530a4/",
+      "downloaded_at": "2026-12-02 11:53:08.624869+00:00Z",
+      "sha": "0209a4ffdfd0c81087f368c2c8088caf3ffef5cd"
+    },
+    "user-gseghezzo-serum-tsh-level.csv": {
+      "id": "user/gseghezzo/serum-tsh-level/3885bd6f",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/serum-tsh-level/3885bd6f/",
+      "downloaded_at": "2026-12-02 11:53:08.737598+00:00Z",
+      "sha": "21303a09b6e8233cb47ebce56e03a61031f55f1a"
+    },
+    "user-gseghezzo-urinary-incontinence.csv": {
+      "id": "user/gseghezzo/urinary-incontinence/485797ea",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/urinary-incontinence/485797ea/",
+      "downloaded_at": "2026-12-02 11:53:08.852860+00:00Z",
+      "sha": "c90a465e4f575c37c0e483659ea6fcb6900dac24"
+    },
+    "user-gseghezzo-urinary-system-disease.csv": {
+      "id": "user/gseghezzo/urinary-system-disease/2f4824b5",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/urinary-system-disease/2f4824b5/",
+      "downloaded_at": "2026-12-02 11:53:09.051504+00:00Z",
+      "sha": "01fea2dba2130a01da80f5f1ef704813a940fe82"
+    },
+    "user-gseghezzo-visual-impairment.csv": {
+      "id": "user/gseghezzo/visual-impairment/7d293e4a",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/visual-impairment/7d293e4a/",
+      "downloaded_at": "2026-12-02 11:53:09.233946+00:00Z",
+      "sha": "8c05ded4607b53704ed5bab0eca23d66a9e67415"
+    },
+    "user-gseghezzo-weight-loss-and-anorexia.csv": {
+      "id": "user/gseghezzo/weight-loss-and-anorexia/1131d6dd",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/weight-loss-and-anorexia/1131d6dd/",
+      "downloaded_at": "2026-12-02 11:53:09.337907+00:00Z",
+      "sha": "b45995756f4dcd3f6390ba9ce099ea4b1ace71a0"
+    },
+    "user-gseghezzo-malnutrition-tool-score.csv": {
+      "id": "user/gseghezzo/malnutrition-tool-score/1f764a3a",
+      "url": "https://www.opencodelists.org/codelist/user/gseghezzo/malnutrition-tool-score/1f764a3a/",
+      "downloaded_at": "2026-12-02 11:53:09.428701+00:00Z",
+      "sha": "d90c3b65aae555b34539bfdee82b0a1865a18fe2"
+    },
+    "user-bangzheng-creatinine-value.csv": {
+      "id": "user/bangzheng/creatinine-value/7d319079",
+      "url": "https://www.opencodelists.org/codelist/user/bangzheng/creatinine-value/7d319079/",
+      "downloaded_at": "2026-12-07 13:50:42.624940+00:00Z",
+      "sha": "4628fc44b49144576a578c1d2e13435aa6296af3"
+    },
+    "nhsd-primary-care-domain-refsets-mildfrailty_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/mildfrailty_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/mildfrailty_cod/20260630/",
+      "downloaded_at": "2026-12-08 15:49:37.836048+00:00Z",
+      "sha": "287e3aa3ce94231113cb0c9af1091107dbabe0db"
+    },
+    "nhsd-primary-care-domain-refsets-modfrailty_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/modfrailty_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/modfrailty_cod/20260630/",
+      "downloaded_at": "2026-12-08 15:49:37.969362+00:00Z",
+      "sha": "56e072d745c694138061f9707795c2be449293fb"
+    },
+    "nhsd-primary-care-domain-refsets-sevfrailty_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/sevfrailty_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/sevfrailty_cod/20260630/",
+      "downloaded_at": "2026-12-08 15:49:38.053937+00:00Z",
+      "sha": "2c8598f919253b9bbaed288cb284a2e267d77758"
+    },
+    "nhsd-primary-care-domain-refsets-efi_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/efi_cod/20211221",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/efi_cod/20211221/",
+      "downloaded_at": "2026-12-08 16:02:32.112554+00:00Z",
+      "sha": "479c8ea23edf72d0ab53a96ec684ec91e2974e8e"
     }
   }
 }

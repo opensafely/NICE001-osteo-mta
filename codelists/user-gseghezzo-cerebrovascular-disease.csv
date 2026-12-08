@@ -1,0 +1,103 @@
+code,term
+1089411000000104,Cerebral infarction due to occlusion of cerebral artery
+111298007,Chronic cerebral ischemia
+112901000000108,Referral to multidisciplinary stroke function improvement service
+1153543002,Occlusion of anterior cerebral artery
+1153544008,Occlusion of right anterior cerebral artery
+1153545009,Occlusion of left anterior cerebral artery
+149821000119103,Cerebral infarction due to carotid artery occlusion
+155404005,(Transient ischaemic attacks) or (vertebro-basilar insufficiency) or (drop attacks)
+155405006,(Cerebral infarct) or (cerebrovascular accident) or (undefined stroke/CVA) or (stroke NOS)
+15978631000119109,Occlusion of bilateral vertebral arteries
+161511000,History of transient ischemic attack
+161515009,History of subarachnoid hemorrhage
+170600009,Stroke monitoring
+195163003,Intracerebral hemorrhage (& [cerebrovascular accident due to])
+195176009,Non-traumatic intracranial subdural hemorrhage
+195181000,Carotid artery occlusion (& [stenosis] or [thrombosis])
+195182007,Vertebral artery occlusion
+195183002,Multiple and bilateral precerebral arterial occlusion
+195185009,Cerebral infarct due to thrombosis of precerebral arteries
+195186005,Cerebral infarction due to embolism of precerebral arteries
+195188006,Cerebral arterial occlusion(&[cerebrovascular accident due to] or [stroke due to]) or (cerebral infarction)
+195189003,Cerebral infarction due to thrombosis of cerebral arteries
+195196001,(Drop attack) or (transient cerebral ischaemia) or (vertebro-basilar insufficiency)
+195206000,Intermittent cerebral ischemia
+195212005,Brainstem stroke syndrome
+195213000,Cerebellar stroke syndrome
+195216008,Left sided cerebral hemisphere cerebrovascular accident
+195230003,"Cerebral infarction due to cerebral venous thrombosis, non-pyogenic"
+195232006,Occlusion and stenosis of middle cerebral artery
+195233001,Occlusion and stenosis of anterior cerebral artery
+195234007,Occlusion and stenosis of posterior cerebral artery
+195236009,Occlusion and stenosis of multiple and bilateral cerebral arteries
+195239002,Late effects of cerebrovascular disease
+195243003,Sequelae of cerebral infarction
+20059004,Occlusion of cerebral artery
+201501000000108,Seen in stroke clinic
+209947002,Closed traumatic subdural intracranial hemorrhage
+209987007,Traumatic subdural intracranial hemorrhage
+230296006,Vascular parkinsonism
+230690007,Cerebrovascular accident
+230691006,Cerebrovascular accident due to occlusion of cerebral artery
+230694003,Total anterior cerebral circulation infarction
+230695002,Partial anterior cerebral circulation infarction
+230698000,Lacunar infarction
+230706003,Hemorrhagic cerebral infarction
+230713003,Stroke of uncertain pathology
+230714009,Anterior circulation stroke of uncertain pathology
+230715005,Posterior circulation stroke of uncertain pathology
+230739000,Spinal cord stroke
+231231000000107,Delivery of rehabilitation for stroke
+2517002,Stroke rehabilitation
+262952002,Traumatic intracranial subdural hematoma
+262955000,Subarachnoid hemorrhage due to traumatic injury
+266253001,Precerebral arterial occlusion
+266254007,Occlusion of carotid artery
+266257000,Transient ischemic attack
+266314007,(Transient ischaemic attacks) or (vertebro-basilar insufficiency) or (drop attacks)
+266315008,(Cerebral infarct) or (cerebrovascular accident) or (undefined stroke/CVA) or (stroke NOS)
+274100004,Cerebral hemorrhage
+275526006,History of cerebrovascular accident
+277286006,Chronic central post-stroke pain
+28048009,Subarachnoid hemorrhage following injury without open intracranial wound
+281864001,Non-traumatic intracranial subdural hematoma
+292621000119100,Occlusion of right vertebral artery
+292631000119102,Occlusion of left vertebral artery
+306802002,Referral to stroke service
+306803007,Admission to stroke unit
+306810001,Seen by stroke service
+307766002,Left sided cerebral infarction
+307767006,Right sided cerebral infarction
+308067002,History of stroke in last year
+315046005,Traumatic subdural hematoma without open intracranial wound
+329491000119109,Occlusion of left middle cerebral artery
+329541000119100,Occlusion of bilateral anterior cerebral arteries
+363302008,Sequelae of neurological disorders
+412773009,Referral to stroke clinic
+413124000,Stroke/transient ischemic attack referral
+415629007,Stroke/transient ischemic attack monitoring second letter
+415630002,Stroke/transient ischemic attack monitoring status
+415631003,Stroke/transient ischemic attack monitoring third letter
+417059002,Stroke/transient ischemic attack monitoring verbal invitation
+417506008,Hemorrhagic stroke monitoring
+417540008,Stroke/transient ischemic attack monitoring invitation
+432504007,Cerebral infarction
+450375008,Traumatic hemorrhage into subarachnoid space of neuraxis
+450410005,Intracranial hemorrhage following injury
+519751000000106,Cerebrovascular accident 6 month review
+521411000000106,Did not attend stroke review
+55382008,Cerebral atherosclerosis
+62914000,Cerebrovascular disease
+64586002,Carotid artery stenosis
+699270006,Cerebrovascular accident annual review
+703205008,Asymptomatic occlusion of posterior cerebral artery
+703208005,Asymptomatic occlusion of middle cerebral artery
+71444005,Cerebral arterial thrombosis
+716021000000109,Excepted from stroke quality indicators - informed dissent
+716581000000101,Excepted from stroke quality indicators - patient unsuitable
+717241000000108,Stroke/transient ischaemic attack monitoring telephone invitation
+75038005,Cerebellar hemorrhage
+88032003,Amaurosis fugax
+88601000000107,Did not attend stroke clinic
+9901000119100,Occlusion of cerebral artery with stroke

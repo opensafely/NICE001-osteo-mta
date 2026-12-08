@@ -1,3 +1,5 @@
+# IN DEVELOPMENT
+
 # Currently for hip fracture cases with index date in 2024 and their controls only
 # Change input file path when ready
 
@@ -82,6 +84,23 @@ from baseline_var_outcomes_codelists import (
     efi_urinary_disease_snomed,
     efi_visual_impairment_snomed,
     efi_weight_loss_anorexia_snomed,
+    efi_barthel_snomed,
+    efi_haemoglobin_snomed,
+    efi_chads_snomed,
+    efi_creatinine_snomed,
+    efi_urine_acr_snomed,
+    efi_falls_n_snomed,
+    efi_sys_bp_snomed,
+    efi_dias_bp_snomed,
+    efi_6cit_snomed,
+    efi_hip_dxa_tscore_snomed,
+    efi_abpi_snomed,
+    efi_copd_exacerbations_snomed,
+    efi_tsh_snomed,
+    efi_must_snomed,
+    efi_bnf_ch1to15_dmd,
+    frailty_snomed,
+    efi_score_snomed,
 )
 
 # Specify paths for files
@@ -116,11 +135,6 @@ dataset = create_dataset()
 dataset.define_population(
     cohort.exists_for_patient()
 )
-
-# -------------------------------------------------------------------------------------------------
-# Date of birth 
-# -------------------------------------------------------------------------------------------------
-dataset.dob = patients.date_of_birth
 
 # -------------------------------------------------------------------------------------------------
 # Ethnicity 
@@ -168,7 +182,7 @@ ethnicity_sus = (
 # Use latest GP ethnicity if available
 # If latest GP ethnicity is missing, use ethnicity from HES
 # If both missing, assign not stated or not known
-dataset.ethnicity = case(
+ethnicity = case(
     when(latest_ethnicity_gp.is_not_null()).then(latest_ethnicity_gp),
     when(ethnicity_sus.is_not_null()).then(ethnicity_sus),
     otherwise = "Unstated or unknown",
@@ -182,15 +196,13 @@ latest_bmi = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(bmi_snomed))
     .where(clinical_events.date.is_before(cohort.index_date))
-    .where(clinical_events.numeric_value.is_not_null())
     .where((clinical_events.numeric_value >= 10.0) & (clinical_events.numeric_value <= 50.0))
     .sort_by(clinical_events.date)
     .last_for_patient()
 )
 
 # Add BMI value and date from latest BMI record to dataset
-dataset.baseline_bmi = latest_bmi.numeric_value
-dataset.baseline_bmi_date = latest_bmi.date
+bmi_on_index = latest_bmi.numeric_value
 
 # -------------------------------------------------------------------------------------------------
 # 6-month oral systemic corticosteroid use 
@@ -205,7 +217,7 @@ count_6m_corticosteroid_use = (
 
 # Add indicator for whether patient had two records of oral corticosteroids in the 6 months
 # before the index date
-dataset.corticosteroids_use = (count_6m_corticosteroid_use >= 2).as_int()
+corticosteroid_use = (count_6m_corticosteroid_use >= 2).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # History of rheumatoid arthritis or SLE
@@ -229,13 +241,13 @@ sle = (
 )
 
 # Add indicator for whether patient had any GP record of rheumatoid arthritis or SLE before the index date
-dataset.rheum_sle = (rheum & sle).as_int()
+rheum_sle = (rheum | sle).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # Family history of osteoporosis 
 # -------------------------------------------------------------------------------------------------
 # Add indicator for whether patient has GP record of parental osteoporosis or hip fracture before the index date
-dataset.fh_osteoporosis = (
+fh_osteoporosis = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(fh_parental_hip_fracture_osteoporosis_snomed))
     .where(clinical_events.date.is_before(cohort.index_date))
@@ -366,7 +378,7 @@ latest_alcohol_units_per_day_category_max = (
 final_alcohol_category = maximum_of(latest_alcohol_code_category_max, latest_alcohol_units_per_day_category_max)
 
 # Convert category from ordered integers back to labels
-dataset.alcohol = final_alcohol_category.map_values(
+alcohol = final_alcohol_category.map_values(
     {
         0: "none",
         1: "trivial (<1 unit/day)",
@@ -420,7 +432,7 @@ latest_smoking_category_max = (
 )
 
 # Convert category from ordered integers back to labels
-dataset.smoking = latest_smoking_category_max.map_values(
+smoking = latest_smoking_category_max.map_values(
     {
         0: "never",
         1: "former",
@@ -432,7 +444,7 @@ dataset.smoking = latest_smoking_category_max.map_values(
 # Hospital admissions in previous 5 years 
 # -------------------------------------------------------------------------------------------------
 # Add count of number of hospital admission spells in the 5 years before the index date
-dataset.hosp_admissions_5yrs = (
+hosp_admissions_5yrs = (
     apcs
     .where(apcs.admission_date.is_on_or_between(cohort.index_date - years(5), cohort.index_date - days(1)))
     .count_for_patient()
@@ -458,7 +470,7 @@ prev_hip_frac_hes = (
 )
 
 # Add indicator for whether patient had vertebral fracture admission before the index date
-dataset.prev_hip_frac = (prev_hip_frac_gp | prev_hip_frac_hes).as_int()
+prev_hip_frac = (prev_hip_frac_gp | prev_hip_frac_hes).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # Previous vertebral fracture 
@@ -480,7 +492,7 @@ prev_vert_frac_hes = (
 )
 
 # Add indicator for whether patient had vertebral fracture admission before the index date
-dataset.prev_vert_frac = (prev_vert_frac_gp | prev_vert_frac_hes).as_int()
+prev_vert_frac = (prev_vert_frac_gp | prev_vert_frac_hes).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # Previous wrist fracture 
@@ -502,7 +514,7 @@ prev_wrist_frac_hes = (
 )
 
 # Add indicator for whether patient had wrist fracture admission before the index date
-dataset.prev_wrist_frac = (prev_wrist_frac_gp | prev_wrist_frac_hes).as_int()
+prev_wrist_frac = (prev_wrist_frac_gp | prev_wrist_frac_hes).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # Previous proximal humerus fracture 
@@ -524,14 +536,14 @@ prev_hum_frac_hes = (
 )
 
 # Add indicator for whether patient had proximal humerus fracture admission before the index date
-dataset.prev_hum_frac = (prev_hum_frac_gp | prev_hum_frac_hes).as_int()
+prev_hum_frac = (prev_hum_frac_gp | prev_hum_frac_hes).as_int()
 
 # -------------------------------------------------------------------------------------------------
 # 1-year osteoporosis medication use
 # -------------------------------------------------------------------------------------------------
 # Add indicator for whether patient was prescribed any osteoporosis medicines in primary care 
 # in the year before the index date
-dataset.osteo_meds_use = (
+osteo_meds_use = (
     medications
     .where(medications.dmd_code.is_in(osteoporosis_medicines_dmd))
     .where(medications.date.is_on_or_between(cohort.index_date - years(1), cohort.index_date - days(1)))
@@ -543,7 +555,7 @@ dataset.osteo_meds_use = (
 # Subsequent death
 # -------------------------------------------------------------------------------------------------
 # Date of death, for deaths between index date and study end date
-dataset.subsequent_death = (
+subsequent_death = (
     ons_deaths
     .where(ons_deaths.date.is_on_or_between(cohort.index_date, study_end_date))
     .date
@@ -583,7 +595,7 @@ practice_end_before_study_end = (
 )
 
 # Add practice registration end date, if on or before study end date
-dataset.subsequent_registration_end = practice_end_before_study_end.end_date
+subsequent_registration_end = practice_end_before_study_end.end_date
 
 # -------------------------------------------------------------------------------------------------
 # Subsequent care home admission
@@ -604,7 +616,7 @@ subsequent_care_home_addresses = (
 )
 
 # Add care home start date, if on or before study end date
-dataset.subsequent_care_home_admission = subsequent_care_home_addresses.start_date
+subsequent_care_home_admission = subsequent_care_home_addresses.start_date
 
 # -------------------------------------------------------------------------------------------------
 # Subsequent hip fracture
@@ -632,7 +644,7 @@ subsequent_hip_frac_hes = (
 )
 
 # Add date of earliest admission for hip fracture after the index date
-dataset.subsequent_hip_frac_date = subsequent_hip_frac_hes.admission_date
+subsequent_hip_frac_date = subsequent_hip_frac_hes.admission_date
 
 # -------------------------------------------------------------------------------------------------
 # Subsequent vertebral fracture
@@ -672,7 +684,7 @@ subsequent_vert_frac_hes = (
 )
 
 # Add earliest of GP record or admission for vertebral fracture after the index date
-dataset.subsequent_vert_frac_date = minimum_of(
+subsequent_vert_frac_date = minimum_of(
     subsequent_vert_frac_gp.date, 
     subsequent_vert_frac_hes.admission_date
 )
@@ -715,7 +727,7 @@ subsequent_wrist_frac_hes = (
 )
 
 # Add earliest of GP record or admission for wrist fracture after the index date
-dataset.subsequent_wrist_frac_date = minimum_of(
+subsequent_wrist_frac_date = minimum_of(
     subsequent_wrist_frac_gp.date, 
     subsequent_wrist_frac_hes.admission_date
 )
@@ -758,25 +770,30 @@ subsequent_hum_frac_hes = (
 )
 
 # Add earliest of GP record or admission for proximal humerus fracture after the index date
-dataset.subsequent_hum_frac_date = minimum_of(
+subsequent_hum_frac_date = minimum_of(
     subsequent_hum_frac_gp.date, 
     subsequent_hum_frac_hes.admission_date
 )
 
 # -------------------------------------------------------------------------------------------------
 # eFI 
+# Method adapted from https://github.com/opensafely/covid_collateral_hf_update
 # -------------------------------------------------------------------------------------------------
 
+# Function to return binary patient series for whether a patient has a code in the codelist
+# any time before the week before the index date
 def efi_deficit_exists_week_before_index(codelist):
     return(
         clinical_events
         .where(clinical_events.snomedct_code.is_in(codelist))
         .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
         .exists_for_patient()
+        .as_int()
     )
 
-# Binary indicator only
-efi_arthritis = efi_deficit_exists_week_before_index(efi_arthritis_snomed)
+# -------------------- Deficits identified using binary indicator only --------------------
+
+# (i.e. patient has selected codes any time before the week before the index date)
 efi_cerebrovascular_disease = efi_deficit_exists_week_before_index(efi_cerebrovascular_disease_snomed)
 efi_diabetes = efi_deficit_exists_week_before_index(efi_diabetes_snomed)
 efi_dizziness = efi_deficit_exists_week_before_index(efi_dizziness_snomed)
@@ -792,7 +809,6 @@ efi_ihd = efi_deficit_exists_week_before_index(efi_ihd_snomed)
 efi_mobility_prob = efi_deficit_exists_week_before_index(efi_mobility_prob_snomed)
 efi_parkinsonism_tremor = efi_deficit_exists_week_before_index(efi_parkinsonism_tremor_snomed)
 efi_peptic_ulcer = efi_deficit_exists_week_before_index(efi_peptic_ulcer_snomed)
-efi_needs_care = efi_deficit_exists_week_before_index(efi_needs_care_snomed)
 efi_skin_ulcer = efi_deficit_exists_week_before_index(efi_skin_ulcer_snomed)
 efi_sleep_disturbance = efi_deficit_exists_week_before_index(efi_sleep_disturbance_snomed)
 efi_social_vulnerability = efi_deficit_exists_week_before_index(efi_social_vulnerability_snomed)
@@ -800,39 +816,477 @@ efi_urinary_incontinence = efi_deficit_exists_week_before_index(efi_urinary_inco
 efi_urinary_disease = efi_deficit_exists_week_before_index(efi_urinary_disease_snomed)
 efi_visual_impairment = efi_deficit_exists_week_before_index(efi_visual_impairment_snomed)
 
-# Additional
-efi_activity_limitation = efi_deficit_exists_week_before_index(efi_activity_limitation_snomed)
-# Original method uses Barthel index, but not including here as there are different scales
+# -------------------- Deficits where additional information is used --------------------
 
-efi_anaemia_haematinic = efi_deficit_exists_week_before_index(efi_anaemia_haematinic_snomed)
-# haem calc
+# ----- Activity limitation -----
+# Using codes existing
+efi_activity_lim_exists = efi_deficit_exists_week_before_index(efi_activity_limitation_snomed)
 
-efi_af = efi_deficit_exists_week_before_index(efi_af_snomed)
-# Chads score
+# Get latest numeric value for Barthel score to supplement 
+# (original method dropped nulls after the latest record was selected)
+efi_barthel = (
+     clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_barthel_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where(clinical_events.numeric_value >= 0.0)
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
 
-efi_ckd = efi_deficit_exists_week_before_index(efi_ckd_snomed)
-# eGFR
+# Supplement "exists" with if Barthel score is 18 or less
+# (Two scales but assumes 0-20 scale used
+# Assesses incontinence (bowels and bladder) and independence for grooming, toilet use, feeding, transfer,
+# mobility, dressing, stairs and bathing
+# 18 or less threshold suggests bar is reduction in one or two of these components
+efi_activity_lim = when(efi_barthel <= 18.0).then(1).otherwise(efi_activity_lim_exists)
 
-efi_falls = efi_deficit_exists_week_before_index(efi_falls_snomed)
-# falls num
+# ------ Anaemia and haematinic deficiency -----
+# Using codes existing
+efi_anaemia_haematinic_exists = efi_deficit_exists_week_before_index(efi_anaemia_haematinic_snomed)
 
-efi_hypertension = efi_deficit_exists_week_before_index(efi_hypertension_snomed)
-# sys bp dias bp
+# Get latest numeric value for haemoglobin estimation to supplement (plausible range 30 <= x < 250 g/L)
+# (original method applied plausible range after the latest record was selected)
+efi_haemoglobin = (
+     clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_haemoglobin_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where((clinical_events.numeric_value >= 30.0) & (clinical_events.numeric_value < 250.0))
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
 
-efi_memory_prob = efi_deficit_exists_week_before_index(efi_memory_prob_snomed)
-# mem num
+# Supplement "exists" with latest plausible haemoglobin estimate below adult reference range
+# If male, less than 130g/L (original method used 135g/L)
+# If female, less than 115g/L (original method used 120g/L)
+efi_anaemia_haematinic = case(
+    when((efi_haemoglobin < 130.0) & cohort.sex == "male").then(1),
+    when((efi_haemoglobin < 115.0) & cohort.sex == "female").then(1),
+    otherwise=efi_anaemia_haematinic_exists
+)
 
-efi_osteoporosis = efi_deficit_exists_week_before_index(efi_osteoporosis_snomed)
-# dxa
+# ----- Atrial fibrillation -----
+# Using codes existing
+efi_af_exists = efi_deficit_exists_week_before_index(efi_af_snomed)
 
-efi_pvd = efi_deficit_exists_week_before_index(efi_pvd_snomed)
-# abpi
+# Get latest numeric value for CHADS and CHA2DS2-VASc score to supplement - tools used to assess 
+# stroke risk score for people with atrial fibrillation
+# (original method dropped nulls and applied plausible range after the latest record was selected)
+efi_chads = (
+     clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_chads_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where(clinical_events.numeric_value >= 0.0)
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .exists_for_patient()
+)
 
-efi_resp_disease = efi_deficit_exists_week_before_index(efi_resp_disease_snomed)
-# copd 
+# Supplement "exists" with whether patient had plausible CHADS score
+efi_af = when(efi_chads).then(1).otherwise(efi_af_exists)
 
-efi_thyroid_disease = efi_deficit_exists_week_before_index(efi_thyroid_disease_snomed)
-# tsh
+# ----- CKD ------
+# Using codes existing
+efi_ckd_exists = efi_deficit_exists_week_before_index(efi_ckd_snomed)
 
-efi_weight_loss_anorexia = efi_deficit_exists_week_before_index(efi_weight_loss_anorexia_snomed)
+# *** eGFR calculated from serum creatinine is in CKD stage 3 to 5 range ***
 
+# Get latest numeric value for serum creatinine level to calculate eGFR to supplement
+# Standard units in NHS is umol/L
+# (original method applied plausible range after the latest record was selected)
+efi_creatinine_umoll = (
+     clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_creatinine_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where((clinical_events.numeric_value >= 20.0) & (clinical_events.numeric_value < 3000.0))
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Convert serum creatinine from umol/L to mg/dL
+efi_creatinine_mgdl = efi_creatinine_umoll / 88.4
+
+# Calculate serum creatinine/k (k depends on sex)
+efi_creatinine_over_k = case(
+      when(cohort.sex == "male").then(efi_creatinine_mgdl / 0.9),
+      when(cohort.sex == "female").then(efi_creatinine_mgdl / 0.7),
+)
+
+# Get minimum of serum creatinine/k or 1
+efi_min_creatinine_over_k_or_1 = minimum_of(efi_creatinine_over_k, 1.0)
+
+# Get maximum of serum creatinine/k or 1
+efi_max_creatinine_over_k_or_1 = maximum_of(efi_creatinine_over_k, 1.0)
+
+# Convert age to float for eGFR calculation
+age_float = cohort.age.as_float()
+
+# Calculate eGFR using the CKD-EPI 2009 equation without ethnicity adjustment (Levey et al. 2009)
+efi_egfr_calc = case(
+      when(cohort.sex == "male").then(141.0 * (efi_min_creatinine_over_k_or_1**-0.329) * (efi_max_creatinine_over_k_or_1**-1.209) * (0.993**age_float)),
+      when(cohort.sex == "female").then(141.0 * (efi_min_creatinine_over_k_or_1**-0.411) * (efi_max_creatinine_over_k_or_1**-1.209) * (0.993**age_float) * 1.159)
+)
+
+# *** Urine albumin:creatinine ratio - ***
+# Get latest numeric value for urine ACR to supplement
+# (original method applied plausible range after the latest record was selected 
+# and used 100 as max plausible range)
+efi_urine_acr = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_urine_acr_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where((clinical_events.numeric_value > 0.0) & (clinical_events.numeric_value < 300.0))
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Supplement "exists" with whether patient eGFR in CKD G3a to G5 range (< 60 ml/min/1.73m2)
+# or urine ACR in A2 or A3 range (>= 3 mg/mmol)
+efi_ckd = when((efi_egfr_calc < 60.0)|(efi_urine_acr >= 3.0)).then(1).otherwise(efi_ckd_exists)
+
+# *** Original method also marks CKD deficit as 1 if patient's latest urine albumin, microalbumin, 
+# total protein or protein:creatinine ratio is abnormal (outside of reference range) ***
+
+# ----- Falls -----
+# Using codes existing
+efi_falls_exists = efi_deficit_exists_week_before_index(efi_falls_snomed)
+
+# Get latest number of falls in the last year, recorded in year before the week before the index date (plausible range x >= 0)
+# (original method counts the number of records)
+efi_falls_n = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_falls_n_snomed))
+    .where(clinical_events.date.is_on_or_between(cohort.index_date - weeks(1) - years(1), cohort.index_date - weeks(1)))
+    .where(clinical_events.numeric_value >= 0.0)
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Supplement "exists" with whether patient had more than 0 falls in the last year 
+# (recorded in the year before the week before the index date)
+efi_falls = when(efi_falls_n > 0.0).then(1).otherwise(efi_falls_exists)
+
+# ----- Hypertension -----
+# Using codes existing
+efi_hypertension_exists = efi_deficit_exists_week_before_index(efi_hypertension_snomed)
+
+# Get latest systolic blood pressure (plausible range x >= 40 mmHg)
+# (original method applied plausible range after the latest record was selected
+# and used >= 20mmHg)
+efi_sys_bp = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_sys_bp_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where(clinical_events.numeric_value >= 40.0)
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Get latest diastolic blood pressure (plausible range x >= 20 mmHg)
+# (original method applied plausible range after the latest record was selected)
+efi_dias_bp = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_dias_bp_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where(clinical_events.numeric_value >= 20.0)
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Supplement "exists" with whether latest systolic blood pressure or latest diastolic blood pressure
+# is above clinic measurement threshold for hypertension (systolic >= 140 mmHg, diastolic >= 90 mmHg) 
+efi_hypertension = when((efi_sys_bp >= 140.0) | (efi_dias_bp >= 90.0)).then(1).otherwise(efi_hypertension_exists)
+
+# ----- Memory and cognitive problems -----
+# Using codes existing
+efi_memory_prob_exists = efi_deficit_exists_week_before_index(efi_memory_prob_snomed)
+
+# Get latest score for the Six-item Cognitive Impariment Test (6CIT) (score from 0 to 28), 
+# a dementia screening tool
+# (original method did not apply plausible range)
+efi_6cit = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_6cit_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where((clinical_events.numeric_value >= 0.0) & (clinical_events.numeric_value <= 28.0))
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Supplement "exists" with whether latest 6CIT score is 8 or more 
+# (score of 8 or more considered "significant")
+efi_memory_prob = when(efi_6cit >= 8.0).then(1).otherwise(efi_memory_prob_exists)
+
+# ----- Osteoporosis -----
+# Using codes existing
+efi_osteoporosis_exists = efi_deficit_exists_week_before_index(efi_osteoporosis_snomed)
+
+# Get latest hip DEXA t-score to supplement
+# (Hip only, and no plausible range applied)
+efi_hip_dxa_tscore = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_hip_dxa_tscore_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Supplement "exists" with hip DXA t-score of -2.5 or less
+# (original method used <-2.5)
+efi_osteoporosis = when(efi_hip_dxa_tscore <= -2.5).then(1).otherwise(efi_osteoporosis_exists)
+
+# ----- Peripheral vascular disease -----
+# Using codes existing
+efi_pvd_exists = efi_deficit_exists_week_before_index(efi_pvd_snomed)
+
+# Get latest ankle-brachial pressure index (ABPI) to supplement
+# (original method does not apply plausible range)
+efi_abpi = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_abpi_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where(clinical_events.numeric_value >= 0.0)
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Supplement "exists" with ABPI of less than 0.9
+# (original method used < 0.95)
+efi_pvd = when(efi_abpi < 0.9).then(1).otherwise(efi_pvd_exists)
+
+# ----- Respiratory disease -----
+# Using codes existing
+efi_resp_disease_exists = efi_deficit_exists_week_before_index(efi_resp_disease_snomed)
+
+# Get latest number of COPD exacerbations in the last year, recorded in year before the week before the index date (plausible range x >= 0)
+# (original method counts the number of records)
+efi_copd_exacerbations = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_copd_exacerbations_snomed))
+    .where(clinical_events.date.is_on_or_between(cohort.index_date - weeks(1) - years(1), cohort.index_date - weeks(1)))
+    .where(clinical_events.numeric_value >= 0.0)
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Supplement "exists" with whether patient had more than 0 COPD exacerbations in the last year 
+# (recorded in the year before the week before the index date)
+efi_resp_disease = when(efi_copd_exacerbations > 0.0).then(1).otherwise(efi_resp_disease_exists)
+
+# ----- Thyroid disease -----
+# Using codes existing
+efi_thyroid_disease_exists = efi_deficit_exists_week_before_index(efi_thyroid_disease_snomed)
+
+# Get latest thyroid-stimulating hormone level (plausible range 0 <= x <= 100 mU/L)
+# (original method applied plausible range after the latest record was selected)
+efi_tsh = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_tsh_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where((clinical_events.numeric_value >= 0.0) & (clinical_events.numeric_value <= 100.0))
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Supplement "exists" with whether latest TSH is outside of reference range
+# Reference ranges vary between labs (original method used <0.4 and >4)
+# Hyperthyroidism suspected if TSH below reference range (plus other tests, e.g. FT3 and FT4)
+# Hypothyroidism suspected if TSH above reference range (plus other tests,k e.g. FT4)
+efi_thyroid_disease = when((efi_tsh < 0.3) | (efi_tsh > 4.5)).then(1).otherwise(efi_thyroid_disease_exists)
+
+# ----- Weight loss and anorexia -----
+# Using codes existing
+efi_weight_loss_anorexia_exists = efi_deficit_exists_week_before_index(efi_weight_loss_anorexia_snomed)
+
+# Get latest Malnutrition Universal Screening Tool (MUST) score to supplement (plausible range >= 0)
+# (original method applied plausible range after the latest record was selected)
+efi_must = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_must_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where(clinical_events.numeric_value >= 0.0)
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Supplement "exists" with whether the patient is at medium risk (MUST score == 1) or high risk (MUST score >= 2)
+# of malnutrition
+efi_weight_loss_anorexia = when(efi_must >= 1.0).then(1).otherwise(efi_weight_loss_anorexia_exists)
+
+# ----- Polypharmacy -----
+# (Different method from the original used)
+# Count number of distinct BNF chemical substances per patient amongst all their prescriptions of products 
+# in BNF chapters 1 to 15 in the year before the index date
+chemical_substances_in_past_year = (
+    medications
+    .where(medications.dmd_code.is_in(efi_bnf_ch1to15_dmd))
+    .where(medications.date.is_on_or_between(cohort.index_date - weeks(1) - years(1), cohort.index_date - weeks(1)))
+    .dmd_code
+    .to_category(efi_bnf_ch1to15_dmd)
+    .count_distinct_for_patient()
+)
+
+# Mark polypharmacy deficit if patient has more than 5 chemical substances prescribed in primary care 
+# in the year before their index date 
+efi_polypharmacy = (chemical_substances_in_past_year >= 5).as_int()
+
+# -------------------- Deficits supplemented by earlier info --------------------
+# Original method uses binary only for the deficits below
+# Supplementing this with variables identified either in the selection or matching process or earlier in this script 
+
+# ----- Arthritis -----
+# Using codes existing
+efi_arthritis_exists = efi_deficit_exists_week_before_index(efi_arthritis_snomed)
+
+# Supplement with people with rheumatoid arthritis, identified earlier
+efi_arthritis = when(rheum).then(1).otherwise(efi_arthritis_exists)
+
+# ----- Requirement for care -----
+# Using codes existing
+efi_needs_care_exists = efi_deficit_exists_week_before_index(efi_needs_care_snomed)
+
+# Supplement with care home status, identified earlier
+efi_needs_care = when(cohort.care_home == "care_home").then(1).otherwise(efi_needs_care_exists)
+
+# ****** Calculate eFI ******
+efi_calc = (
+      efi_activity_lim
+      + efi_anaemia_haematinic
+      + efi_arthritis
+      + efi_af
+      + efi_cerebrovascular_disease
+      + efi_ckd
+      + efi_diabetes
+      + efi_dizziness
+      + efi_dyspnoea
+      + efi_falls
+      + efi_foot_prob
+      + efi_fragility_frac
+      + efi_hearing_impairment
+      + efi_hf
+      + efi_heart_valve_disease
+      + efi_housebound
+      + efi_hypertension
+      + efi_hypotension_syncope
+      + efi_ihd
+      + efi_memory_prob
+      + efi_mobility_prob
+      + efi_osteoporosis
+      + efi_parkinsonism_tremor
+      + efi_peptic_ulcer
+      + efi_pvd
+      + efi_polypharmacy
+      + efi_needs_care
+      + efi_resp_disease
+      + efi_skin_ulcer
+      + efi_sleep_disturbance
+      + efi_social_vulnerability
+      + efi_thyroid_disease
+      + efi_urinary_incontinence
+      + efi_urinary_disease
+      + efi_visual_impairment
+      + efi_weight_loss_anorexia
+).as_float() / 36.0
+
+# Assign frailty categories to eFI score
+efi_calc_cat = case(
+      when(efi_calc <= 0.12).then("fit"),
+      when((efi_calc > 0.12) & (efi_calc <= 0.24)).then("mild frailty"),
+      when((efi_calc > 0.24) & (efi_calc <= 0.36)).then("moderate frailty"),
+      when(efi_calc > 0.36).then("severe frailty"),
+)
+
+# ****** Recorded frailty ******
+# Get latest recorded frailty "diagnosis", latest eFI score and categorise the latest eFI score
+# For comparison with calculated eFI
+
+# Get latest frailty "diagnosis" before the week before the index date
+frailty_recorded = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(frailty_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .snomedct_code
+    .to_category(frailty_snomed)
+    .map_values(
+        {
+            "Mild frailty": "mild frailty",
+            "Moderate frailty": "moderate frailty",
+            "Severe frailty": "severe frailty",
+        }
+    )
+)
+
+# Get latest eFI score before the week before the index date (plausible range >= 0)
+efi_recorded = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(efi_score_snomed))
+    .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
+    .where(clinical_events.numeric_value >= 0.0)
+    .sort_by(clinical_events.date)
+    .last_for_patient()
+    .numeric_value
+)
+
+# Categorise latest eFI score
+efi_recorded_cat = case(
+      when(efi_recorded <= 0.12).then("fit"),
+      when((efi_recorded > 0.12) & (efi_recorded <= 0.24)).then("mild frailty"),
+      when((efi_recorded > 0.24) & (efi_recorded <= 0.36)).then("moderate frailty"),
+      when(efi_recorded > 0.36).then("severe frailty"),
+)
+
+# -------------------------------------------------------------------------------------------------
+# Specify columns in dataset
+# -------------------------------------------------------------------------------------------------
+
+# patient_id 
+dataset.index_fracture_type = cohort.fracture_type  # Hip, vertebral, wrist or proximal_humerus
+dataset.match_id = cohort.set_id  # To group cases and their matched controls
+dataset.dob = patients.date_of_birth
+dataset.ethnicity = ethnicity
+dataset.index_date = cohort.index_date
+dataset.index_fracture_indicator = cohort.case # 1 for case, 0 for control
+dataset.gp_practice_on_index = cohort.practice
+dataset.sex_on_index = cohort.sex
+dataset.bmi_on_index = bmi_on_index
+dataset.care_home_on_index = cohort.care_home.map_values({"care_home": 1, "not_care_home": 0})
+dataset.corticosteroid_use = corticosteroid_use
+dataset.rheum_sle = rheum_sle
+dataset.fh_osteoporosis = fh_osteoporosis
+dataset.alcohol = alcohol
+dataset.smoking = smoking
+dataset.efi = efi_calc
+dataset.hosp_admissions_5yrs = hosp_admissions_5yrs
+dataset.prev_hip_frac = prev_hip_frac
+dataset.prev_vert_frac = prev_vert_frac
+dataset.prev_wrist_frac = prev_wrist_frac
+dataset.prev_hum_frac = prev_hum_frac
+dataset.osteo_meds_use = osteo_meds_use
+dataset.subsequent_death = subsequent_death
+dataset.subsequent_care_home_admission = subsequent_care_home_admission
+dataset.subsequent_registration_end = subsequent_registration_end
+dataset.subsequent_hip_frac_date = subsequent_hip_frac_date
+dataset.subsequent_vert_frac_date = subsequent_vert_frac_date
+dataset.subsequent_wrist_frac_date = subsequent_wrist_frac_date
+dataset.subsequent_hum_frac_date = subsequent_hum_frac_date
+dataset.study_end = study_end_date
+
+# Additional columns not requested
+dataset.efi_cat = efi_calc_cat
+dataset.efi_recorded = efi_recorded
+dataset.efi_recorded_cat = efi_recorded_cat
+dataset.age_on_index = cohort.age

@@ -1,0 +1,161 @@
+code,term
+10091002,High output heart failure
+101281000119107,Congestive heart failure due to cardiomyopathy
+10335000,Chronic right-sided heart failure
+10633002,Acute congestive heart failure
+111283005,Chronic left-sided heart failure
+113901000052102,Heart failure following administration of antineoplastic agent
+1204200007,Left ventricular failure with normal ejection fraction due to valvular heart disease
+1204203009,Left ventricular failure with normal ejection fraction due to coronary arteriosclerosis
+1204204003,Left ventricular failure with normal ejection fraction due to myocarditis
+1204206001,Left ventricular failure with normal ejection fraction due to cardiomyopathy
+1204460007,Myocardial dysfunction with sepsis
+1204462004,Left ventricular failure with sepsis
+1204468000,Right ventricular failure with sepsis
+120851000119104,Systolic heart failure stage D
+120861000119102,Systolic heart failure stage C
+120871000119108,Systolic heart failure stage B
+120881000119106,Diastolic heart failure stage D
+1208843003,Right ventricular failure due to heart valve disorder
+1208846006,Right ventricular failure due to disorder of lung
+1208848007,Right ventricular failure due to disorder of pulmonary circulation
+1208850004,Right ventricular failure due to right ventricular infarction
+120891000119109,Diastolic heart failure stage C
+120901000119108,Diastolic heart failure stage B
+1264003007,Acute right ventricular failure following incision of heart
+1296659009,Acute exacerbation of chronic heart failure
+134378009,Congestive heart failure monitoring
+134401001,Left ventricular systolic dysfunction
+13839000,Bernheim's syndrome
+153931000119109,Acute combined systolic and diastolic heart failure
+153941000119100,Chronic combined systolic and diastolic heart failure
+153951000119103,Acute on chronic combined systolic and diastolic heart failure
+15629541000119106,Congestive heart failure stage C due to ischemic cardiomyopathy
+15629591000119103,Congestive heart failure stage B due to ischemic cardiomyopathy
+15629641000119107,Systolic heart failure stage B due to ischemic cardiomyopathy
+15629741000119102,Systolic heart failure stage C due to ischemic cardiomyopathy
+15781000119107,Hypertensive heart AND chronic kidney disease with congestive heart failure
+15964661000119102,Acute cor pulmonale due to septic pulmonary embolism
+15964701000119109,Acute cor pulmonale co-occurrent and due to saddle embolus of pulmonary artery
+161505003,History of heart failure
+16253001,Dilated peripartum cardiomyopathy
+16838951000119100,Acute on chronic right-sided congestive heart failure
+194767001,Benign hypertensive heart disease with congestive cardiac failure
+194779001,Hypertensive heart and renal disease with (congestive) heart failure
+194781004,Hypertensive heart and renal disease with both (congestive) heart failure and renal failure
+195108009,Heart failure: [right] or [congestive]
+195111005,Decompensated cardiac failure
+195112003,Compensated cardiac failure
+195113008,(Left ventricular: [failure] or [impaired function]) or (cardiac asthma) or (acute pulmonary oedema)
+195114002,Acute left ventricular failure
+200171000000102,Referred by heart failure nurse specialist
+200361000000106,Did not attend practice nurse heart failure clinic
+202231000000106,Heart failure review completed
+206586007,Congenital cardiac failure
+23341000119109,Congestive heart failure with right heart failure
+233924009,Heart failure as a complication of care
+247361000000100,Heart failure 6 month review
+24841007,Cardiorespiratory failure during AND/OR resulting from a procedure
+248571000000104,Did not attend heart failure clinic
+25544003,Low output heart failure
+266308000,(Congestive cardiac failure) or (dropsy) or (cardiac insufficiency) or (right heart failure) or (right ventricular failure)
+275514001,Impaired left ventricular function
+276514007,Neonatal cardiac failure
+309634009,History of heart failure in last year
+314206003,Refractory heart failure
+33644002,Postvalvulotomy syndrome
+359617009,Acute right-sided heart failure
+360371003,Acute cardiac pulmonary edema
+364006,Acute left-sided heart failure
+367363000,Right ventricular failure
+390884006,Heart failure follow-up
+390885007,Heart failure annual review
+395105005,Heart failure confirmed
+407596008,Echocardiogram shows left ventricular systolic dysfunction
+410431009,Cardiorespiratory failure
+416683003,Emergency hospital admission for heart failure
+416717003,Seen in heart failure clinic
+417146007,Referral to heart failure nurse
+417359009,Seen by community heart failure nurse
+417996009,Systolic heart failure
+418304008,Diastolic heart failure
+420816009,New York Heart Association Classification
+420913000,New York Heart Association Classification - Class III
+421704003,New York Heart Association Classification - Class II
+42343007,Congestive heart failure
+423475008,Heart failure education
+424404003,Decompensated chronic heart failure
+426263006,Congestive heart failure due to left ventricular systolic dysfunction
+426611007,Congestive heart failure due to valvular disease
+430396006,Chronic systolic dysfunction of left ventricle
+43736008,Rheumatic left ventricular failure
+44088000,Low cardiac output syndrome
+441481004,Chronic systolic heart failure
+441530006,Chronic diastolic heart failure
+44313006,Right heart failure secondary to left heart failure
+443253003,Acute on chronic systolic heart failure
+443254009,Acute systolic heart failure
+443343001,Acute diastolic heart failure
+443344007,Acute on chronic diastolic heart failure
+445236007,Cardiorenal syndrome
+446221000,Heart failure with normal ejection fraction
+45650007,Kyphoscoliotic heart disease
+46113002,Hypertensive heart failure
+462172006,Fetal heart failure
+462174007,Fetal heart failure with myocardial hypertrophy
+462175008,Fetal heart failure with redistribution of cardiac output
+471880001,Heart failure due to end stage congenital heart disease
+48447003,Chronic heart failure
+49584005,Acute cor pulmonale
+5053004,Cardiac insufficiency due to prosthesis
+5148006,Hypertensive heart disease with congestive heart failure
+5375005,Chronic left-sided congestive heart failure
+55442000,Paroxysmal nocturnal dyspnea
+55565007,Cardiac failure after obstetrical surgery AND/OR other procedure including delivery
+56675007,Acute heart failure
+60856006,Cardiac insufficiency following cardiac surgery
+609507007,Induced termination of pregnancy complicated by cardiac failure
+62377009,Postpartum cardiomyopathy
+66989003,Chronic right-sided congestive heart failure
+67431000119105,Congestive heart failure stage D
+67441000119101,Congestive heart failure stage C
+698296002,Acute exacerbation of chronic congestive heart failure
+698592004,Asymptomatic left ventricular systolic dysfunction
+698594003,Symptomatic congestive heart failure
+703272007,Heart failure with reduced ejection fraction
+703273002,Heart failure with reduced ejection fraction due to coronary artery disease
+703274008,Heart failure with reduced ejection fraction due to myocarditis
+703275009,Heart failure with reduced ejection fraction due to cardiomyopathy
+703276005,Heart failure with reduced ejection fraction due to heart valve disease
+704095000,Referral to heart failure exercise program
+704097008,Referral to heart failure exercise program declined
+704242009,Fetal heart failure due to extracardiac disease
+716621000000101,Heart failure monitoring third letter
+717481000000104,Excepted from heart failure quality indicators - patient unsuitable
+717491000000102,Excepted from heart failure quality indicators - informed dissent
+717840005,Congestive heart failure stage B
+71892000,Cardiac asthma
+722095005,Acute kidney injury due to circulatory failure
+722919003,Neonatal cardiac failure due to decreased left ventricular output
+724550005,Neonatal cardiac failure due to pulmonary overperfusion
+72481000119103,Congestive heart failure as early postoperative complication
+735984001,Heart failure self management plan
+74960003,Acute left-sided congestive heart failure
+763641000000102,Referral to heart failure education group declined
+78862003,Ayerza's syndrome
+788950000,Heart failure with mid range ejection fraction
+79955004,Chronic cor pulmonale
+80479009,Acute right-sided congestive heart failure
+82523003,Congestive rheumatic heart failure
+83105008,Malignant hypertensive heart disease with congestive heart failure
+83291003,Cor pulmonale
+84114007,Heart failure
+85232009,Left heart failure
+871617000,Low output heart failure due to and following Fontan operation
+872361000000105,Discussion about heart failure care plan
+88805009,Chronic congestive heart failure
+89819002,Cardiac insufficiency during AND/OR resulting from a procedure
+898208007,Heart failure due to thyrotoxicosis
+92506005,Biventricular congestive heart failure
+961881000000101,Provision of information about heart failure
+96311000119109,Exacerbation of congestive heart failure

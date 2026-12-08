@@ -1,0 +1,193 @@
+code,term
+13278006,Fall from swing
+13711007,Fall from slide
+13935005,Fall down elevator shaft
+14047009,Fall from building
+161898004,Falls
+16205381000119104,Accidental fall from roller skate
+16205501000119103,Accidental fall from skateboard
+16205741000119105,Accidental fall from snowboard
+17886000,Fall from wheelchair
+20902002,Fall from bed
+214436006,Noncollision motor vehicle traffic accident involving fall down stairs of motor bus while boarding or alighting
+214437002,"Noncollision motor vehicle traffic accident involving fall down stairs of motor bus while boarding or alighting, driver of motor vehicle injured"
+214438007,"Noncollision motor vehicle traffic accident involving fall down stairs of motor bus while boarding or alighting, passenger of motor vehicle injured"
+214439004,"Noncollision motor vehicle traffic accident involving fall down stairs of motor bus while boarding or alighting, motor cyclist injured"
+214441003,"Noncollision motor vehicle traffic accident involving fall down stairs of motor bus while boarding or alighting, occupant of tram injured"
+214442005,"Noncollision motor vehicle traffic accident involving fall down stairs of motor bus while boarding or alighting, rider of animal or occupant of animal-drawn vehicle injured"
+214443000,"Noncollision motor vehicle traffic accident involving fall down stairs of motor bus while boarding or alighting, pedal cyclist injured"
+214444006,"Noncollision motor vehicle traffic accident involving fall down stairs of motor bus while boarding or alighting, pedestrian injured"
+215633002,Fall on stairs or ladders in water transport
+215634008,Fall on stairs in water transport
+215635009,"Fall on stairs in water transport, occupant of small unpowered boat injured"
+215636005,"Fall on stairs in water transport, occupant of small powered boat injured"
+215640001,Fall-stairs water transport - swimmer injured
+215641002,"Fall on stairs in water transport, docker or stevedore injured"
+215644005,Fall on ladder in water transport
+215645006,"Fall on ladder in water transport, occupant of small unpowered boat injured"
+215646007,"Fall on ladder in water transport, occupant of small powered boat injured"
+215650000,Fall-ladder water transport - swimmer injured
+215651001,"Fall on ladder in water transport, docker or stevedore injured"
+216107001,"Fall in, on, or from aircraft"
+216108006,Accident boarding aircraft
+216110008,"Accident in boarding aircraft, occupant of military aircraft injured"
+216111007,"Accident in boarding aircraft, member of crew of commercial aircraft in surface to surface transport injured"
+216113005,"Accident in boarding aircraft, occupant of commercial aircraft in surface to air transport injured"
+216115003,"Accident in boarding aircraft, occupant of unpowered aircraft, except parachutist, injured"
+216116002,Accident boarding aircraft - parachutist injured
+216117006,"Accident in boarding aircraft, member of ground crew or airline employee injured"
+216119009,Accident in alighting from aircraft
+216122006,"Accident in alighting from aircraft, occupant of military aircraft injured"
+216123001,"Accident in alighting from aircraft, member of crew of commercial aircraft in surface to surface transport injured"
+216125008,"Accident in alighting from aircraft, occupant of commercial aircraft in surface to air transport injured"
+216127000,"Accident in alighting from aircraft, occupant of unpowered aircraft, except parachutist, injured"
+216128005,"Accident in alighting from aircraft, parachutist injured"
+216129002,"Accident in alighting from aircraft, member of ground crew or airline employee injured"
+216131006,Fall while on board aircraft
+216134003,"Fall in aircraft, not due to an accident to aircraft, occupant of military aircraft injured"
+216135002,"Fall in aircraft, not due to an accident to aircraft, member of crew of commercial aircraft in surface to surface transport injured"
+216137005,"Fall in aircraft, not due to an accident to aircraft, occupant of commercial aircraft in surface to air transport injured"
+216140005,"Fall in aircraft, not due to an accident to aircraft, parachutist injured"
+216141009,"Fall in aircraft, not due to an accident to aircraft, member of ground crew or airline employee injured"
+216154002,Fall from aircraft
+216156000,"Fall from aircraft, not due to an accident to aircraft, occupant of military aircraft injured"
+216157009,"Fall from aircraft, not due to an accident to aircraft, member of crew of commercial aircraft in surface to surface transport injured"
+216159007,"Fall from aircraft, not due to an accident to aircraft, occupant of commercial aircraft in surface to air transport injured"
+216161003,"Fall from aircraft, not due to an accident to aircraft, occupant of unpowered aircraft, except parachutist, injured"
+216162005,"Fall from aircraft, not due to an accident to aircraft, parachutist injured"
+216163000,"Fall from aircraft, not due to an accident to aircraft, member of ground crew or airline employee injured"
+217082002,Accidental fall
+217083007,Fall on or from stairs or steps
+217084001,Fall on or from escalator
+217086004,Fall from escalator
+217088003,Fall on or from stairs
+217090002,Fall from stairs
+217092005,Fall on or from steps
+217093000,Fall on steps
+217094006,Fall from steps
+217103006,Fall from balcony
+217106003,Fall from flagpole
+217107007,Fall from tower
+217108002,Fall from turret
+217109005,Fall from viaduct
+217110000,Fall from wall
+217112008,Fall through roof
+217123007,Fall into well
+217124001,Fall into manhole
+217126004,Accidental fall into storm drain
+217130001,Fall into dock
+217132009,Fall into pit
+217133004,Fall into quarry
+217134005,Fall into shaft
+217135006,Fall into tank
+217142006,Fall from chair or bed
+217147000,Fall from embankment
+217148005,Fall from haystack
+217150002,Fall from stationary vehicle
+217154006,"Fall on same level from slipping, tripping or stumbling"
+217155007,Fall on same level from slipping
+217156008,Fall on same level from tripping
+217157004,Fall on same level from stumbling
+217158009,Fall on moving sidewalk
+217161005,Fall on same level from sports contact
+217162003,Fall from tackle in sport
+217173005,Fall from bump against object
+225054009,Fell onto outstretched hand
+240861000000106,Fall through height of between one and two metres
+240871000000104,Fall through height of less than one metre
+240881000000102,Fall through height of more than five metres
+240891000000100,Fall through height of more than two and less than five metres
+240901000000104,Simple fall
+242109009,Fall down stairs of motor bus while boarding or alighting
+242120009,Fall on public service vehicle
+242121008,Fall on stationary public service vehicle
+242122001,Fall on moving public service vehicle
+242123006,Fall while boarding or alighting from public service vehicle
+242125004,Fall while boarding or alighting from goods vehicle
+242126003,Fall from heavy goods vehicle
+242182003,Fall on board vessel without accident to vessel
+242183008,Fall from rigging on board vessel
+242184002,Fall into hold on board vessel
+242185001,Fall on wet deck on board vessel
+242227000,Fall from aircraft on ground
+242228005,Fall from aircraft in flight
+242387001,Fall due to slipping on ice or snow
+242388006,Fall on ice wearing ice-skates
+242389003,Fall due to wet surface
+242390007,Fall due to polished surface
+242391006,Fall due to discarded object
+242392004,Fall in bath or shower
+242393009,Fall due to defective pavement
+242394003,Fall due to accidental trip by another person
+242395002,Fall due to trip on loose carpet
+242396001,Fall due to uneven surface indoors
+242397005,Fall due to roller skates or skateboard
+242398000,Fall due to loss of equilibrium
+242399008,Fall due to failure of support
+242400001,Fall due to failure of rail
+242401002,Fall due to leaning on insecure furniture
+242402009,Fall on same level due to accidental impact with another person
+242403004,Fall on same level due to deliberate assault by another person
+242404005,Fall due to impact against pedestrian conveyance
+242405006,Fall due to impact against baby buggy
+242406007,Fall due to impact against supermarket shopping cart
+242407003,Fall due to impact against wheelbarrow
+242408008,Fall from one level to another
+242409000,Fall from chimney
+242410005,Fall from roof
+242411009,Fall from geological formation
+242412002,Fall from mountain
+242413007,Fall from furniture
+242414001,Fall from stool
+242415000,Fall from hospital gurney
+242417008,Fall from ambulance stretcher
+242419006,Fall from toilet seat
+242420000,Fall into sewer
+242421001,Fall into storm drain
+242422008,Fall into septic tank
+242423003,Fall into canal
+242424009,Fall into shaft of operational mine
+242425005,Fall into shaft of disused mine
+242426006,Fall into natural surface opening
+242427002,Fall into swallow hole
+242428007,Fall into pot-hole or cavern
+247541000000106,Referral to falls service
+248451000000109,Referral to elderly falls prevention clinic
+2617007,Fall from scaffold
+269699007,Fall on same level from impact against object
+274918000,Fall on same level due to nature of surface
+274919008,Fall on same level due to impact against another person
+279992002,Recurrent falls
+288296009,Fall - collision/push/shove
+294231000000103,Provision of telecare community alarm service
+298343000,Finding related to falls
+298344006,Elderly fall
+33036003,Fall on same level
+39109007,Fall involving sports equipment
+40104005,Fall in home
+41411008,Fall from playground equipment
+414190009,Fall on stairs
+418111002,Fall on watercraft due to accident involving craft
+429482004,Fall from high place
+439570003,Fall in nursing home
+44188002,Fall in shower
+4521008,Fall from cliff
+48015001,Fall through window
+56307009,Fall from table
+57741007,Fall from bridge
+60594001,Fall while being carried
+68062003,Fall at construction site
+68274007,Fall into hole
+713397003,Fall from operating room table
+715157007,Accidental fall due to being struck by panicked crowd
+715158002,Accidental fall from skis
+72738009,Fall from carousel
+74541001,Fall from bench
+75354000,Fall on ice
+78331008,Fall from gymnastic bars
+82947003,Fall from tree
+83468000,Fall from chair
+84026000,Fall from moving vehicle
+86591008,Fall from ladder
+90619006,Fall in bathtub
+90639005,Fall from window

@@ -8,3 +8,73 @@ opensafely/zoledronic-acid/2fc3905c
 opensafely/teriparatide/61e276c6
 opensafely/parental-history-of-hip-fracture/6307cf9e
 opensafely/ethnicity-snomed-0removed/22911876
+
+# eFI
+user/gseghezzo/activity-limiation/3deb3d5b
+user/gseghezzo/barthel-index/0666d705
+user/gseghezzo/anaemia-and-haematinic-deficiency/24dbca26
+user/gseghezzo/haemoglobin-estimation-1/6d5763cf
+user/gseghezzo/haemoglobin-estimation-2/5447f09a
+user/gseghezzo/arthritis/7072320b
+user/gseghezzo/atrial-fibrillation/0bcc56f1
+user/gseghezzo/afib-numeric-1/3b387d65
+user/gseghezzo/afib-numeric-2/22290a30
+user/gseghezzo/afib-numeric-3/091996fb
+user/gseghezzo/afib-numeric-4/700a23c5
+user/gseghezzo/afib-numeric-5/56fab090
+user/gseghezzo/cerebrovascular-disease/788a71ed
+user/gseghezzo/chronic-kidney-disease/72bce3bb
+# user/gseghezzo/glomerular-filtration-rate-ckd/5f12f072
+# user/gseghezzo/urine-albumin-level-ckd/175e0a58
+user/gseghezzo/urine-albumincreatinine-ratio-ckd/7e4e9722
+# user/gseghezzo/urine-microalbumin-level-ckd/653f23ed
+# user/gseghezzo/urine-protein-level-ckd/4c2fb0b8
+# user/gseghezzo/urine-total-protein/33203d83
+# user/gseghezzo/urine-proteincreatinine-index-ckd/1a10ca4e
+# user/gseghezzo/urine-proteincreatinine-ratio/01015719
+opensafely/diabetes-snomed/7a3271cd
+user/gseghezzo/dizziness/64e07ea4
+user/gseghezzo/dyspnoea/4bd10b6f
+user/gseghezzo/falls/59ad7086
+user/gseghezzo/falls-numeric/67f1e3e3
+user/gseghezzo/foot-problems/19b22505
+user/gseghezzo/fragility-fracture/51368b5b
+user/gseghezzo/hearing-impairment/38271826
+user/gseghezzo/heart-failure/1f17a4f1
+user/gseghezzo/heart-valve-disease/060831bc
+user/gseghezzo/housebound/6cf8be86
+user/gseghezzo/hypertension/409dfd51
+user/gseghezzo/diastolic-hypertension-numeric/628c63f7
+user/gseghezzo/systolic-hypertension-numeric/497cf0c2
+user/gseghezzo/hypertensionsyncope/18eb7176
+user/gseghezzo/ischaemic-heart-disease/53e94b51
+user/gseghezzo/memory-and-cognitive-problems/0e7f16e7
+user/gseghezzo/six-item-cog-test/4ee270ae
+user/gseghezzo/mobility-and-transfer-problems/21ca64e7
+user/gseghezzo/osteoporosis/756fa3b1
+user/gseghezzo/hip-dxa-tscore/1cc38a44
+user/gseghezzo/parkinsonism-and-tremor/6fab7e7c
+user/gseghezzo/peptic-ulcer/569c0b47
+user/gseghezzo/peripheral-vascular-disease/5c60307c
+user/gseghezzo/ankle-pressure-index/782263a7
+user/gseghezzo/requirement-for-care/10d33194
+user/gseghezzo/respiratory-disease/4350bd47
+user/gseghezzo/copd-exacerbations-numeric/6aa4a3d9
+user/gseghezzo/skin-ulcer/45a4d7f4
+user/gseghezzo/sleep-disturbance/1385f18a
+user/gseghezzo/social-vulnerability/7a767e54
+user/gseghezzo/thyroid-disease/2a414a12
+user/gseghezzo/tsh-level/519530a4
+user/gseghezzo/serum-tsh-level/3885bd6f
+user/gseghezzo/urinary-incontinence/485797ea
+user/gseghezzo/urinary-system-disease/2f4824b5
+user/gseghezzo/visual-impairment/7d293e4a
+user/gseghezzo/weight-loss-and-anorexia/1131d6dd
+user/gseghezzo/malnutrition-tool-score/1f764a3a
+user/bangzheng/creatinine-value/7d319079
+nhsd-primary-care-domain-refsets/mildfrailty_cod/20260630
+nhsd-primary-care-domain-refsets/modfrailty_cod/20260630
+nhsd-primary-care-domain-refsets/sevfrailty_cod/20260630
+nhsd-primary-care-domain-refsets/efi_cod/20211221
+
+
