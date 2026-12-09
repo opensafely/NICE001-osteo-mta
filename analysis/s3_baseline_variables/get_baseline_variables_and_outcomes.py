@@ -1221,7 +1221,7 @@ efi_calc_cat = case(
 # For comparison with calculated eFI
 
 # Get latest frailty "diagnosis" before the week before the index date
-frailty_recorded = (
+latest_frailty_recorded = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(frailty_snomed))
     .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
@@ -1232,7 +1232,7 @@ frailty_recorded = (
 )
 
 # Get latest eFI score before the week before the index date (plausible range >= 0)
-efi_recorded = (
+latest_efi_recorded = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(efi_score_snomed))
     .where(clinical_events.date.is_before(cohort.index_date - weeks(1)))
@@ -1243,11 +1243,11 @@ efi_recorded = (
 )
 
 # Categorise latest eFI score
-efi_recorded_cat = case(
-      when(efi_recorded <= 0.12).then("fit"),
-      when((efi_recorded > 0.12) & (efi_recorded <= 0.24)).then("mild frailty"),
-      when((efi_recorded > 0.24) & (efi_recorded <= 0.36)).then("moderate frailty"),
-      when(efi_recorded > 0.36).then("severe frailty"),
+latest_efi_recorded_cat = case(
+      when(latest_efi_recorded <= 0.12).then("fit"),
+      when((latest_efi_recorded > 0.12) & (latest_efi_recorded <= 0.24)).then("mild frailty"),
+      when((latest_efi_recorded > 0.24) & (latest_efi_recorded <= 0.36)).then("moderate frailty"),
+      when(latest_efi_recorded > 0.36).then("severe frailty"),
 )
 
 # -------------------------------------------------------------------------------------------------
@@ -1287,7 +1287,8 @@ dataset.subsequent_hum_frac_date = subsequent_hum_frac_date
 dataset.study_end = maximum_of(study_end_date, study_end_date) # Workaround to convert date to ehrQL series
 
 # Additional columns not requested
-dataset.efi_cat = efi_calc_cat
-dataset.efi_recorded = efi_recorded
-dataset.efi_recorded_cat = efi_recorded_cat
+dataset.efi_calc_cat = efi_calc_cat
+dataset.latest_frailty_recorded = latest_frailty_recorded
+dataset.latest_efi_recorded = latest_efi_recorded
+dataset.latest_efi_recorded_cat = latest_efi_recorded_cat
 dataset.age_on_index = cohort.age
