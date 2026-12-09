@@ -26,10 +26,16 @@ combine_matched_cohort <- function(paths, read_input = arrow::read_feather) {
     if (!all(quarter$fracture_type %in% fracture_type)) {
       stop("Unexpected fracture type in ", path, call. = FALSE)
     }
+    # Feather can return different R classes for the same fracture label.
+    data.table::set(quarter, j = "fracture_type", value = as.character(quarter$fracture_type))
     quarter
   })
-  # A quarter with zero matches can contribute an empty file with these columns.
-  matched <- data.table::rbindlist(quarters, use.names = TRUE)
+  # Empty Feather files may infer different types. They have no rows to stack.
+  nonempty <- vapply(quarters, nrow, integer(1)) > 0L
+  if (!any(nonempty)) {
+    return(quarters[[1L]])
+  }
+  matched <- data.table::rbindlist(quarters[nonempty], use.names = TRUE)
 
   # Check row identifiers before using them to group people into sets.
   if (anyNA(matched$patient_id) || anyNA(matched$set_id) ||
