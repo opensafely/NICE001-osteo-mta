@@ -345,5 +345,16 @@ actions:
       highly_sensitive:
         dataset: output/baseline_variables_and_outcomes_prox_humerus_controls.arrow
 
-
-  
+  combine_after_extracting_baseline_variables_and_outcomes:
+    run: r:v3 analysis/s3_baseline_variables/combine_outputs.R
+    needs: [get_baseline_variables_and_outcomes_hip_cases, 
+            get_baseline_variables_and_outcomes_hip_controls, 
+            get_baseline_variables_and_outcomes_vertebral_cases, 
+            get_baseline_variables_and_outcomes_vertebral_controls, 
+            get_baseline_variables_and_outcomes_wrist_cases, 
+            get_baseline_variables_and_outcomes_wrist_controls,
+            get_baseline_variables_and_outcomes_prox_humerus_cases,
+            get_baseline_variables_and_outcomes_prox_humerus_controls]
+    outputs:
+      highly_sensitive: 
+        df_for_stats: output/df_for_stats.arrow
