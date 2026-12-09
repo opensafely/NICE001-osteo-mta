@@ -122,7 +122,7 @@ print(care_home_by_registration_end)
 
 
 # check records with the same match ID have the same sex_on_index, same care_home_on_index, same gp_id as much,
-# and their age is all within three years of each other (can do as max minus min should be <= 3 years)
+# and their age is all within three years of each other (max minus min should be <= 3 years)
 
 check_matching_criteria_met <- dummy_dataset_v2 %>%
   group_by(match_id) %>%

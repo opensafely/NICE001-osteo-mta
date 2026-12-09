@@ -1,3 +1,9 @@
+# this file does two jobs - it prepares the data for survival analysis
+# and also generates a summary table of the time-to-event (tte) subsequent fracture analysis outcomes
+# including mean time to censoring, distribution of censoring reason, etc - this is then exported and forms
+# part of the analysis outputs
+
+# the modified dataset is then also exported, this is picked up in the subsequent modelling file
 
 
 # load in libraries that might be useful and the data

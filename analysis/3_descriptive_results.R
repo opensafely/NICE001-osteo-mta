@@ -1,4 +1,8 @@
-# subsequent fracture
+# generate summary statistics for selected analysis variables for checking, stratifed by index fracture type
+# and whether patient has index fracture or is a match. 
+# This table does not generate summaries for the variable for analysis outcomes - those are summarised later 
+
+# load in potentially useful libraries and the data
 
 library(ggplot2)
 library('tidyverse')
@@ -13,7 +17,8 @@ dummy_dataset_v2 <- read_csv(
 # 1. Define fracture types
 fracture_types <- c("hip", "wrist", "vertebral", "humerus")
 
-# using tbl_summary after filtering by each to generate summary stats for selected variables
+# using tbl_summary after filtering by fracture type to generate summary stats for selected variables, 
+# stratifying by whether patient is a fracture or control
 
 for (fracture in fracture_types) {
 
@@ -53,6 +58,7 @@ merged <- tbl_merge(
   tab_spanner = c("Hip", "Wrist", "Humerus", "Vertebral")
 )
 
+# tidying up, assigning informative column names
 descriptives <- merged %>% as_tibble()
 
 names(descriptives) <- c(
