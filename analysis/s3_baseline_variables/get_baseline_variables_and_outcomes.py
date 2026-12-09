@@ -114,9 +114,10 @@ input_file = get_parameter("input_file", type=Path)
 study_end_date = "2026-01-31"
 
 # -------------------------------------------------------------------------------------------------
-# Read in patient list with index date and create dataset
+# Read in patient list and variables from matching and create dataset
 # -------------------------------------------------------------------------------------------------
-# Read in patient ID for cases and controls and their index date
+# Read in cases/controls file from matching
+# (Each patient can only be a case or control once per fracture type, so this is one row per patient)
 cohort = table_from_file(
     input_file,
     columns={
@@ -131,10 +132,12 @@ cohort = table_from_file(
     },
 )
 
-# Include all patients in cohort in dataset
 dataset = create_dataset()
+
+# Include all patients in cohort in dataset, except those with gender other than male or female
 dataset.define_population(
-    cohort.exists_for_patient()
+    (cohort.exists_for_patient())
+    & (cohort.sex.is_in(["male", "female"]))
 )
 
 # Specify number of patients in dummy data (if using this script to generate dummy data)
@@ -1262,7 +1265,7 @@ dataset.ethnicity = ethnicity
 dataset.index_date = cohort.index_date
 dataset.index_fracture_indicator = cohort.case # 1 for case, 0 for control
 dataset.gp_practice_on_index = cohort.practice
-dataset.sex_on_index = cohort.sex
+dataset.sex_on_index = cohort.sex.map_values({"male": 0, "female": 1})
 dataset.bmi_on_index = bmi_on_index
 dataset.care_home_on_index = cohort.care_home.map_values({"care_home": 1, "not_care_home": 0})
 dataset.corticosteroid_use = corticosteroid_use
