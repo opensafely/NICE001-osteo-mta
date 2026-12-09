@@ -12,7 +12,7 @@ tte_fracture_dataset <- read_csv(
 
 fracture_types <- c("hip", "wrist", "vertebral", "humerus")
 
-ages <- c("50-59", "60-69", "70-79", "80-89", "90-99")
+ages <- c("50-64", "65-99")
 sexes <- c("0", "1")
 periods <- c("0-12m", ">12m")
 

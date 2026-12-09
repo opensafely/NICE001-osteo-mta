@@ -52,14 +52,11 @@ dummy_dataset$age[dummy_dataset$age < 50] <- dummy_dataset$age[dummy_dataset$age
 # Create age-group factor
 dummy_dataset$age_group <- cut(
   dummy_dataset$age,
-  breaks = c(50, 60, 70, 80, 90, 100),
+  breaks = c(50, 65, 100),
   right = FALSE,
   labels = c(
-    "50-59",
-    "60-69",
-    "70-79",
-    "80-89",
-    "90-99"
+    "50-64",
+    "65-99"
   )
 )
 
