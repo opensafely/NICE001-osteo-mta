@@ -137,6 +137,12 @@ dataset.define_population(
     cohort.exists_for_patient()
 )
 
+# Specify number of patients in dummy data (if using this script to generate dummy data)
+dataset.configure_dummy_data(population_size=20)
+
+# Terminal code to generate dummy data
+# opensafely exec ehrql:v1 generate-dataset analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py --output analysis/s3_baseline_variables/dummy_tables/dummy_output_hip_cases.csv -- --input_file analysis/s3_baseline_variables/dummy_tables/dummy_input_hip_cases.arrow
+
 # -------------------------------------------------------------------------------------------------
 # Ethnicity 
 # -------------------------------------------------------------------------------------------------
@@ -454,7 +460,7 @@ hosp_admissions_5yrs = (
 # -------------------------------------------------------------------------------------------------
 # Previous hip fracture 
 # -------------------------------------------------------------------------------------------------
-# Whether patients had vertebral fracture GP record before the index date
+# Whether patients had hip fracture GP record before the index date
 prev_hip_frac_gp = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(hip_fracture_snomed))
@@ -462,7 +468,7 @@ prev_hip_frac_gp = (
     .exists_for_patient()
 )
 
-# Whether patients had vertebral fracture admission before the index date
+# Whether patients had hip fracture admission before the index date
 prev_hip_frac_hes = (
     apcs
     .where(apcs.all_diagnoses.contains_any_of(hip_fracture_icd))
@@ -470,7 +476,7 @@ prev_hip_frac_hes = (
     .exists_for_patient()
 )
 
-# Add indicator for whether patient had vertebral fracture admission before the index date
+# Add indicator for whether patient had hip fracture admission before the index date
 prev_hip_frac = (prev_hip_frac_gp | prev_hip_frac_hes).as_int()
 
 # -------------------------------------------------------------------------------------------------
@@ -556,10 +562,9 @@ osteo_meds_use = (
 # Subsequent death
 # -------------------------------------------------------------------------------------------------
 # Date of death, for deaths between index date and study end date
-subsequent_death = (
-    ons_deaths
-    .where(ons_deaths.date.is_on_or_between(cohort.index_date, study_end_date))
-    .date
+subsequent_death = case(
+    when(ons_deaths.date.is_on_or_between(cohort.index_date, study_end_date)).then(ons_deaths.date),
+    otherwise=None,
 )
 
 # -------------------------------------------------------------------------------------------------
@@ -589,14 +594,11 @@ current_practice = (
     .last_for_patient()
 )
 
-# Separate practice registrations where end date is on or before study end date
-practice_end_before_study_end = (
-    current_practice
-    .where(practice_registrations.end_date.is_on_or_before(study_end_date))
-)
-
 # Add practice registration end date, if on or before study end date
-subsequent_registration_end = practice_end_before_study_end.end_date
+subsequent_registration_end = case(
+    when(current_practice.end_date.is_on_or_before(study_end_date)).then(current_practice.end_date),
+    otherwise=None
+)
 
 # -------------------------------------------------------------------------------------------------
 # Subsequent care home admission
@@ -862,8 +864,8 @@ efi_haemoglobin = (
 # If male, less than 130g/L (original method used 135g/L)
 # If female, less than 115g/L (original method used 120g/L)
 efi_anaemia_haematinic = case(
-    when((efi_haemoglobin < 130.0) & cohort.sex == "male").then(1),
-    when((efi_haemoglobin < 115.0) & cohort.sex == "female").then(1),
+    when((efi_haemoglobin < 130.0) & (cohort.sex == "male")).then(1),
+    when((efi_haemoglobin < 115.0) & (cohort.sex == "female")).then(1),
     otherwise=efi_anaemia_haematinic_exists
 )
 
@@ -915,19 +917,24 @@ efi_creatinine_over_k = case(
       when(cohort.sex == "female").then(efi_creatinine_mgdl / 0.7),
 )
 
-# Get minimum of serum creatinine/k or 1
-efi_min_creatinine_over_k_or_1 = minimum_of(efi_creatinine_over_k, 1.0)
+# Get minimum of serum creatinine/k or 1 (for patients with non-null creatinine)
+efi_min_creatinine_over_k_or_1 = when(efi_creatinine_over_k.is_not_null()).then(minimum_of(efi_creatinine_over_k, 1.0)).otherwise(None)
 
-# Get maximum of serum creatinine/k or 1
-efi_max_creatinine_over_k_or_1 = maximum_of(efi_creatinine_over_k, 1.0)
+# Get maximum of serum creatinine/k or 1 (for patients with non-null creatinine)
+efi_max_creatinine_over_k_or_1 = when(efi_creatinine_over_k.is_not_null()).then(maximum_of(efi_creatinine_over_k, 1.0)).otherwise(None)
 
 # Convert age to float for eGFR calculation
 age_float = cohort.age.as_float()
 
 # Calculate eGFR using the CKD-EPI 2009 equation without ethnicity adjustment (Levey et al. 2009)
 efi_egfr_calc = case(
-      when(cohort.sex == "male").then(141.0 * (efi_min_creatinine_over_k_or_1**-0.329) * (efi_max_creatinine_over_k_or_1**-1.209) * (0.993**age_float)),
-      when(cohort.sex == "female").then(141.0 * (efi_min_creatinine_over_k_or_1**-0.411) * (efi_max_creatinine_over_k_or_1**-1.209) * (0.993**age_float) * 1.159)
+      when(
+          (cohort.sex == "male")
+          ).then(141.0 * (efi_min_creatinine_over_k_or_1**-0.329) * (efi_max_creatinine_over_k_or_1**-1.209) * (0.993**age_float)),
+      when(
+          (cohort.sex == "female")
+          ).then(141.0 * (efi_min_creatinine_over_k_or_1**-0.411) * (efi_max_creatinine_over_k_or_1**-1.209) * (0.993**age_float) * 1.159),
+      otherwise=None
 )
 
 # *** Urine albumin:creatinine ratio - ***
@@ -1129,7 +1136,7 @@ efi_weight_loss_anorexia = when(efi_must >= 1.0).then(1).otherwise(efi_weight_lo
 # ----- Polypharmacy -----
 # (Different method from the original used)
 # Count number of distinct BNF chemical substances per patient amongst all their prescriptions of products 
-# in BNF chapters 1 to 15 in the year before the index date
+# in BNF chapters 1 to 15 in the year before the week before the index date
 chemical_substances_in_past_year = (
     medications
     .where(medications.dmd_code.is_in(efi_bnf_ch1to15_dmd))
@@ -1139,8 +1146,8 @@ chemical_substances_in_past_year = (
     .count_distinct_for_patient()
 )
 
-# Mark polypharmacy deficit if patient has more than 5 chemical substances prescribed in primary care 
-# in the year before their index date 
+# Mark polypharmacy deficit if patient has 5 or more chemical substances prescribed in primary care 
+# in the year before the week before their index date 
 efi_polypharmacy = (chemical_substances_in_past_year >= 5).as_int()
 
 # -------------------- Deficits supplemented by earlier info --------------------
@@ -1222,13 +1229,6 @@ frailty_recorded = (
     .last_for_patient()
     .snomedct_code
     .to_category(frailty_snomed)
-    .map_values(
-        {
-            "Mild frailty": "mild frailty",
-            "Moderate frailty": "moderate frailty",
-            "Severe frailty": "severe frailty",
-        }
-    )
 )
 
 # Get latest eFI score before the week before the index date (plausible range >= 0)
@@ -1284,7 +1284,7 @@ dataset.subsequent_hip_frac_date = subsequent_hip_frac_date
 dataset.subsequent_vert_frac_date = subsequent_vert_frac_date
 dataset.subsequent_wrist_frac_date = subsequent_wrist_frac_date
 dataset.subsequent_hum_frac_date = subsequent_hum_frac_date
-dataset.study_end = study_end_date
+dataset.study_end = maximum_of(study_end_date, study_end_date) # Workaround to convert date to ehrQL series
 
 # Additional columns not requested
 dataset.efi_cat = efi_calc_cat

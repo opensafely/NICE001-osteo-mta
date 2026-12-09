@@ -436,26 +436,11 @@ efi_bnf_ch1to15_dmd = codelist_from_csv(
     column="dmd_id",
     category_column="bnf_chemical_substance")
 
-mildfrailty_snomed = codelist_from_csv(
-    "codelists/nhsd-primary-care-domain-refsets-mildfrailty_cod.csv",
+# Combines MILDFRAILTY_COD, MODFRAILTY_COD and SEVFRAILTY_COD
+frailty_snomed = codelist_from_csv(
+    "local_codelists/nhsd-primary-care-domain-refsets-mildfrailty_cod_modfrailty_cod_sevfrailty_cod-20260630.csv",
     column="code",
-    category_column="term")
-
-modfrailty_snomed = codelist_from_csv(
-    "codelists/nhsd-primary-care-domain-refsets-modfrailty_cod.csv",
-    column="code",
-    category_column="term")
-
-sevfrailty_snomed = codelist_from_csv(
-    "codelists/nhsd-primary-care-domain-refsets-sevfrailty_cod.csv",
-    column="code",
-    category_column="term")
-
-frailty_snomed = (
-    mildfrailty_snomed
-    + modfrailty_snomed
-    + sevfrailty_snomed
-)
+    category_column="category")
 
 efi_score_snomed = codelist_from_csv(
     "codelists/nhsd-primary-care-domain-refsets-efi_cod.csv",
