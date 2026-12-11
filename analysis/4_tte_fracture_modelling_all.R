@@ -1,5 +1,6 @@
 # load in libraries that might be useful and the data
 
+
 library(tidyverse)
 library(survival)
 library(emmeans)
@@ -8,7 +9,10 @@ tte_fracture_dataset <- read_csv(
   here::here("analysis", "4_tte_fracture_dataset.csv")
 )
 
-# define lists of fracture types, age and sex categories, and variables which will be adjusted for but not included in reported output (nuisance)
+
+# define lists of fracture types, age and sex categories, 
+# and variables which will be adjusted for but not included in reported output (nuisance)
+
 
 fracture_types <- c("hip", "wrist", "vertebral", "humerus")
 
@@ -22,7 +26,6 @@ nuisance <- c(
   "prev_hip_frac", "prev_vert_frac",
   "prev_wrist_frac", "prev_hum_frac", "osteo_meds_use"
 )
-
 
 # now on to the statistical modelling
 
@@ -40,6 +43,11 @@ nuisance <- c(
 
 # bit convoluted but this structure makes it easy to document instances where models didn't run in the output
 # In the HE if a complex model fails, the simpler model will be the default option
+
+# also note embedded in the model script is extraction of patient counts for each model combination
+# model degrees of freedom and number of events, and minimum thresholds for the model to run at all
+# including 20 patients and 5 events. These statistics are needed by the output checkers and are
+# exported to a separate file
 
 
 # creating a placeholder table
@@ -66,9 +74,10 @@ placeholder <- bind_rows(
   )
 
 
-  # defining the model formulas  
+# defining the model formulas
 
-  # Model 1: Fracture x period
+# Model 1: Fracture * period
+
 formula1 <- Surv(tstart, time, event) ~
   index_fracture_indicator * period +
   age_group + sex_on_index + ethnicity + bmi_on_index +
@@ -77,7 +86,9 @@ formula1 <- Surv(tstart, time, event) ~
   prev_hip_frac + prev_vert_frac + prev_wrist_frac +
   prev_hum_frac + osteo_meds_use
 
-# Model 2: Fracture x period x age x sex
+
+# Model 2: Fracture * period * age * sex
+
 formula2 <- Surv(tstart, time, event) ~
   index_fracture_indicator * period * age_group * sex_on_index +
   ethnicity + bmi_on_index +
@@ -86,19 +97,31 @@ formula2 <- Surv(tstart, time, event) ~
   prev_hip_frac + prev_vert_frac + prev_wrist_frac +
   prev_hum_frac + osteo_meds_use
 
+
 # loop through all 16 combinations of index fracture and outcome fracture
 
 all_results <- list()
 
+# **NEW: Store model-level statistics separately**
+all_model_stats <- list()
+
+
 for (index_type in fracture_types) {
   for (outcome_type in fracture_types) {
 
-    # Select the appropriate subsequent fracture outcome
+  # Select the appropriate subsequent fracture outcome
     outcome_var <- paste0("tte_fracture_", outcome_type)
 
     # Start with placeholder results
     combined_results <- placeholder
     p_value_x <- 9999
+
+    # Prepare placeholder objects for models and summary statistics about models to export
+    model1 <- NULL
+    model2 <- NULL
+    n_patients <- 9999
+    n_events <- 9999
+
 
     # Prepare data for modelling
     # note outcome_var is a string defined above so needs additional formula to
@@ -132,28 +155,43 @@ for (index_type in fracture_types) {
         ) %>%
         filter(time > 0)
 
+
+      # Count unique patients and events before splitting
+      n_patients <- n_distinct(df$patient_id)
+      n_events <- sum(df$event == 1)
+
+
     #split follow-up in 0-12months and 12+ months, this splits each record in two
     #needed for subsequent modelling which evalautes these two periods separately
       survSplit(
-        Surv(time, event) ~ ., data = df,
-        cut = 365, start = "tstart", episode = "period"
+        Surv(time, event) ~ .,
+        data = df,
+        cut = 365,
+        start = "tstart",
+        episode = "period"
       ) %>%
         mutate(period = factor(period, labels = periods))
 
     }, error = function(e) NULL)
 
-    # Run models where data preparation df is not null, again using tryCatch() to get errors
-    if (!is.null(df_split)) {
 
+    # Only fit models if sufficent count of patients and count of events
+    if (!is.null(df_split) &&
+        n_patients >= 20 &&
+        n_events >= 5) {
+
+    # Run models where data preparation df is not null, again using tryCatch() to get errors
       model1 <- tryCatch(
         coxph(formula1, data = df_split),
         error = function(e) NULL
       )
 
+
       model2 <- tryCatch(
         coxph(formula2, data = df_split),
         error = function(e) NULL
       )
+
 
       # First model results - emmeans() to extract hazard ratios for each combination of period, fracture,
       # and (for model 2 only) age and sex too. Note exclusion of nuisance parameters (age and sex nuisance in)
@@ -161,7 +199,8 @@ for (index_type in fracture_types) {
       results1 <- if (!is.null(model1)) {
         tryCatch(
           emmeans(
-            model1, ~ index_fracture_indicator | period,
+            model1,
+            ~ index_fracture_indicator | period,
             nuisance = c(nuisance, "age_group", "sex_on_index")
           ) %>%
             contrast("revpairwise") %>%
@@ -173,12 +212,15 @@ for (index_type in fracture_types) {
               sex_on_index = NA_character_,
               period = as.character(period),
               term = paste("Fracture vs control:", period),
-              HR = ratio, lower95 = asymp.LCL,
-              upper95 = asymp.UCL, p.value
+              HR = ratio,
+              lower95 = asymp.LCL,
+              upper95 = asymp.UCL,
+              p.value
             ),
           error = function(e) NULL
         )
       } else NULL
+
 
       # Done for model 1, now for model 2
       results2 <- if (!is.null(model2)) {
@@ -198,16 +240,20 @@ for (index_type in fracture_types) {
               sex_on_index = as.character(sex_on_index),
               period = as.character(period),
               term = paste("Fracture vs control:", period),
-              HR = ratio, lower95 = asymp.LCL,
-              upper95 = asymp.UCL, p.value
+              HR = ratio,
+              lower95 = asymp.LCL,
+              upper95 = asymp.UCL,
+              p.value
             ),
           error = function(e) NULL
         )
       } else NULL
 
+
       # Likelihood ratio test, with accompanying code to return 9999 iuf either model hasn't run
       # tests that hypothesis that model 2 fits the data significantly better than model 1
       # output will be later appended to results table as  final column, is stored in p_value_x
+
       if (!is.null(model1) && !is.null(model2)) {
         p_value_x <- tryCatch(
           anova(model1, model2, test = "Chisq")[2, "Pr(>|Chi|)"],
@@ -216,6 +262,7 @@ for (index_type in fracture_types) {
       }
 
       if (is.na(p_value_x)) p_value_x <- 9999
+
 
       # Replace placeholders with successful estimates
 
@@ -232,21 +279,49 @@ for (index_type in fracture_types) {
               c(HR, lower95, upper95, p.value),
               ~ if_else(is.finite(.x), .x, 9999)
             )
-          ) %>% # keep only distinct rows from the data, this shouldn't be needed but included just in case     
+          ) %>% # keep only distinct rows from the data, this shouldn't be needed but included just in case    
           distinct(
             model, age_group, sex_on_index,
             period, term, .keep_all = TRUE
           )
+
       # now do the row update, takes placeholder table and insert actual values where they match on the listed characteristics
       # Replace placeholders with available estimates
         combined_results <- rows_update(
-          placeholder, actual,
-          by = c("model", "age_group", "sex_on_index",
-                 "period", "term"),
+          placeholder,
+          actual,
+          by = c(
+            "model", "age_group", "sex_on_index",
+            "period", "term"
+          ),
           unmatched = "ignore"
         )
       }
     }
+
+
+    # Extract statistics for output checking for both models
+    # 9999 for degrees of freedom if model was not fitted
+
+    model_stats <- tibble(
+      index_fracture_type = index_type,
+      outcome_fracture_type = outcome_type,
+      model = c(
+        "Fracture x period",
+        "Fracture x period x age x sex"
+      ),
+      n_patients = n_patients,
+      n_events = n_events,
+      model_df = c(
+        if (is.null(model1)) 9999 else sum(!is.na(coef(model1))),
+        if (is.null(model2)) 9999 else sum(!is.na(coef(model2)))
+      )
+    )
+
+    # Store statistics for this fracture combination
+    all_model_stats[[paste(index_type, outcome_type, sep = "_")]] <-
+      model_stats
+
 
     # Add fracture identifiers and store results, "all_results" here starts as an empty list 
     # index_type, outcome_type here index which combination is being put in the loop
@@ -266,10 +341,23 @@ for (index_type in fracture_types) {
 }
 
 
+# Combine and export model estimates
+
 final_results <- bind_rows(all_results)
 
 write.csv(
   final_results,
   "output/4_all_fracture_cox_results.csv",
+  row.names = FALSE
+)
+
+
+# Combine and export model-level statistics
+
+final_model_stats <- bind_rows(all_model_stats)
+
+write.csv(
+  final_model_stats,
+  "output/4_all_fracture_cox_model_stats.csv",
   row.names = FALSE
 )

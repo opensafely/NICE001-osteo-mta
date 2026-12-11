@@ -6,6 +6,7 @@
 library(tidyverse)
 library(survival)
 library(emmeans)
+library(broom)
 
 tte_fracture_dataset <- read_csv(
   here::here("analysis", "4_tte_fracture_dataset.csv")
@@ -71,9 +72,17 @@ formula2 <- Surv(tstart, time, event) ~
       ) %>%
         mutate(period = factor(period, labels = periods))
 
+# raw model output
 
 model2 <- coxph(formula2, data = df_split)
 
+print(model2)
+
+test_model_coefs <- tidy(model2, exponentiate = TRUE, conf.int = TRUE)
+
+write.csv(test_model_coefs, "output/z_test_model_coefs.csv", row.names = FALSE)
+
+# emmeans() model output
 
 test_results <-  emmeans(
             model2,
