@@ -358,3 +358,6 @@ actions:
     outputs:
       highly_sensitive: 
         df_for_stats: output/df_for_stats.arrow
+      moderately_sensitive:
+        flag_binary_col_same_val: output/before_stats_flag_binary_col_same_val.csv
+        flag_binary_col_pair_correlation: output/before_stats_flag_binary_col_pair_correlation.csv
