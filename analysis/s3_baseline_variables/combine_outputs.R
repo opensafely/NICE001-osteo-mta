@@ -86,7 +86,7 @@ binary_col_pair_corr <- map(unique(df$index_fracture_type), \(frac_type) {
     tibble_row(index_fracture_type = frac_type,
                col1 = col_pair[[1]],
                col2 = col_pair[[2]],
-               pearson_r = pearson_r,
+               pearson_r = round(pearson_r, 3),
                strong_corr_flag = abs(pearson_r) >= 0.9)
     
   }) |> 
