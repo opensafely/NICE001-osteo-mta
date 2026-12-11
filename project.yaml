@@ -48,3 +48,11 @@ actions:
     outputs:
       moderately_sensitive:
         modelling_results: output/4_all_fracture_cox_results.csv
+
+
+ z_testing:
+    run: r:v3 analysis/z_testing.R
+    needs: [4_tte_fracture_descs]
+    outputs:
+      moderately_sensitive:
+        modelling_results: output/z_test_results.csv
