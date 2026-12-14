@@ -936,7 +936,7 @@ efi_egfr_calc = case(
           ).then(141.0 * (efi_min_creatinine_over_k_or_1**-0.329) * (efi_max_creatinine_over_k_or_1**-1.209) * (0.993**age_float)),
       when(
           (cohort.sex == "female")
-          ).then(141.0 * (efi_min_creatinine_over_k_or_1**-0.411) * (efi_max_creatinine_over_k_or_1**-1.209) * (0.993**age_float) * 1.159),
+          ).then(141.0 * (efi_min_creatinine_over_k_or_1**-0.411) * (efi_max_creatinine_over_k_or_1**-1.209) * (0.993**age_float) * 1.018),
       otherwise=None
 )
 
