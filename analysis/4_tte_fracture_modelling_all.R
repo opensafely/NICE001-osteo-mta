@@ -22,7 +22,7 @@ periods <- c("0-12m", ">12m")
 
 nuisance <- c(
   "ethnicity", "corticosteroid_use", "rheum_sle",
-  "fh_osteoporosis", "alcohol", "smoking",
+  "fh_osteoporosis", "alcohol", "smoking", "efi",
   "prev_hip_frac", "prev_vert_frac",
   "prev_wrist_frac", "prev_hum_frac", "osteo_meds_use"
 )
@@ -102,7 +102,7 @@ formula2 <- Surv(tstart, time, event) ~
 
 all_results <- list()
 
-# **NEW: Store model-level statistics separately**
+# Store model-level statistics separately
 all_model_stats <- list()
 
 
