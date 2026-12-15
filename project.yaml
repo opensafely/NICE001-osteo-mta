@@ -7427,3 +7427,43 @@ actions:
     outputs:
       moderately_sensitive:
         summary: output/qa_pre_index_death.csv
+
+  # Stage 4. Read the combined Arrow file once for schema checks and preparation.
+  prepare_statistical_input:
+    run: r:v3 analysis/s4_statistical_analysis/1_data_preparation.R
+    needs: [combine_after_extracting_baseline_variables_and_outcomes]
+    outputs:
+      highly_sensitive:
+        dataset: output/statistical_input.arrow
+      moderately_sensitive:
+        schema: output/statistical_input_schema.csv
+
+  check_statistical_input:
+    run: r:v3 analysis/s4_statistical_analysis/2_data_checking.R
+    needs: [prepare_statistical_input]
+    outputs:
+      moderately_sensitive:
+        checks: output/statistical_input_checks.csv
+        matched_sets: output/statistical_matched_set_impact.csv
+
+  describe_statistical_input:
+    run: r:v3 analysis/s4_statistical_analysis/3_descriptive_results.R
+    needs: [prepare_statistical_input, check_statistical_input]
+    outputs:
+      highly_sensitive:
+        descriptives: output/3_descriptive_results.csv
+
+  qa_covariate_retention:
+    run: python:v2 python analysis/s4_statistical_analysis/qa_covariate_retention.py
+    needs: [prepare_statistical_input, check_statistical_input]
+    outputs:
+      moderately_sensitive:
+        retention: output/qa_covariate_retention.csv
+        overlap: output/qa_missingness_overlap.csv
+
+  prepare_baseline_descriptives_sdc:
+    run: python:v2 python analysis/s4_statistical_analysis/baseline_descriptives_sdc.py
+    needs: [describe_statistical_input]
+    outputs:
+      moderately_sensitive:
+        baseline_sdc: output/3_descriptive_results_sdc.csv
