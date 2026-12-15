@@ -7405,3 +7405,25 @@ actions:
         distributions: output/qa_baseline_distributions.csv
         frailty: output/qa_frailty.csv
         followup: output/qa_followup.csv
+
+  # Standalone eligibility audit. Reuse existing inputs without changing matched sets.
+  prepare_death_qa_ids:
+    run: python:v2 python analysis/s3_baseline_variables/death_qa.py ids
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        ids: output/death_qa_ids.arrow
+
+  extract_death_qa_dates:
+    run: ehrql:v1 generate-dataset analysis/s3_baseline_variables/extract_death_qa_dates.py --output output/death_qa_dates.arrow
+    needs: [prepare_death_qa_ids]
+    outputs:
+      highly_sensitive:
+        dates: output/death_qa_dates.arrow
+
+  prepare_pre_index_death_qa:
+    run: python:v2 python analysis/s3_baseline_variables/death_qa.py report
+    needs: [prepare_baseline_cohort_inputs, extract_death_qa_dates]
+    outputs:
+      moderately_sensitive:
+        summary: output/qa_pre_index_death.csv
