@@ -1,0 +1,149 @@
+code,term
+10692681000119108,Aspirin exacerbated respiratory disease
+10713006,Diffuse interstitial rheumatoid disease of lung
+1086701000000102,Life threatening acute exacerbation of allergic asthma
+1086711000000100,Life threatening acute exacerbation of intrinsic asthma
+110011000000107,Did not attend chronic obstructive pulmonary disease clinic
+11399002,Pulmonary hypertensive arterial disease
+12428000,Intrinsic asthma without status asthmaticus
+13645005,Chronic obstructive pulmonary disease
+15081005,Pulmonary rehabilitation
+161512007,History of pulmonary embolus
+161523006,History of respiratory disease
+165044007,Forced expiratory volume in one second/forced vital capacity ratio abnormal
+170627008,Airways obstruction reversible
+170637003,Asthma limiting activities
+170642006,Asthma severity
+170647000,Asthma prophylactic medication used
+176711000000100,Does not have asthma management plan
+182726007,Asthma control step 0
+182727003,Asthma control step 1
+182728008,Asthma control step 2
+182729000,Asthma control step 3
+182730005,Asthma control step 4
+182731009,Asthma control step 5
+183478001,Emergency hospital admission for asthma
+185086009,Chronic obstructive bronchitis
+185242005,Seen in asthma clinic
+185728001,Attends asthma monitoring
+185729009,Refuses asthma monitoring
+185730004,Asthma monitor offer default
+185735009,Asthma monitoring call verbal invite
+194882001,(Pulmonary embolus) or (pulmonary infarction)
+195951007,Acute exacerbation of chronic obstructive pulmonary disease
+195967001,Asthma
+195968006,Asthma: [extrinsic - atopic] or [allergic] or [pollen] or [childhood] or [with hay fever]
+195983001,(Asthma: [exercise induced] or [allergic NEC] or [NOS]) or
+196001008,Chronic obstructive pulmonary disease with acute lower respiratory infection
+198401000000104,Chronic obstructive pulmonary disease disturbs sleep
+198411000000102,Chronic obstructive pulmonary disease does not disturb sleep
+198901000000105,Multiple chronic obstructive pulmonary disease emergency hospital admissions
+201031000000108,Asthma trigger - respiratory infection
+201041000000104,Asthma trigger - seasonal
+201051000000101,Asthma trigger - animal
+201191000000108,Asthma trigger - cold air
+201201000000105,Asthma trigger - damp
+201211000000107,Asthma trigger - emotion
+201341000000101,Chronic obstructive pulmonary disease monitoring status
+201661000000106,Ambulatory oxygen therapy
+219036002,Adverse reaction caused by antiasthmatic
+225057002,Brittle asthma
+233683003,Hay fever with asthma
+233936003,Acute massive pulmonary embolism
+233937007,Subacute massive pulmonary embolism
+233942004,Small vessel pulmonary hypertension
+233947005,Thromboembolic pulmonary hypertension
+233948000,Post-arteritic pulmonary hypertension
+233951007,Pulmonary hypertension associated with septal defect / shunt
+243137006,Long-term oxygen therapy
+24461000000105,Referral to pulmonary rehabilitation
+266292008,(Pulmonary embolism) or (pulmonary infarct)
+266293003,Pulmonary hypertension (& [primary])
+266361008,Non-allergic asthma
+266394006,(Simple chronic bronchitis) or (smoker's cough) or (senile tracheobronchitis)
+266396008,Extrinsic asthma - atopy (& pollen)
+266397004,Asthma: [intrinsic] or [late onset]
+266398009,Asthma: [NOS] or [attack]
+270442000,Asthma monitoring check done
+275908000,Asthma monitoring
+275914007,Chronic respiratory disease monitoring
+276793003,Pulmonary hypertension with occult mitral stenosis
+281239006,Exacerbation of asthma
+292617004,Theophylline adverse reaction
+293991000000106,Very severe chronic obstructive pulmonary disease
+302220000,Asthma control steps
+302331000000106,Royal College of Physicians asthma assessment
+304527002,Acute asthma
+313149002,Uses spacer device
+313299006,Severe chronic obstructive pulmonary disease
+314980001,Spirometry reversibility negative
+340891000000106,Asthma trigger - airborne dust
+340901000000107,Asthma trigger - exercise
+340911000000109,Asthma trigger - pollen
+340921000000103,Asthma trigger - tobacco smoke
+340931000000101,Asthma trigger - warm air
+360578005,Pulmonary hypertension secondary to raised pulmonary vascular resistance
+366874008,Number of asthma exacerbations in past year
+370203002,Asthma causes daytime symptoms 1 to 2 times per week
+371611000000107,Chronic obstructive pulmonary disease patient unsuitable for pulmonary rehabilitation
+374591000000101,Chronic obstructive pulmonary disease enhanced services administration
+383611000000102,At risk of chronic obstructive pulmonary disease exacerbation
+389145006,Allergic asthma
+390798007,Asthma finding
+390891009,Chronic obstructive pulmonary disease monitoring
+390940007,Asthma monitoring due
+390941006,Chronic obstructive pulmonary disease monitoring due
+391128002,Pulmonary rehabilitation program commenced
+394700004,Asthma annual review
+394701000,Asthma follow-up
+394702007,Chronic obstructive pulmonary disease follow-up
+394703002,Chronic obstructive pulmonary disease annual review
+394720003,Asthma medication review
+398726004,Rheumatoid lung disease
+400987003,Asthma trigger
+401135008,Asthma education
+401182001,Asthma monitoring by nurse
+401183006,Asthma monitoring by doctor
+401184000,Chronic obstructive pulmonary disease monitoring by nurse
+401185004,Chronic obstructive pulmonary disease monitoring by doctor
+401193004,Asthma confirmed
+405944004,Asthmatic bronchitis
+407674008,Aspirin-induced asthma
+408501008,Emergency hospital admission for chronic obstructive pulmonary disease
+413845009,Chronic obstructive pulmonary disease accident and emergency attendance since last visit
+415265005,Referral to asthma clinic
+443450003,Asthma control test
+445531003,Asthma control questionnaire
+50043002,Disorder of respiratory system
+527171000000103,Patient has a written asthma personal action plan
+56251003,Nebulizer therapy
+59282003,Pulmonary embolism
+63088003,Allergic asthma without status asthmaticus
+63480004,Chronic bronchitis
+68154008,Chronic cough
+698509001,Under care of asthma specialist nurse
+699191007,Did not attend asthma review
+704121003,Step up change in chronic obstructive pulmonary disease management plan
+704123000,Step down change in chronic obstructive pulmonary disease management plan
+708038006,Acute exacerbation of asthma
+708093000,Acute exacerbation of immunoglobulin E-mediated allergic asthma
+708358003,Emergency asthma admission since last encounter
+708373002,Emergency asthma patient visit since last encounter
+70995007,Pulmonary hypertension
+711442001,Recent asthma management
+716281000000103,Chronic obstructive pulmonary disease monitoring verbal invitation
+716291000000101,Excepted from chronic obstructive pulmonary disease quality indicators - informed dissent
+716491000000100,Excepted from asthma quality indicators - informed dissent
+717291000000103,Excepted from asthma quality indicators - patient unsuitable
+718241000000107,Issue of chronic obstructive pulmonary disease rescue pack
+719218000,Cryptogenic organizing pneumonia
+736056000,Asthma clinical management plan
+736283006,Chronic obstructive pulmonary disease clinical management plan
+741056003,Education about chronic obstructive pulmonary disease
+74417001,Mucopurulent chronic bronchitis
+753941000000104,Discussion about chronic obstructive pulmonary disease exacerbation plan
+760601000000107,Chronic obstructive pulmonary disease 3 monthly review
+760621000000103,Chronic obstructive pulmonary disease 6 monthly review
+88223008,Secondary pulmonary hypertension
+89581000000109,Did not attend asthma clinic
+93432008,Drug-induced asthma

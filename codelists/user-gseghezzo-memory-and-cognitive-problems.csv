@@ -1,0 +1,93 @@
+code,term
+12348006,Presenile dementia
+15662003,Senile dementia
+161465002,History of dementia
+165280004,Memory: own age not known
+165283002,Memory: present time not known
+165286005,Memory: present place not known
+165289003,Memory: present year not known
+165292004,Memory: own date of birth not known
+165295002,Memory: present month not known
+165298000,Memory: important event not known
+165301001,Memory: important person not known
+165305005,Memory: count down unsuccessful
+165308007,Memory: address recall unsuccessful
+191449005,Uncomplicated senile dementia
+191451009,Uncomplicated presenile dementia
+191452002,Presenile dementia with delirium
+191454001,Presenile dementia with paranoia
+191455000,Presenile dementia with depression
+191457008,Senile dementia with depressive or paranoid features
+191458003,Senile dementia with paranoia
+191459006,Senile dementia with depression
+191461002,Senile dementia with delirium
+191463004,Uncomplicated arteriosclerotic dementia
+191464005,Arteriosclerotic dementia with delirium
+191465006,Arteriosclerotic dementia with paranoia
+191466007,Arteriosclerotic dementia with depression
+191519005,Dementia associated with another disease
+192071009,Mild memory disturbance
+192072002,Organic memory impairment
+21921000119103,Dementia co-occurrent and due to Pick's disease
+225036005,Distortion of memory
+225037001,Minor memory lapses
+225038006,Memory lapses
+229672009,Language disorder of dementia
+230258005,Amyotrophic lateral sclerosis with dementia
+230270009,Frontotemporal dementia
+230285003,Vascular dementia of acute onset
+230286002,Subcortical vascular dementia
+230287006,Mixed cortical and subcortical vascular dementia
+230288001,Semantic dementia
+230289009,Patchy dementia
+231448004,Age-associated memory impairment
+247588002,Poor long-term memory
+247592009,Poor short-term memory
+248711000000102,Dementia monitoring
+249181000000100,Dementia annual review
+26929004,Alzheimer's disease
+2776000,Delirium
+278857002,Dementia of frontal lobe type
+279982005,Cerebral degeneration presenting primarily with dementia
+281004,Dementia associated with alcoholism
+283878007,Impairment of registration
+286933003,Confusional state
+312991009,Senile dementia of the Lewy body type
+371024007,Senile dementia with delusion
+371026009,Senile dementia with psychosis
+377301000000106,Lacks capacity to give consent (Mental Capacity Act 2005)
+386805003,Mild neurocognitive disorder
+386807006,Memory impairment
+407628009,Global deterioration scale finding for assessment of primary degenerative dementia
+407631005,Global Deterioration Scale level 3 - mild cognitive decline
+407632003,Global Deterioration Scale level 4 - moderate cognitive decline
+407633008,Global Deterioration Scale level 5 - moderately severe cognitive decline
+407634002,Global Deterioration Scale level 6 - severe cognitive decline
+407635001,Global Deterioration Scale level 7 - very severe cognitive decline
+40917007,Clouded consciousness
+415276009,Referral to memory clinic
+416106008,Disturbance of memory for order of events
+416780008,"Primary degenerative dementia of the Alzheimer type, presenile onset"
+416975007,"Primary degenerative dementia of the Alzheimer type, senile onset"
+42176003,Amnesia for recent events
+425390006,Dementia associated with Parkinson's Disease
+429458009,Dementia due to Creutzfeldt Jakob disease
+429998004,Vascular dementia
+432806004,Seen in memory clinic
+442344002,Dementia due to Huntington chorea
+51921000,Retrograde amnesia
+52448006,Dementia
+56267009,Multi-infarct dementia
+6149008,Amnesia for remote events
+713821000000106,Dementia monitoring administration
+715881000000108,Exception reporting - dementia quality indicators
+716131000000105,Excepted from dementia quality indicators - informed dissent
+716221000000104,Dementia monitoring verbal invitation
+716341000000104,Excepted from dementia quality indicators - patient unsuitable
+716671000000102,Dementia monitoring third letter
+716991000000108,Dementia monitoring telephone invitation
+717471000000101,Dementia monitoring second letter
+762707000,Subcortical dementia
+80098002,Diffuse Lewy body disease
+90099008,Subcortical leukoencephalopathy
+92001000000104,Anti-dementia drug therapy
