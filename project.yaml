@@ -7392,3 +7392,16 @@ actions:
       moderately_sensitive:
         flag_binary_col_same_val: output/before_stats_flag_binary_col_same_val.csv
         flag_binary_col_pair_correlation: output/before_stats_flag_binary_col_pair_correlation.csv
+
+  prepare_post_matching_qa:
+    run: r:v3 analysis/s3_baseline_variables/prepare_post_matching_qa.R
+    needs:
+      - prepare_baseline_cohort_inputs
+      - combine_after_extracting_baseline_variables_and_outcomes
+    outputs:
+      moderately_sensitive:
+        population: output/qa_post_matching_population.csv
+        completeness: output/qa_baseline_completeness.csv
+        distributions: output/qa_baseline_distributions.csv
+        frailty: output/qa_frailty.csv
+        followup: output/qa_followup.csv
