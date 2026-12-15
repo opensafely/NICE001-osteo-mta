@@ -1,0 +1,131 @@
+code,term
+105597003,Blindness AND/OR vision impairment level
+10810001,Disorder of lens
+12184005,Visual field defect
+12193006,Avulsion of eye
+1412008,Anterior subcapsular polar cataract
+14357004,Ischemic optic neuropathy
+161489009,History of cataract
+162811006,On examination - cataract present
+170727003,Registered blind
+183360005,Specific disability rehabilitation (& blind)
+183543004,Referral to ophthalmology service
+18410006,Scarred macula
+18695008,Hyaline body
+193286001,(Blind hypertensive eye) or (glaucoma absolute)
+193384000,(Degeneration of macula and posterior pole) or (senile macular degeneration)
+193387007,Cystoid macular edema
+193388002,Degeneration of macular due to cyst &/or hole &/or pseudohole
+193570009,Cataract
+193571008,"Infantile, juvenile and presenile cataracts"
+193576003,Cortical cataract
+193577007,Lamellar zonular cataract
+193589009,Nuclear senile cataract
+193590000,"Total, mature senile cataract"
+193600001,Cataract due to ocular disease
+193609000,Drug-induced cataract
+193699007,Blindness - both eyes
+193731001,Legal blindness (United States of America)
+194156008,Vitreous syndrome following cataract surgery
+197511000000102,Visual disability
+204124004,Capsular and/or subcapsular cataract
+204125003,Capsular cataract
+212141007,Optic nerve and pathway injury
+21818003,Cataract in degenerative disorder
+225569001,Painful blind eye
+225582009,Wears glasses
+22950006,Blindness of one eye
+230508004,Arteritic ischemic optic neuropathy
+230509007,Non-arteritic ischemic optic neuropathy
+231910004,Epitheliitis
+232006002,Macular hole
+232016005,Proliferative vitreoretinopathy
+232039004,Central retinal vein occlusion with macular edema
+232045007,Macular edema due to hemispheric retinal vein occlusion
+232048009,Branch retinal vein occlusion with macular edema
+232049001,Adult vitelliform macular dystrophy
+232149003,Acquired blindness
+240311000000103,Loss of vision
+24596005,Venous retinal branch occlusion
+247052002,Cataract finding
+247053007,Cataract form
+247063004,Cataract maturity
+247121001,Macular branch retinal vein occlusion
+247145002,Atrophic macular change
+247147005,Macular diffuse atrophy
+247154004,Macular drusen
+247158001,Macular pigment epithelial detachment
+247161000,Macular subretinal hemorrhage
+247163002,Macular subretinal fibrosis
+2481000000102,England and Wales blind certification
+2501000000106,Scottish partially sighted certification - blindness likely over 16
+26125006,Toxic optic neuropathy
+267612009,"Degeneration of macula due to cyst, hole or pseudohole"
+267626000,Hypermature cataract
+267718000,Age-related macular degeneration
+268159001,Congenital cataract and lens anomalies
+29555009,Retinal disorder
+300994001,Registered partially sighted
+308088006,On examination - right cataract present
+308089003,On examination - left cataract present
+310418000,Blindness certification
+311789006,Immature cortical cataract
+312702001,Full thickness macular hole stage II
+312703006,Full thickness macular hole stage III
+312704000,Full thickness macular hole stage IV
+312898002,Myopic macular degeneration
+312902008,Macular pseudohole
+312911008,Clinically significant macular edema
+312912001,Macular edema due to diabetes mellitus
+312920004,Postoperative cystoid macular edema
+312922007,Uveitis related cystoid macular edema
+312978008,"Acquired blindness, both eyes"
+312979000,"Acquired blindness, one eye"
+312999006,Disorder of macula of retina
+314427006,Drusen plus pigment change stage macular degeneration
+314539001,Alcohol related optic neuropathy
+314766004,Mixed type cataract
+315352000,Anterior subcapsular cataract
+315353005,Posterior subcapsular cataract
+34361001,Traumatic cataract
+34533008,Posterior subcapsular polar cataract
+37231002,Macular retinal edema
+373041000000101,Impaired vision due to diabetic retinopathy
+374691000000100,Excluded from diabetic retinopathy screening as blind
+39450006,Senile cataract
+397540003,Visual impairment
+399305009,Nonsenile cataract
+399871005,Visually threatening retinopathy due to diabetes mellitus
+414173003,Exudative age-related macular degeneration
+414875008,Nonexudative age-related macular degeneration
+414892004,On examination - clinically significant macular edema of left eye
+414908005,On examination - clinically significant macular edema of right eye
+417677008,On examination - sight threatening diabetic retinopathy
+42031001,Macular focal retinitis AND retinochoroiditis
+420486006,Exudative maculopathy due to type 1 diabetes mellitus
+420756003,Cataract of eye due to diabetes mellitus type 2
+421779007,Exudative maculopathy due to type 2 diabetes mellitus
+421920002,Cataract of eye due to diabetes mellitus type 1
+422338006,Degenerative disorder of macula
+430801000124103,Proliferative retinopathy
+431771000000102,[X]Visual disturbances and blindness
+43959009,Cataract of eye due to diabetes mellitus
+446474007,Immature cataract
+47337003,Posterior capsular opacification
+5130002,Extraction of primary membranous cataract by discission
+52421005,Incipient cataract
+5318001,Posterior subcapsular polar senile cataract
+53889007,Nuclear cataract
+61267008,Retinal neovascularization
+64741003,Myotonic cataract
+68574006,Cortical blindness
+71044004,Cataract associated with radiation
+76309006,Cataract with neovascularization
+78875003,Cortical senile cataract
+79410001,Congenital cataract
+7973008,Abnormal vision
+849000,Mature cataract
+88902008,Dissociative blindness
+90036004,Vitelliform dystrophy
+95722004,Bilateral cataracts
+95723009,Subcapsular cataract

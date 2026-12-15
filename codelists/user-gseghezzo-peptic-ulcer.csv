@@ -1,0 +1,86 @@
+code,term
+111353003,Acute peptic ulcer with hemorrhage and perforation
+12274003,Acute peptic ulcer with hemorrhage
+128286008,Chronic duodenal ulcer
+128287004,Chronic peptic ulcer
+12847006,Acute duodenal ulcer with hemorrhage
+13200003,Peptic ulcer
+15902003,Gastric ulcer with hemorrhage
+16121001,Gastrojejunal ulcer
+161531001,H/O: peptic ulcer (& [duodenal] or [gastric])
+162033007,Peptic ulcer symptoms
+173841001,Gastric ulcer operation
+173842008,Closure of perforated gastric ulcer
+173887007,Duodenal ulcer operation
+173889005,Closure of perforated duodenal ulcer
+196627009,Gastric ulcer (& [prepyloric] or [pyloric])
+196632005,Acute gastric ulcer with obstruction
+196639001,Chronic gastric ulcer with obstruction
+196650003,Gastric: [erosions] or [multiple ulcers] or [ulcer NOS]
+196652006,Acute duodenal ulcer
+196666001,Chronic duodenal ulcer with obstruction
+196671008,Recurrent duodenal ulcer
+196682000,Acute peptic ulcer
+196706009,Ulcer: [gastrojejunal] or [anastomotic] or [gastrocolic] or [jejunal] or [marginal] or [stomal]
+196775009,Healed gastric ulcer leaving a scar
+197252006,Primary ulcer of intestine
+19850005,Acute gastric ulcer with perforation
+22620000,Prepyloric ulcer
+226891000000104,Oversew of blood vessel of duodenal ulcer
+235232008,Oversewing perforated gastric ulcer
+235647009,Acute peptic ulcer of stomach
+235648004,Acute drug-induced ulcer of stomach
+235649007,Chronic peptic ulcer of stomach
+235687004,Acute peptic ulcer of duodenum
+235691009,Chronic peptic ulcer of duodenum
+24060004,Gastrocolic ulcer
+245754007,Gastroesophageal reflux disease with ulceration
+248891000000103,Non-steroidal anti-inflammatory drug induced gastric ulcer
+266501005,Ulcer: [peptic NOS] or [gastrojejunal] or [stomal] or [anastomotic]
+266998003,History of peptic ulcer
+27281001,Duodenal ulcer with hemorrhage
+275547005,History of duodenal ulcer
+275548000,History of gastric ulcer
+287811008,Perforated peptic ulcer closure
+287832000,Stomach ulcer excision
+307190008,Laparoscopic closure of perforated gastric ulcer
+307260009,Suture of duodenal ulcer
+307510004,Oversewing of bleeding duodenal ulcer
+307556007,Repair of perforated pyloric ulcer
+307557003,Omental patch repair of perforated pyloric ulcer
+308882008,Bleeding stress ulcer of stomach
+309215004,Gastric ulcer specimen
+31301004,Chronic gastric ulcer with perforation
+313425006,Multiple gastric ulcers
+314627002,Endoscopic injection hemostasis of duodenal ulcer
+314629004,Endoscopic injection hemostasis of gastric ulcer
+3483000,Chronic peptic ulcer with perforation
+35892001,Oversewing of perforated duodenal ulcer
+36975000,Chronic duodenal ulcer with hemorrhage AND perforation
+39204006,Pyloric ulcer
+397825006,Gastric ulcer
+398177004,Peptic ulcer of stomach
+412191000000104,[V] Personal history of gastric ulcer
+415624002,Stress ulcer of stomach
+423643000,Duodenal ulcer caused by anti-platelet agent
+424301005,Gastric ulcer caused by anti-platelet agent
+48974009,Acute gastric ulcer with hemorrhage and perforation
+49232000,Chronic peptic ulcer with hemorrhage
+49916007,Chronic duodenal ulcer with perforation
+51868009,Ulcer of duodenum
+57246001,Chronic gastric ulcer with hemorrhage
+61347001,Acute duodenal ulcer with perforation
+62838000,Chronic gastrojejunal ulcer with hemorrhage
+63954007,Acute gastrojejunal ulcer with hemorrhage
+64121000,Peptic ulcer with hemorrhage
+722200003,Duodenal ulcer caused by non-steroidal anti-inflammatory drug
+79118000,Acute peptic ulcer with perforation
+849601000000109,Duodenal ulcer with obstruction
+86895006,Acute duodenal ulcer with hemorrhage AND perforation
+88169003,Peptic ulcer with perforation
+88968005,Duodenal ulcer with perforation
+89469000,Chronic duodenal ulcer with hemorrhage
+89748001,Acute gastric ulcer with hemorrhage
+95529005,Acute gastric ulcer
+95530000,Chronic gastric ulcer
+9829001,Gastric ulcer with perforation

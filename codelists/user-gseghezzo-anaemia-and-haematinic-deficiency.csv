@@ -1,0 +1,120 @@
+code,term
+109996008,"Myelodysplastic syndrome: Refractory anemia, without ringed sideroblasts, without excess blasts"
+109998009,Myelodysplastic syndrome with ring sideroblasts and single lineage dysplasia
+110000005,Refractory anemia with excess blasts in transformation
+127040003,Sickle cell-hemoglobin SS disease
+128846006,Myelodysplastic syndrome with ring sideroblasts and single lineage dysplasia
+128847002,Myelodysplastic syndrome with increased blasts
+128848007,Refractory anemia with excess blasts in transformation
+161455008,H/O: blood disorder (& [anaemia])
+161456009,History of iron deficiency anemia
+161457000,History of anemia vitamin B12 deficient
+161458005,History of hemolytic anemia
+165626000,Ferritin level below reference range
+165645009,Serum vitamin B12 below reference range
+170823005,B12 injections - at surgery
+189509003,"Refractory anemia without sideroblasts, so stated"
+190633005,Folic acid deficiency
+190634004,Cobalamin deficiency
+191125001,Deficiency anaemiasm (& [asiderotic] or [sideropenic])
+191126000,Iron deficiency anaemias (& [hypochromic - microcytic])
+191127009,Anaemia due to chronic blood loss: [iron deficiency] or [normocytic]
+191128004,Iron deficiency anemia due to dietary causes
+191136008,Idiopathic hypochromic anemia
+191139001,Pernicious anaemia (& [Biermer's congenital] or [congenital deficiency of intrinsic factor])
+191141000,Vitamin B12 deficiency anaemia: [dietary causes] or [Imerslund - Grasbeck syndrome] or [Imerslund's syndrome] or [Vegan's anaemia]
+191142007,Vitamin B12 deficiency anemia due to malabsorption with proteinuria
+191147001,Anaemia: [folate-deficiency or megaloblastic due to dietary causes] or [goat's milk]
+191148006,"Folate deficiency anemia, drug-induced"
+191149003,Folate deficiency anemia due to malabsorption
+191150003,Folate deficiency anemia due to liver disorders
+191154007,Combined B12 and folate deficiency anemia
+191156009,Protein-deficiency anemia
+191165002,Anaemia NOS: [other deficiency] or [megaloblastic]
+191193003,(Mediterranean anaemia) or (thalassaemia NOS)
+191209000,(Autoimmune haemolytic anaemias) or (Coombs positive haemolysis)
+191210005,Primary cold-type hemolytic anemia
+191211009,Primary warm-type hemolytic anemia
+191212002,Secondary cold-type hemolytic anemia
+191213007,Secondary warm-type hemolytic anemia
+191216004,Non-autoimmune hemolytic anemia
+191217008,Mechanical hemolytic anemia
+191218003,Toxic hemolytic anemia
+191222008,Hemoglobinuria due to hemolysis from external causes
+191238002,(Constitutional aplastic anaemia with malformation) or (pancytopenia - dysmelia)
+191244003,Aplastic anemia due to chronic disease
+191246001,Aplastic anemia due to infection
+191247005,Aplastic anemia caused by radiation
+191248000,Aplastic anemia caused by toxic cause
+191251007,Transient hypoplastic anemia
+191253005,Anaemia: [acquired aplastic NOS] or [acquired pure red cell aplasia] or [red cell hypoplasia] or [secondary red cell aplasia or hypoplasia NEC]
+191256002,Idiopathic aplastic anemia
+191261000,Secondary sideroblastic anemia due to disease
+191262007,Secondary sideroblastic anemia caused by drugs and toxins
+191264008,Acute posthaemorrhagic anaemia (& normocytic )
+191265009,Anemia in neoplastic disease
+191268006,Chronic anemia
+191277004,Anaemia: [unspecified] or [secondary NOS] or [normocytic or macrocytic of unspecified cause]
+221231000000105,Hypoplastic haemolytic and renal anaemia drugs Band 1
+221241000000101,Hypoplastic haemolytic and renal anaemia drugs Band 2
+234343008,Normocytic anemia due to aplasia
+234347009,Anemia of chronic disorder
+234348004,Anemia of renal disease
+234349007,Microcytic anemia
+234358000,Megaloblastic anemia due to dietary causes
+234364007,Combined deficiency anemia
+234366009,Alcohol-related sideroblastic anemia
+26682008,Homozygous beta thalassemia
+267513007,Deficiency anemias
+267517008,Vitamin B12 deficiency anemia due to dietary causes
+267518003,Folate deficiency anemia due to dietary causes
+267524009,Constitutional aplastic anemia with malformation
+267525005,Constitutional red cell aplasia and hypoplasia
+267527002,Aplastic anemia due to drugs
+267530009,Acute posthemorrhagic anemia
+267553005,(Anaemia: [iron deficiency] or [microcytic]) or (Kelly-Paterson syndrome) or (Plummer-Vinson syndrome)
+267554004,Anaemia: [deficiency excluding iron] or [megaloblastic]
+271737000,Anemia
+275538002,History of anemia
+276448005,Idiopathic sideroblastic anemia
+286928002,"Deficiency anemias, excluding iron"
+28975000,Constitutional aplastic anemia
+300980002,Normocytic anemia
+303060002,Normocytic anemia following acute bleed
+306058006,Aplastic anemia
+307726001,Anemia in ovarian carcinoma
+309742004,Drug-induced autoimmune hemolytic anemia
+310647000,Anemia secondary to renal failure
+38689004,Hemolytic anemia due to infection
+3978000,Warm autoimmune hemolytic anemia
+398623004,Myelodysplastic syndrome with excess blasts
+398937006,Cold autoimmune hemolytic anemia
+40108008,Thalassemia
+413533008,Anemia due to chronic blood loss
+413603009,Autoimmune hemolytic anemia
+416180004,Hemoglobin SS disease without crisis
+417425009,Hemoglobin SS disease with crisis
+41841004,Sideroblastic anemia
+441482006,History of sickle cell anemia
+44666001,Microcytic hypochromic anemia
+4854004,Acquired hemolytic anemia
+49472006,Megaloblastic anemia due to vitamin B>12< deficiency
+49708008,Anemia of chronic renal failure
+51071000,Microangiopathic hemolytic anemia
+52565000,Non megaloblastic anemia associated with nutritional deficiency
+53165003,Megaloblastic anemia
+55907008,Acquired aplastic anemia
+61261009,Hemolytic anemia
+65560000,Amino acid deficiency anemia
+66612000,Nutritional anemia
+77607006,Drug-induced sideroblastic anemia
+80126007,Plummer-Vinson syndrome
+80875006,Achlorhydric anemia
+81711008,Hemolytic anemia caused by drugs
+820601000000103,Refractory anaemia with multilineage dysplasia
+83414005,Macrocytic anemia
+84027009,Pernicious anemia
+85649008,Megaloblastic anemia due to folate deficiency
+866381000000109,Recurrent anaemia
+87522002,Iron deficiency anemia
+90175006,Secondary acquired sideroblastic anemia
