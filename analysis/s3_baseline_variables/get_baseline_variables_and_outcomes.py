@@ -1139,14 +1139,36 @@ efi_weight_loss_anorexia = when(efi_must >= 1.0).then(1).otherwise(efi_weight_lo
 # (Different method from the original used)
 # Count number of distinct BNF chemical substances per patient amongst all their prescriptions of products
 # in BNF chapters 1 to 15 in the year before the week before the index date
-chemical_substances_in_past_year = (
-    medications
-    .where(medications.dmd_code.is_in(efi_bnf_ch1to15_dmd))
-    .where(medications.date.is_on_or_between(cohort.index_date - weeks(1) - years(1), cohort.index_date - days(8)))
-    .dmd_code
-    .to_category(efi_bnf_ch1to15_dmd)
-    .count_distinct_for_patient()
-)
+def split_by_substance(mapping, n=8):
+    # Keep every product for one chemical in the same partition so counts add.
+    groups = {}
+    for code, substance in mapping.items():
+        groups.setdefault(substance, {})[code] = substance
+    bins = [{} for _ in range(n)]
+    for substance in sorted(groups, key=lambda k: (-len(groups[k]), k)):
+        min(bins, key=len).update(groups[substance])
+    return bins
+
+
+def count_substances(mapping):
+    return (
+        medications
+        .where(medications.dmd_code.is_in(mapping))
+        .where(medications.date.is_on_or_between(
+            cohort.index_date - weeks(1) - years(1), cohort.index_date - days(8)
+        ))
+        .dmd_code
+        .to_category(mapping)
+        .count_distinct_for_patient()
+    )
+
+
+substance_counts = [
+    count_substances(part) for part in split_by_substance(efi_bnf_ch1to15_dmd)
+]
+chemical_substances_in_past_year = substance_counts[0]
+for part_count in substance_counts[1:]:
+    chemical_substances_in_past_year = chemical_substances_in_past_year + part_count
 
 # Mark polypharmacy deficit if patient has 5 or more chemical substances prescribed in primary care
 # in the year before the week before their index date
