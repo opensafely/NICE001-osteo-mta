@@ -7467,3 +7467,10 @@ actions:
     outputs:
       moderately_sensitive:
         baseline_sdc: output/3_descriptive_results_sdc.csv
+
+  qa_completeness_profiles:
+    run: python:v2 python analysis/s4_statistical_analysis/qa_completeness_profiles.py
+    needs: [prepare_statistical_input, check_statistical_input]
+    outputs:
+      moderately_sensitive:
+        profiles: output/qa_completeness_profiles.csv
