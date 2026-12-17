@@ -147,20 +147,25 @@ lrt_results <- bind_rows(
         # corresponding to unique combination of age and sex
         g <- groups[i, ]
 
-        # Select patients by observed fracture status
+      # Restrict predictions to patients with an observed index fracture 
         d <- df %>%
-          filter(index_fracture_indicator == g$fracture_status)
+          filter(index_fracture_indicator == 1)
 
-        # Restrict to age/sex subgroup where applicable
-        if (g$age_group != "Overall") {
-          d <- d %>%
-            filter(
-              age_group == g$age_group,
-              sex_on_index == g$sex_on_index
-            )
-        }
+      # Restrict to age/sex subgroup where applicable
+      if (g$age_group != "Overall") {
+        d <- d %>%
+          filter(
+            age_group == g$age_group,
+            sex_on_index == g$sex_on_index
+          )
+      }
 
-        if (nrow(d) == 0) next
+      if (nrow(d) == 0) next
+
+      # Set fracture status to 0 or 1 for every patient, needed for model prediction
+      d <- d %>%
+        mutate(index_fracture_indicator = g$fracture_status)
+
 
         # Predict one-year cumulative incidence
         prediction <- tryCatch({

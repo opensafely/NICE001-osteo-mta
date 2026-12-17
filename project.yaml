@@ -66,3 +66,21 @@ actions:
       moderately_sensitive:
         ch_modeling_results: output/5_all_carehome_cox_results.csv
         ch_modelling_output_stats: output/5_all_carehome_cox_model_stats.csv
+
+ 6_tte_death_descs:
+    run: r:v3 analysis/6_tte_death_descs.R
+    needs: [1_data_preparation]
+    outputs:
+      moderately_sensitive:
+        descriptive_table: output/6_tte_descriptives.csv
+      highly_sensitive:
+        dataset: analysis/6_tte_death_dataset.csv  
+
+
+ 6_tte_death_modelling_all:
+    run: r:v3 analysis/6_tte_death_modelling_all.R
+    needs: [6_tte_death_descs]
+    outputs:
+      moderately_sensitive:
+        de_modeling_results: output/6_all_death_cox_results.csv
+        de_modelling_output_stats: output/6_all_death_cox_model_stats.csv
