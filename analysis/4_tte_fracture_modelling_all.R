@@ -9,6 +9,31 @@ tte_fracture_dataset <- read_csv(
   here::here("analysis", "4_tte_fracture_dataset.csv")
 )
 
+# going to re-parameterise BMI, alcohol, and smoking, ethnicity to be categorical
+# and complete by design (including empty category where missing) for the modelling only
+
+tte_fracture_dataset <- tte_fracture_dataset %>%
+  mutate(bmi_on_index = case_when(
+    is.na(bmi_on_index) ~ "1",
+    bmi_on_index <= 19 ~ "2",
+    bmi_on_index > 19 ~ "3"
+  ))
+
+tte_fracture_dataset <- tte_fracture_dataset %>%
+  mutate(alcohol = case_when(
+    is.na(alcohol) ~ "7",
+  ))
+
+tte_fracture_dataset <- tte_fracture_dataset %>%
+  mutate(smoking = case_when(
+    is.na(smoking) ~ "4",
+  ))
+
+tte_fracture_dataset <- tte_fracture_dataset %>%
+  mutate(ethnicity = case_when(
+    is.na(ethnicity) ~ "9",
+  ))
+
 
 # define lists of fracture types, age and sex categories, 
 # and variables which will be adjusted for but not included in reported output (nuisance)

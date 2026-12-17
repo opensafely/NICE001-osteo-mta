@@ -11,6 +11,12 @@ fracture_types <- c("hip", "vertebral")
 ages <- c("50-64", "65-99")
 sexes <- c("0", "1")
 
+# Define prediction time points in days
+timepoints <- tibble(
+  timepoint = c("6 months", "1 year", "5 years"),
+  time_days = c(182.625, 365.25, 1826.25)
+)
+
 
 # 2. Create placeholder results table
 
@@ -23,7 +29,9 @@ placeholder <- crossing(
       tibble(age_group = "Overall", sex_on_index = "Overall"),
       expand_grid(age_group = ages, sex_on_index = sexes)
     )
-  )
+  ) %>%
+  # Add three rows for each existing model/group combination
+  crossing(timepoints)
 
 
 # 3. Define Cox model formulas
@@ -42,7 +50,7 @@ formula2 <- Surv(time, event) ~
 # 4. Define prediction groups
 
 groups <- placeholder %>%
-  distinct(age_group, sex_on_index) %>%
+  distinct(age_group, sex_on_index, timepoint, time_days) %>%
   crossing(fracture_status = c(0, 1))
 
 
@@ -110,7 +118,7 @@ for (index_type in fracture_types) {
       model = model_name
     )
 
-    # Append model statistics
+    # Append model statistics to specified file for these
     all_model_stats <- bind_rows(all_model_stats, model_stats)
 
 
@@ -126,6 +134,7 @@ for (index_type in fracture_types) {
 
         # Original model
         fitted_model <- model
+        fit_df <- df
 
       } else {
 
@@ -146,14 +155,21 @@ for (index_type in fracture_types) {
         )
 
         if (is.null(fitted_model)) next
+
+        # NEW: Use bootstrap follow-up to check prediction availability
+        fit_df <- boot_df
       }
 
 
-      # Calculate cumulative incidence for each prediction group
+      # Calculate cumulative incidence for each prediction group/time point
       for (i in seq_len(nrow(groups))) {
 
-        # Select current age/sex and fracture-status combination
+        # Select current age/sex, fracture-status and time combination
         g <- groups[i, ]
+
+
+        # Do not predict beyond available follow-up
+        if (g$time_days > max(fit_df$time, na.rm = TRUE)) next
 
 
         # Restrict predictions to patients with an observed index fracture
@@ -178,14 +194,17 @@ for (index_type in fracture_types) {
           mutate(index_fracture_indicator = g$fracture_status)
 
 
-        # Predict one-year cumulative incidence of death
+        # CHANGED: Predict cumulative incidence at the selected time
         prediction <- tryCatch({
+
           s <- summary(
             survfit(fitted_model, newdata = d),
-            times = 365.25,
-            extend = TRUE
+            times = g$time_days,
+            extend = FALSE
           )
+
           mean(1 - s$surv)
+
         }, error = function(e) NA_real_)
 
 
@@ -205,12 +224,18 @@ for (index_type in fracture_types) {
       mutate(
         ci = ci,
         ci_se = apply(estimates, 1, sd, na.rm = TRUE),
-        ci_lo95 = apply(
-          estimates, 1, quantile, 0.025, na.rm = TRUE
-        ),
-        ci_up95 = apply(
-          estimates, 1, quantile, 0.975, na.rm = TRUE
-        ),
+
+        # NEW: Return NA if all bootstrap estimates are missing
+        ci_lo95 = apply(estimates, 1, function(x) {
+          if (all(is.na(x))) NA_real_
+          else quantile(x, 0.025, na.rm = TRUE)
+        }),
+
+        ci_up95 = apply(estimates, 1, function(x) {
+          if (all(is.na(x))) NA_real_
+          else quantile(x, 0.975, na.rm = TRUE)
+        }),
+
         model = model_name,
         index_fracture_type = index_type
       )
@@ -237,14 +262,20 @@ results <- results %>%
 final_results <- placeholder %>%
   left_join(
     results,
-    by = c("index_fracture_type", "model",
-           "age_group", "sex_on_index")
+    # Include timepoint in matching variables
+    by = c(
+      "index_fracture_type", "model",
+      "age_group", "sex_on_index",
+      "timepoint", "time_days"
+    )
   ) %>%
   arrange(
-    factor(index_fracture_type, levels = fracture_types)
+    factor(index_fracture_type, levels = fracture_types),
+    model, age_group, sex_on_index, time_days
   ) %>%
   select(
     index_fracture_type, model, age_group, sex_on_index,
+    timepoint,
     ci_0, ci_lo95_0, ci_up95_0, ci_se_0,
     ci_1, ci_lo95_1, ci_up95_1, ci_se_1
   )

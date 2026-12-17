@@ -10,7 +10,7 @@ actions:
         variables_summary: output/0_summary.csv
 
  1_data_preparation:
-    run: r:v3 analysis/1_data_preparation.R
+    run: r:v3 analysis/1_dummy_data_preparation.R
     needs: [0_column_descs]
     outputs:
       moderately_sensitive:
@@ -41,6 +41,7 @@ actions:
         descriptive_table: output/4_tte_descriptives.csv
       highly_sensitive:
         dataset: analysis/4_tte_fracture_dataset.csv   
+        frac_variables_summary: output/1_summary_v4.csv 
 
  4_tte_fracture_modelling_all:
     run: r:v3 analysis/4_tte_fracture_modelling_all.R

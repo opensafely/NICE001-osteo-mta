@@ -122,3 +122,20 @@ write.csv(descriptives, "output/4_tte_descriptives.csv",
 # which has been prepared for future survival analysis
 
 write.csv(tte_fracture_dataset, "analysis/4_tte_fracture_dataset.csv", row.names=TRUE)
+
+
+
+# and finally going to output info summarising the formatting of the prepared dataset too
+
+glimpse <- function(df) {
+  data.frame(
+    col_name = colnames(df),
+    col_index = 1:ncol(df),
+    col_class = sapply(df, class),
+    row.names = NULL
+  )
+}
+
+summary_v4 <- glimpse(tte_fracture_dataset)
+
+write.csv(summary_v4, "output/1_summary_v4.csv", row.names=TRUE)
