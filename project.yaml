@@ -7279,6 +7279,334 @@ actions:
         qa: output/hip_2024_jan_jun_quarterly_summary.csv
 
   # Stage 3 - Baseline variables and outcomes
+  pilot_baseline_hip_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_baseline_hip_cases.arrow
+      --
+      --input_file output/baseline_input_hip_cases.arrow
+      --component baseline
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_baseline_hip_cases.arrow
+
+  pilot_deficits_hip_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_deficits_hip_cases.arrow
+      --
+      --input_file output/baseline_input_hip_cases.arrow
+      --component deficits
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_deficits_hip_cases.arrow
+
+  pilot_products_hip_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_products_hip_cases.arrow
+      --
+      --input_file output/baseline_input_hip_cases.arrow
+      --component products
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_products_hip_cases.arrow
+
+  pilot_baseline_hip_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_baseline_hip_controls.arrow
+      --
+      --input_file output/baseline_input_hip_controls.arrow
+      --component baseline
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_baseline_hip_controls.arrow
+
+  pilot_deficits_hip_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_deficits_hip_controls.arrow
+      --
+      --input_file output/baseline_input_hip_controls.arrow
+      --component deficits
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_deficits_hip_controls.arrow
+
+  pilot_products_hip_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_products_hip_controls.arrow
+      --
+      --input_file output/baseline_input_hip_controls.arrow
+      --component products
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_products_hip_controls.arrow
+
+  pilot_baseline_vertebral_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_baseline_vertebral_cases.arrow
+      --
+      --input_file output/baseline_input_vertebral_cases.arrow
+      --component baseline
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_baseline_vertebral_cases.arrow
+
+  pilot_deficits_vertebral_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_deficits_vertebral_cases.arrow
+      --
+      --input_file output/baseline_input_vertebral_cases.arrow
+      --component deficits
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_deficits_vertebral_cases.arrow
+
+  pilot_products_vertebral_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_products_vertebral_cases.arrow
+      --
+      --input_file output/baseline_input_vertebral_cases.arrow
+      --component products
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_products_vertebral_cases.arrow
+
+  pilot_baseline_vertebral_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_baseline_vertebral_controls.arrow
+      --
+      --input_file output/baseline_input_vertebral_controls.arrow
+      --component baseline
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_baseline_vertebral_controls.arrow
+
+  pilot_deficits_vertebral_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_deficits_vertebral_controls.arrow
+      --
+      --input_file output/baseline_input_vertebral_controls.arrow
+      --component deficits
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_deficits_vertebral_controls.arrow
+
+  pilot_products_vertebral_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_products_vertebral_controls.arrow
+      --
+      --input_file output/baseline_input_vertebral_controls.arrow
+      --component products
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_products_vertebral_controls.arrow
+
+  pilot_baseline_wrist_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_baseline_wrist_cases.arrow
+      --
+      --input_file output/baseline_input_wrist_cases.arrow
+      --component baseline
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_baseline_wrist_cases.arrow
+
+  pilot_deficits_wrist_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_deficits_wrist_cases.arrow
+      --
+      --input_file output/baseline_input_wrist_cases.arrow
+      --component deficits
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_deficits_wrist_cases.arrow
+
+  pilot_products_wrist_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_products_wrist_cases.arrow
+      --
+      --input_file output/baseline_input_wrist_cases.arrow
+      --component products
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_products_wrist_cases.arrow
+
+  pilot_baseline_wrist_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_baseline_wrist_controls.arrow
+      --
+      --input_file output/baseline_input_wrist_controls.arrow
+      --component baseline
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_baseline_wrist_controls.arrow
+
+  pilot_deficits_wrist_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_deficits_wrist_controls.arrow
+      --
+      --input_file output/baseline_input_wrist_controls.arrow
+      --component deficits
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_deficits_wrist_controls.arrow
+
+  pilot_products_wrist_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_products_wrist_controls.arrow
+      --
+      --input_file output/baseline_input_wrist_controls.arrow
+      --component products
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_products_wrist_controls.arrow
+
+  pilot_baseline_prox_humerus_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_baseline_prox_humerus_cases.arrow
+      --
+      --input_file output/baseline_input_prox_humerus_cases.arrow
+      --component baseline
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_baseline_prox_humerus_cases.arrow
+
+  pilot_deficits_prox_humerus_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_deficits_prox_humerus_cases.arrow
+      --
+      --input_file output/baseline_input_prox_humerus_cases.arrow
+      --component deficits
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_deficits_prox_humerus_cases.arrow
+
+  pilot_products_prox_humerus_cases:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_products_prox_humerus_cases.arrow
+      --
+      --input_file output/baseline_input_prox_humerus_cases.arrow
+      --component products
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_products_prox_humerus_cases.arrow
+
+  pilot_baseline_prox_humerus_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_baseline_prox_humerus_controls.arrow
+      --
+      --input_file output/baseline_input_prox_humerus_controls.arrow
+      --component baseline
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_baseline_prox_humerus_controls.arrow
+
+  pilot_deficits_prox_humerus_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_deficits_prox_humerus_controls.arrow
+      --
+      --input_file output/baseline_input_prox_humerus_controls.arrow
+      --component deficits
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_deficits_prox_humerus_controls.arrow
+
+  pilot_products_prox_humerus_controls:
+    run: >
+      ehrql:v1 generate-dataset
+      analysis/s3_baseline_variables/get_baseline_variables_and_outcomes.py
+      --output output/pilot_products_prox_humerus_controls.arrow
+      --
+      --input_file output/baseline_input_prox_humerus_controls.arrow
+      --component products
+    needs: [prepare_baseline_cohort_inputs]
+    outputs:
+      highly_sensitive:
+        dataset: output/pilot_products_prox_humerus_controls.arrow
+
+  pilot_missingness_qa:
+    run: python:v2 python analysis/s3_baseline_variables/pilot_missingness.py
+    needs:
+      - prepare_baseline_cohort_inputs
+      - pilot_baseline_hip_cases
+      - pilot_baseline_hip_controls
+      - pilot_baseline_vertebral_cases
+      - pilot_baseline_vertebral_controls
+      - pilot_baseline_wrist_cases
+      - pilot_baseline_wrist_controls
+      - pilot_baseline_prox_humerus_cases
+      - pilot_baseline_prox_humerus_controls
+    outputs:
+      moderately_sensitive:
+        summary: output/pilot_missingness.csv
+
   get_baseline_variables_and_outcomes_hip_cases:
     run: >
       ehrql:v1 generate-dataset
