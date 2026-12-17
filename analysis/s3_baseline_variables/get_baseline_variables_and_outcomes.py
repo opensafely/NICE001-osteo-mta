@@ -1192,7 +1192,7 @@ efi_needs_care_exists = efi_deficit_exists_week_before_index(efi_needs_care_snom
 efi_needs_care = when(cohort.care_home == "care_home").then(1).otherwise(efi_needs_care_exists)
 
 # ****** Calculate eFI ******
-efi_calc = (
+efi_other_count = (
       efi_activity_lim
       + efi_anaemia_haematinic
       + efi_arthritis
@@ -1218,7 +1218,6 @@ efi_calc = (
       + efi_parkinsonism_tremor
       + efi_peptic_ulcer
       + efi_pvd
-      + efi_polypharmacy
       + efi_needs_care
       + efi_resp_disease
       + efi_skin_ulcer
@@ -1229,7 +1228,8 @@ efi_calc = (
       + efi_urinary_disease
       + efi_visual_impairment
       + efi_weight_loss_anorexia
-).as_float() / 36.0
+)
+efi_calc = (efi_other_count + efi_polypharmacy).as_float() / 36.0
 
 # Assign frailty categories to eFI score
 efi_calc_cat = case(
@@ -1278,40 +1278,61 @@ latest_efi_recorded_cat = case(
 # -------------------------------------------------------------------------------------------------
 
 # patient_id
+# Only selected dataset fields are compiled into the extraction.
+component = get_parameter("component", type=str, default="full")
 dataset.index_fracture_type = cohort.fracture_type  # Hip, vertebral, wrist or proximal_humerus
 dataset.match_id = cohort.set_id  # To group cases and their matched controls
-dataset.dob = patients.date_of_birth
-dataset.ethnicity = ethnicity
 dataset.index_date = cohort.index_date
 dataset.index_fracture_indicator = cohort.case # 1 for case, 0 for control
-dataset.gp_practice_on_index = cohort.practice
-dataset.sex_on_index = cohort.sex.map_values({"male": 0, "female": 1})
-dataset.bmi_on_index = bmi_on_index
-dataset.care_home_on_index = cohort.care_home.map_values({"care_home": 1, "not_care_home": 0})
-dataset.corticosteroid_use = corticosteroid_use
-dataset.rheum_sle = rheum_sle
-dataset.fh_osteoporosis = fh_osteoporosis
-dataset.alcohol = alcohol
-dataset.smoking = smoking
-dataset.efi = efi_calc
-dataset.hosp_admissions_5yrs = hosp_admissions_5yrs
-dataset.prev_hip_frac = prev_hip_frac
-dataset.prev_vert_frac = prev_vert_frac
-dataset.prev_wrist_frac = prev_wrist_frac
-dataset.prev_hum_frac = prev_hum_frac
-dataset.osteo_meds_use = osteo_meds_use
-dataset.subsequent_death = subsequent_death
-dataset.subsequent_care_home_admission = subsequent_care_home_admission
-dataset.subsequent_registration_end = subsequent_registration_end
-dataset.subsequent_hip_frac_date = subsequent_hip_frac_date
-dataset.subsequent_vert_frac_date = subsequent_vert_frac_date
-dataset.subsequent_wrist_frac_date = subsequent_wrist_frac_date
-dataset.subsequent_hum_frac_date = subsequent_hum_frac_date
-dataset.study_end = maximum_of(study_end_date, study_end_date) # Workaround to convert date to ehrQL series
-
-# Additional columns not requested
-dataset.efi_calc_cat = efi_calc_cat
-dataset.latest_frailty_recorded = latest_frailty_recorded
-dataset.latest_efi_recorded = latest_efi_recorded
-dataset.latest_efi_recorded_cat = latest_efi_recorded_cat
-dataset.age_on_index = cohort.age
+if component in ("full", "baseline"):
+    dataset.dob = patients.date_of_birth
+    dataset.ethnicity = ethnicity
+    dataset.gp_practice_on_index = cohort.practice
+    dataset.sex_on_index = cohort.sex.map_values({"male": 0, "female": 1})
+    dataset.bmi_on_index = bmi_on_index
+    dataset.care_home_on_index = cohort.care_home.map_values({"care_home": 1, "not_care_home": 0})
+    dataset.corticosteroid_use = corticosteroid_use
+    dataset.rheum_sle = rheum_sle
+    dataset.fh_osteoporosis = fh_osteoporosis
+    dataset.alcohol = alcohol
+    dataset.smoking = smoking
+    dataset.hosp_admissions_5yrs = hosp_admissions_5yrs
+    dataset.prev_hip_frac = prev_hip_frac
+    dataset.prev_vert_frac = prev_vert_frac
+    dataset.prev_wrist_frac = prev_wrist_frac
+    dataset.prev_hum_frac = prev_hum_frac
+    dataset.osteo_meds_use = osteo_meds_use
+    dataset.subsequent_death = subsequent_death
+    dataset.subsequent_care_home_admission = subsequent_care_home_admission
+    dataset.subsequent_registration_end = subsequent_registration_end
+    dataset.subsequent_hip_frac_date = subsequent_hip_frac_date
+    dataset.subsequent_vert_frac_date = subsequent_vert_frac_date
+    dataset.subsequent_wrist_frac_date = subsequent_wrist_frac_date
+    dataset.subsequent_hum_frac_date = subsequent_hum_frac_date
+    dataset.study_end = maximum_of(study_end_date, study_end_date) # Workaround to convert date to ehrQL series
+    dataset.age_on_index = cohort.age
+if component == "full":
+    dataset.efi = efi_calc
+    dataset.efi_calc_cat = efi_calc_cat
+    dataset.latest_frailty_recorded = latest_frailty_recorded
+    dataset.latest_efi_recorded = latest_efi_recorded
+    dataset.latest_efi_recorded_cat = latest_efi_recorded_cat
+elif component == "deficits":
+    # Raw subtotal, never an eFI score.
+    dataset.efi_other_count = efi_other_count
+    dataset.latest_frailty_recorded = latest_frailty_recorded
+    dataset.latest_efi_recorded = latest_efi_recorded
+    dataset.latest_efi_recorded_cat = latest_efi_recorded_cat
+elif component == "products":
+    # Alternative definition for testing only. Repeated issues count once.
+    products = (
+        medications.where(medications.dmd_code.is_in(efi_bnf_ch1to15_dmd))
+        .where(medications.date.is_on_or_between(
+            cohort.index_date - weeks(1) - years(1), cohort.index_date - days(8)
+        ))
+        .dmd_code.count_distinct_for_patient()
+    )
+    dataset.distinct_dmd_products = products
+    dataset.polypharmacy_product_proxy = (products >= 5).as_int()
+elif component != "baseline":
+    raise ValueError("Unknown component")
