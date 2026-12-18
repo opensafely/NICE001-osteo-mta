@@ -231,8 +231,8 @@ final_results <- placeholder %>%
   ) %>%
   select(
     index_fracture_type, model, age_group, sex_on_index,
-    ci_0, ci_lo95_0, ci_up95_0, ci_se_0,
-    ci_1, ci_lo95_1, ci_up95_1, ci_se_1
+    ci_no_fracture_0 = ci_0, ci_lo95_0, ci_up95_0, ci_se_0,
+    ci_fracture_1 = ci_1, ci_lo95_1, ci_up95_1, ci_se_1
   )
 
 # Append likelihood ratio test p-values
