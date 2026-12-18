@@ -71,6 +71,16 @@ glimpse <- function(df) {
   )
 }
 
+
+# little check to remove matches with cases outside the defined age ranges
+
+dummy_dataset <- dummy_dataset %>%
+  group_by(match_id) %>%
+  filter(!any(index_fracture_indicator == 1 & (age < 50 | age > 99), na.rm = TRUE)) %>%
+  ungroup()
+
+# export
+
 summary_v2 <- glimpse(dummy_dataset)
 
 write.csv(summary_v2, "output/1_summary_v2.csv", row.names=TRUE)

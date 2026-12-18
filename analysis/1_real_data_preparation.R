@@ -1,5 +1,4 @@
-# file is going to format the raw dummy data file, and also manipulate the outcome event dates and patient ages
-# before analysis is run to match what we'll expect in the real data
+# file is going to format the raw dummy data file
 
 # load in libraries that might be useful and the data
 
@@ -20,15 +19,22 @@ for (var in char_vars) {
 }
 
 
+# create age group variable, after removing matched groups where the case has an age <50 or >99
+
+dummy_dataset$age <- as.numeric(dummy_dataset$index_date - dummy_dataset$dob)/365.25
+
+dummy_dataset <- dummy_dataset %>%
+  group_by(match_id) %>%
+  filter(!any(index_fracture_indicator == 1 & (age < 50 | age > 99), na.rm = TRUE)) %>%
+  ungroup()
 
 # going to create a categorical variable for age in line with the planned stratification
-# now 50-64 and 65-99 - note actual range will be set wider to catch matches +-3 years
-# within the age of a case aged 50-99
+# now 50-64 and 65-99
 
 # Create age-group factor
 dummy_dataset$age_group <- cut(
   dummy_dataset$age,
-  breaks = c(45, 65, 105),
+  breaks = c(46, 65, 103),
   right = FALSE,
   labels = c(
     "50-64",
