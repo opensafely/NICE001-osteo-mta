@@ -137,13 +137,13 @@ fh_parental_hip_fracture_osteoporosis_snomed = (
 )
 
 alcohol_snomed_class = codelist_from_csv(
-    "local_codelists/user-xixiong-alcohol-with-class.csv",
+    "local_codelists/user-xixiong-alcohol-with-class-mod-known-class.csv",
     column="code",
-    category_column = "class",
+    category_column = "class_mod",
 )
 
 alcohol_snomed_unit = codelist_from_csv(
-    "local_codelists/user-xixiong-alcohol-with-class.csv",
+    "local_codelists/user-xixiong-alcohol-with-class-mod-known-unit.csv",
     column="code",
     category_column = "unit",
 )

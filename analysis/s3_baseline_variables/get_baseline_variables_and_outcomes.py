@@ -268,33 +268,32 @@ fh_osteoporosis = (
 # -------------------------------------------------------------------------------------------------
 # Alcohol intake 
 # -------------------------------------------------------------------------------------------------
-# Get all alcohol records on the latest date per patient (may be more than one)
-# Some have known alcohol consumption category - choose the highest
-# Some represent units/day or units/week - assign numeric value into alcohol consumption category and choose the highest
-# If an individual has both a known alcohol consumption category and one calculated from a value,
-# choose the highest category amongst the two as their alcohol consumption category
+# Get the latest alcohol records with known category per patient (may be more than one)
+# Choose the highest
+# Get the latest alcohol records with units/day or units/week per patient (may be more than one)
+# Assign numeric value into alcohol consumption category and choose the highest
 
-# Get alcohol intake records for patients before their index date
-alcohol_events = (
+# Choose either the most recent of either, or if both on the same date, choose the highest
+
+# Get alcohol category records for patients before their index date
+alcohol_cat_events = (
     clinical_events
     .where(clinical_events.snomedct_code.is_in(alcohol_snomed_class))
     .where(clinical_events.date.is_before(cohort.index_date))
 )
 
-# Get date of the latest alcohol GP record per patient
-latest_alcohol_date = alcohol_events.date.maximum_for_patient()
+# Get date of the latest alcohol category GP record per patient
+latest_alcohol_cat_date = alcohol_cat_events.date.maximum_for_patient()
 
-# Get all events on the latest alcohol date per patient
-# Each patient may have more than one alcohol record on that day
-latest_alcohol_events = alcohol_events.where(clinical_events.date == latest_alcohol_date)
+# Get all alcohol category records on the latest date per patient
+# Each patient may have more than one record on that day
+latest_alcohol_cat_events = alcohol_cat_events.where(clinical_events.date == latest_alcohol_cat_date)
 
-# Get alcohol consumption category for SNOMED codes representing alcohol consumption categorical results 
+# Get alcohol consumption category 
 # (e.g. SNOMED code for "Heavy drinker - 7-9u/day" is labelled with category "7-9 units/day")
 # Convert categories to ordered integers and choose the highest category if patient has more than one category on the latest day
-# Ignore category "Current_unknown" - becomes null 
-# (e.g. SNOMED code for "Alcohol units consumed per week" is labelled with category "Current_unknown")
-latest_alcohol_code_category_max = (
-    latest_alcohol_events.snomedct_code
+latest_alcohol_cat_max = (
+    latest_alcohol_cat_events.snomedct_code
     .to_category(alcohol_snomed_class)
     .map_values(
         {
@@ -309,40 +308,52 @@ latest_alcohol_code_category_max = (
     .maximum_for_patient()
 )
 
-# Get units for SNOMED codes representing recorded alcohol consumption units
+# Get alcohol units/day or units/week records for patients before their index date
+# where a numeric value of 0 or more is recorded
+alcohol_units_events = (
+    clinical_events
+    .where(clinical_events.snomedct_code.is_in(alcohol_snomed_unit))
+    .where(clinical_events.date.is_before(cohort.index_date))
+    .where(clinical_events.numeric_value >= 0.0)
+)
+
+# Get date of the latest alcohol unit GP record per patient
+latest_alcohol_units_date = alcohol_units_events.date.maximum_for_patient()
+
+# Get all alcohol unit records on the latest date per patient
+# Each patient may have more than one record on that day
+latest_alcohol_units_events = alcohol_units_events.where(clinical_events.date == latest_alcohol_units_date)
+
+# Get units
 # (e.g. SNOMED code for "Alcohol units consumed per week" is labelled with unit "units/week")
-# Same codelist but read in with units as category column
-latest_alcohol_events_unit = (
-    latest_alcohol_events.snomedct_code
+latest_alcohol_units_unit = (
+    latest_alcohol_units_events.snomedct_code
     .to_category(alcohol_snomed_unit)
 )
 
-# Where an alcohol event on the latest day is for recorded alcohol consumption units
-# and the numeric value for that event is 0 or greater
-# calculate alcohol units/day and choose maximum for patient
+# For the alcohol unit record on the latest day, choose maximum for patient 
+# Convert to units/day if recorded in units/week and 
 latest_alcohol_units_per_day_max = (
     case(
         # Value is already in units/day
         when(
-            (latest_alcohol_events_unit == "units/day")
-            & (latest_alcohol_events.numeric_value >= 0.0)
+            (latest_alcohol_units_unit == "units/day")
         ).then(
-            latest_alcohol_events.numeric_value
+            latest_alcohol_units_events.numeric_value
         ),
 
         # Value is in units/week so convert to units/day
         when(
-            (latest_alcohol_events_unit == "units/week")
-            & (latest_alcohol_events.numeric_value >= 0.0)
+            (latest_alcohol_units_unit == "units/week")
         ).then(
-            latest_alcohol_events.numeric_value / 7.0
+            latest_alcohol_units_events.numeric_value / 7.0
         ),
     )
     .maximum_for_patient()
 )
 
 # Convert the maximum latest alcohol units/day to the alcohol consumption categories
-latest_alcohol_units_per_day_category_max = (
+latest_alcohol_units_per_day_cat_max = (
     case(
         # None
         when(
@@ -380,12 +391,28 @@ latest_alcohol_units_per_day_category_max = (
     )
 ) 
 
-# For each patient, for their latest alcohol record day,
-# get the highest of the code-based category and the numeric value-based category
-# Both are integer patient series
-# If one is null, the non-null value is chosen
-# If both are null, returns null
-final_alcohol_category = maximum_of(latest_alcohol_code_category_max, latest_alcohol_units_per_day_category_max)
+# Select final alcohol intake category
+# For each patient:
+# if only one of either the latest alcohol category or latest alcohol units is present, use it
+# if both are present, use whichever is most recent
+# if both are recorded on the same date, use the highest category
+final_alcohol_category = case(
+    when(
+        (latest_alcohol_cat_date.is_not_null()) & (latest_alcohol_units_date.is_null())
+    ).then(latest_alcohol_cat_max),
+    when(
+        (latest_alcohol_cat_date.is_null()) & (latest_alcohol_units_date.is_not_null())
+    ).then(latest_alcohol_units_per_day_cat_max),
+    when(
+        latest_alcohol_cat_date > latest_alcohol_units_date
+    ).then(latest_alcohol_cat_max),
+    when(
+        latest_alcohol_cat_date < latest_alcohol_units_date
+    ).then(latest_alcohol_units_per_day_cat_max),
+    when(
+        latest_alcohol_cat_date == latest_alcohol_units_date
+    ).then(maximum_of(latest_alcohol_cat_max, latest_alcohol_units_per_day_cat_max))
+)
 
 # Convert category from ordered integers back to labels
 alcohol = final_alcohol_category.map_values(
