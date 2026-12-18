@@ -39,9 +39,10 @@ actions:
     outputs:
       moderately_sensitive:
         descriptive_table: output/4_tte_descriptives.csv
+        frac_variables_summary: output/1_summary_v4.csv 
       highly_sensitive:
         dataset: analysis/4_tte_fracture_dataset.csv   
-        frac_variables_summary: output/1_summary_v4.csv 
+
 
  4_tte_fracture_modelling_all:
     run: r:v3 analysis/4_tte_fracture_modelling_all.R
@@ -85,3 +86,11 @@ actions:
       moderately_sensitive:
         de_modeling_results: output/6_all_death_cox_results.csv
         de_modelling_output_stats: output/6_all_death_cox_model_stats.csv
+ 
+ 7_tte_death_crude:
+    run: r:v3 analysis/7_tte_death_crude.R
+    needs: [6_tte_death_descs]
+    outputs:
+      moderately_sensitive:
+        de_modeling_results: output/7_all_death_km_results.csv
+        de_modelling_output_stats: output/7_all_death_km_patient_stats.csv

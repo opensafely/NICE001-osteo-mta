@@ -156,7 +156,7 @@ for (index_type in fracture_types) {
 
         if (is.null(fitted_model)) next
 
-        # NEW: Use bootstrap follow-up to check prediction availability
+        # Use bootstrap follow-up to check prediction availability
         fit_df <- boot_df
       }
 
@@ -194,7 +194,7 @@ for (index_type in fracture_types) {
           mutate(index_fracture_indicator = g$fracture_status)
 
 
-        # CHANGED: Predict cumulative incidence at the selected time
+        # Predict cumulative incidence at the selected time
         prediction <- tryCatch({
 
           s <- summary(
@@ -225,7 +225,7 @@ for (index_type in fracture_types) {
         ci = ci,
         ci_se = apply(estimates, 1, sd, na.rm = TRUE),
 
-        # NEW: Return NA if all bootstrap estimates are missing
+        # Return NA if all bootstrap estimates are missing
         ci_lo95 = apply(estimates, 1, function(x) {
           if (all(is.na(x))) NA_real_
           else quantile(x, 0.025, na.rm = TRUE)
