@@ -87,6 +87,14 @@ actions:
         de_modeling_results: output/6_all_death_cox_results.csv
         de_modelling_output_stats: output/6_all_death_cox_model_stats.csv
  
+ 6a_tte_death_modelling_all:
+    run: r:v3 analysis/6a_tte_death_modelling_all.R
+    needs: [6_tte_death_descs]
+    outputs:
+      moderately_sensitive: 
+        de_modeling_results: output/6a_all_death_cox_results.csv
+        de_modelling_output_stats: output/6a_all_death_cox_model_stats.csv
+
  7_tte_death_crude:
     run: r:v3 analysis/7_tte_death_crude.R
     needs: [6_tte_death_descs]
