@@ -8,7 +8,7 @@ tte_carehome_dataset <- read_csv(
 )
 
 fracture_types <- c("hip", "vertebral")
-ages <- c("50-64", "65-99")
+ages <- c("50-59", "60-69", "70-79", "80-89","90-99")
 sexes <- c("0", "1")
 
 

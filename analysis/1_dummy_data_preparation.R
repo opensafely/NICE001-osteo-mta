@@ -47,10 +47,24 @@ dummy_dataset$age <- as.numeric(dummy_dataset$index_date - dummy_dataset$dob)/36
 dummy_dataset$age[dummy_dataset$age < 50] <- dummy_dataset$age[dummy_dataset$age < 50] + 35
 
 # going to create a categorical variable for age in line with the planned stratification
-# now 50-64 and 65-99
+# now 50-64 and 65-99 for fracture, 10 year bands for the others
 
 # Create age-group factor
 dummy_dataset$age_group <- cut(
+  dummy_dataset$age,
+  breaks = c(50, 60, 70, 80, 90, 100),
+  right = FALSE,
+  labels = c(
+    "50-59",
+    "60-69", 
+    "70-79",
+    "80-89",  
+    "99-99"    
+  )
+)
+
+# Create age-group factor (2 category)
+dummy_dataset$age_group2 <- cut(
   dummy_dataset$age,
   breaks = c(50, 65, 100),
   right = FALSE,

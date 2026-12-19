@@ -26,6 +26,10 @@ tte_fracture_dataset <- tte_fracture_dataset %>%
   )
 
 
+# going to use 2-band age category just for this outcome
+
+tte_fracture_dataset$age_group <- tte_fracture_dataset$age_group2 
+
 # define lists of fracture types, age and sex categories, 
 # and variables which will be adjusted for but not included in reported output (nuisance)
 
