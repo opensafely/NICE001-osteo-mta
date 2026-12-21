@@ -7763,6 +7763,7 @@ actions:
     outputs:
       highly_sensitive:
         dataset: output/statistical_input.arrow
+        eligibility: output/model_eligibility_audit.csv
       moderately_sensitive:
         schema: output/statistical_input_schema.csv
 
@@ -7772,7 +7773,6 @@ actions:
     outputs:
       moderately_sensitive:
         checks: output/statistical_input_checks.csv
-        matched_sets: output/statistical_matched_set_impact.csv
 
   describe_statistical_input:
     run: r:v3 analysis/s4_statistical_analysis/3_descriptive_results.R
@@ -7802,3 +7802,80 @@ actions:
     outputs:
       moderately_sensitive:
         profiles: output/qa_completeness_profiles.csv
+
+  4_tte_fracture_descs:
+    run: r:v3 analysis/s4_statistical_analysis/4_tte_fracture_descs.R
+    needs: [prepare_statistical_input, check_statistical_input]
+    outputs:
+      highly_sensitive:
+        descriptive_table: output/4_tte_descriptives.csv
+        frac_variables_summary: output/1_summary_v4.csv
+        dataset: output/4_tte_fracture_dataset.rds
+
+  4_tte_fracture_modelling_all:
+    run: r:v3 analysis/s4_statistical_analysis/4_tte_fracture_modelling_all.R
+    needs: [4_tte_fracture_descs]
+    outputs:
+      highly_sensitive:
+        modelling_results: output/4_all_fracture_cox_results.csv
+        modelling_output_stats: output/4_all_fracture_cox_model_stats.csv
+
+  5_tte_carehome_descs:
+    run: r:v3 analysis/s4_statistical_analysis/5_tte_carehome_descs.R
+    needs: [prepare_statistical_input, check_statistical_input]
+    outputs:
+      highly_sensitive:
+        descriptive_table: output/5_tte_descriptives.csv
+        dataset: output/5_tte_carehome_dataset.rds
+
+  5_tte_carehome_modelling_all:
+    run: r:v3 analysis/s4_statistical_analysis/5_tte_carehome_modelling_all.R
+    needs: [5_tte_carehome_descs]
+    outputs:
+      highly_sensitive:
+        ch_modeling_results: output/5_all_carehome_cox_results.csv
+        ch_modelling_output_stats: output/5_all_carehome_cox_model_stats.csv
+        bootstrap: output/5_bootstrap_audit.csv
+        draws: output/5_draw_diagnostics.csv
+      moderately_sensitive:
+        status: output/5_model_status.csv
+
+  6_tte_death_descs:
+    run: r:v3 analysis/s4_statistical_analysis/6_tte_death_descs.R
+    needs: [prepare_statistical_input, check_statistical_input]
+    outputs:
+      highly_sensitive:
+        descriptive_table: output/6_tte_descriptives.csv
+        dataset: output/6_tte_death_dataset.rds
+
+  6_tte_death_modelling_all:
+    run: r:v3 analysis/s4_statistical_analysis/6_tte_death_modelling_all.R
+    needs: [6_tte_death_descs]
+    outputs:
+      highly_sensitive:
+        de_modeling_results: output/6_all_death_cox_results.csv
+        de_modelling_output_stats: output/6_all_death_cox_model_stats.csv
+        bootstrap: output/6_bootstrap_audit.csv
+        draws: output/6_draw_diagnostics.csv
+      moderately_sensitive:
+        status: output/6_model_status.csv
+
+  6a_tte_death_modelling_all:
+    run: r:v3 analysis/s4_statistical_analysis/6a_tte_death_modelling_all.R
+    needs: [6_tte_death_descs]
+    outputs:
+      highly_sensitive:
+        de_modeling_results: output/6a_all_death_cox_results.csv
+        de_modelling_output_stats: output/6a_all_death_cox_model_stats.csv
+        bootstrap: output/6a_bootstrap_audit.csv
+        draws: output/6a_draw_diagnostics.csv
+      moderately_sensitive:
+        status: output/6a_model_status.csv
+
+  7_tte_death_crude:
+    run: r:v3 analysis/s4_statistical_analysis/7_tte_death_crude.R
+    needs: [6_tte_death_descs]
+    outputs:
+      highly_sensitive:
+        de_modeling_results: output/7_all_death_km_results.csv
+        de_modelling_output_stats: output/7_all_death_km_patient_stats.csv
