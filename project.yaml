@@ -7775,6 +7775,13 @@ actions:
         checks: output/statistical_input_checks.csv
         binary_correlations: output/statistical_binary_correlations.csv
 
+  prepare_eligibility_sdc:
+    run: python:v2 python analysis/s4_statistical_analysis/eligibility_sdc.py
+    needs: [prepare_statistical_input, check_statistical_input]
+    outputs:
+      moderately_sensitive:
+        eligibility_sdc: output/model_eligibility_audit_sdc.csv
+
   describe_statistical_input:
     run: r:v3 analysis/s4_statistical_analysis/3_descriptive_results.R
     needs: [prepare_statistical_input, check_statistical_input]

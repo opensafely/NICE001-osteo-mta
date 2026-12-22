@@ -10,6 +10,13 @@ model_groups <- function(x) {
   keep[k$a] <- ok
   keep[k$b] <- ok[k$pos]
   z <- x[keep, , drop = FALSE]
+  # Independently verify exact membership by eligible match ID, including
+  # controls outside 50-99. A set with fewer than four controls can be intact.
+  eligible_ids <- as.character(x$match_id[k$a[ok]])
+  expected <- which(as.character(x$match_id) %in% eligible_ids)
+  if (!identical(as.character(z$patient_id), as.character(x$patient_id[expected])) ||
+      !identical(as.character(z$match_id), as.character(x$match_id[expected])))
+    stop("Retained members differ from eligible matched sets")
   # Use each person's own attained age. The outer labels denote case ages.
   # Control ranges are 47-59 and 90-102 (47-64 and 65-102 for fracture).
   z$age_group <- as.character(cut(z$age, c(47,60,70,80,90,103), right=FALSE,
