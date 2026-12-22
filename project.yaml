@@ -7773,6 +7773,7 @@ actions:
     outputs:
       moderately_sensitive:
         checks: output/statistical_input_checks.csv
+        binary_correlations: output/statistical_binary_correlations.csv
 
   describe_statistical_input:
     run: r:v3 analysis/s4_statistical_analysis/3_descriptive_results.R

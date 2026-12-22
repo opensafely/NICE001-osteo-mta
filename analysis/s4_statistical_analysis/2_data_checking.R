@@ -39,6 +39,43 @@ event_checks <- function(x, site, role) {
              count = c(mask_counts(events, nrow(x)), mask_counts(care, nrow(x))))
 }
 
+# Match the eight Stage 3 flags, pooled across roles within each eligible cohort.
+correlation_fields <- c("corticosteroid_use", "rheum_sle", "fh_osteoporosis",
+                        "prev_hip_frac", "prev_vert_frac", "prev_wrist_frac",
+                        "prev_hum_frac", "osteo_meds_use")
+
+binary_correlations <- function(x, site) {
+  stopifnot(nrow(x) > 0L, all(correlation_fields %in% names(x)),
+            requireNamespace("bit64", quietly = TRUE))
+  # cor() can operate on the underlying bit pattern of an integer64 vector.
+  values <- lapply(correlation_fields, function(field) {
+    z <- x[[field]]
+    if (!(is.numeric(z) || is.logical(z) || inherits(z, "integer64")))
+      stop("Unexpected binary type for ", field)
+    z <- as.numeric(z)
+    if (any(!is.na(z) & !z %in% 0:1)) stop("Invalid binary value for ", field)
+    z
+  })
+  state <- vapply(values, function(z) {
+    if (anyNA(z)) return("missing")
+    if (min(z) == max(z)) return("constant")
+    "ok"
+  }, character(1))
+  # Keep missing data explicit. Never silently drop observations.
+  pairs <- utils::combn(seq_along(values), 2L)
+  i <- pairs[1, ]
+  j <- pairs[2, ]
+  valid <- state[i] == "ok" & state[j] == "ok"
+  r <- rep(NA_real_, length(i))
+  for (k in which(valid)) {
+    r[k] <- stats::cor(values[[i[k]]], values[[j[k]]])
+  }
+  if (any(!is.finite(r[valid]))) stop("Unexpected non-finite correlation in ", site)
+  data.frame(index_fracture_type = site, col1 = correlation_fields[i],
+             col2 = correlation_fields[j], col1_status = state[i], col2_status = state[j],
+             pearson_r = round(r, 3), strong_corr_flag = abs(r) >= 0.9)
+}
+
 run_checks <- function(folder = "output") {
   stopifnot(requireNamespace("bit64", quietly = TRUE))
   old <- options(arrow.int64_downcast = FALSE)
@@ -47,14 +84,20 @@ run_checks <- function(folder = "output") {
   check_input(df[setdiff(names(df), derived)])
   if (!"age" %in% names(df) || !identical(df$age, as.numeric(df$age_on_index))) stop("Age differs from source")
   events <- list()
+  correlations <- list()
   for (site in names(fracture_dates)) {
     x <- df[df$index_fracture_type == site, , drop = FALSE]
     key <- map_sets(x)
+    correlations[[site]] <- binary_correlations(x, site)
     stopifnot(all(x$age[key$a] %in% 50:99), all(x$age[key$b] %in% 47:102),
               !anyNA(x$age_group), !anyNA(x$age_group2))
     events[[paste0(site, "_cases")]] <- event_checks(x[key$a, ], site, "cases")
     events[[paste0(site, "_controls")]] <- event_checks(x[key$b, ], site, "controls")
   }
+  pairs <- do.call(rbind, correlations)
+  stopifnot(nrow(pairs) == 112L)
+  write.csv(pairs, file.path(folder, "statistical_binary_correlations.csv"),
+            row.names = FALSE)
   write.csv(do.call(rbind, events), file.path(folder, "statistical_input_checks.csv"),
             row.names = FALSE)
 }
