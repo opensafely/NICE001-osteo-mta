@@ -7817,6 +7817,7 @@ actions:
     needs: [4_tte_fracture_descs]
     outputs:
       highly_sensitive:
+        support: output/4_support.csv
         modelling_results: output/4_all_fracture_cox_results.csv
         modelling_output_stats: output/4_all_fracture_cox_model_stats.csv
 
@@ -7833,6 +7834,7 @@ actions:
     needs: [5_tte_carehome_descs]
     outputs:
       highly_sensitive:
+        support: output/5_support.csv
         ch_modeling_results: output/5_all_carehome_cox_results.csv
         ch_modelling_output_stats: output/5_all_carehome_cox_model_stats.csv
         bootstrap: output/5_bootstrap_audit.csv
@@ -7853,6 +7855,7 @@ actions:
     needs: [6_tte_death_descs]
     outputs:
       highly_sensitive:
+        support: output/6_support.csv
         de_modeling_results: output/6_all_death_cox_results.csv
         de_modelling_output_stats: output/6_all_death_cox_model_stats.csv
         bootstrap: output/6_bootstrap_audit.csv
@@ -7879,3 +7882,27 @@ actions:
       highly_sensitive:
         de_modeling_results: output/7_all_death_km_results.csv
         de_modelling_output_stats: output/7_all_death_km_patient_stats.csv
+
+  review_fracture_models:
+    run: python:v2 python analysis/s4_statistical_analysis/model_review.py 4
+    needs: [4_tte_fracture_modelling_all]
+    outputs:
+      moderately_sensitive:
+        results: output/4_all_fracture_cox_results_sdc.csv
+        stats: output/4_all_fracture_cox_model_stats_sdc.csv
+
+  review_carehome_models:
+    run: python:v2 python analysis/s4_statistical_analysis/model_review.py 5
+    needs: [5_tte_carehome_modelling_all]
+    outputs:
+      moderately_sensitive:
+        results: output/5_all_carehome_cox_results_sdc.csv
+        stats: output/5_all_carehome_cox_model_stats_sdc.csv
+
+  review_death_models:
+    run: python:v2 python analysis/s4_statistical_analysis/model_review.py 6
+    needs: [6_tte_death_modelling_all]
+    outputs:
+      moderately_sensitive:
+        results: output/6_all_death_cox_results_sdc.csv
+        stats: output/6_all_death_cox_model_stats_sdc.csv

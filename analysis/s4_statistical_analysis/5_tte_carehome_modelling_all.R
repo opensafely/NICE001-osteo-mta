@@ -1,3 +1,5 @@
+source("analysis/s4_statistical_analysis/model_support.R")
+private_support <- list()
 # 1. Load libraries and data, define lists of objects to use in modelling
 
 library(tidyverse)
@@ -99,9 +101,17 @@ lrt_results <- bind_rows(
     model <- record_fit(coxph(formula, data = df, model = TRUE, x = TRUE), original)
 
     # Extract model-level statistics
+    included <- rep(TRUE,nrow(df))
+    if (length(model$na.action)) included[as.integer(model$na.action)] <- FALSE
+    fit_rows <- df[included,,drop=FALSE]
+    stopifnot(nrow(fit_rows)==model$n, sum(fit_rows$event==1)==model$nevent)
+    private_support[[length(private_support)+1L]] <- support_counts(
+      fit_rows, df[df$index_fracture_indicator==1,,drop=FALSE], index_type, model_name)
     model_stats <- tibble(
       index_fracture_type = index_type,
-      n_patients = model$n,
+      n_patients = n_distinct(fit_rows$patient_id),
+      n_observations = model$n,
+      n_event_people = n_distinct(fit_rows$patient_id[fit_rows$event==1]),
       n_events = model$nevent,
       model_df = sum(!is.na(coef(model))),
       model = model_name
@@ -265,3 +275,5 @@ write.csv(
 write.csv(bind_rows(boot_audit), "output/5_bootstrap_audit.csv", row.names=FALSE)
 
 write_diagnostics(draw_reports, "output/5")
+
+write.csv(bind_rows(private_support), "output/5_support.csv",row.names=FALSE)

@@ -1,3 +1,5 @@
+source("analysis/s4_statistical_analysis/model_support.R")
+private_support <- list()
 # load in libraries that might be useful and the data
 
 
@@ -139,6 +141,7 @@ for (index_type in fracture_types) {
     model2 <- NULL
     n_patients <- 9999
     n_events <- 9999
+    df <- NULL
 
 
     # Prepare data for modelling
@@ -336,6 +339,17 @@ for (index_type in fracture_types) {
       )
     )
 
+    model_stats$n_observations <- vapply(list(model1,model2), function(fit)
+      if (is.null(fit)) NA_real_ else as.numeric(fit$n), numeric(1))
+    model_stats$n_event_people <- if (is.null(df_split)) NA_integer_ else
+      n_distinct(df$patient_id[df$event==1])
+    for (j in 1:2) {
+      fitted <- list(model1,model2)[[j]]
+      if (is.null(fitted)) next
+      stopifnot(fitted$n==nrow(df_split), fitted$nevent==n_events)
+      private_support[[length(private_support)+1L]] <- support_counts(
+        df_split, df[FALSE,], index_type, model_stats$model[j], outcome_type)
+    }
     # Store statistics for this fracture combination
     all_model_stats[[paste(index_type, outcome_type, sep = "_")]] <-
       model_stats
@@ -379,3 +393,5 @@ write.csv(
   "output/4_all_fracture_cox_model_stats.csv",
   row.names = FALSE
 )
+
+write.csv(bind_rows(private_support), "output/4_support.csv",row.names=FALSE)
