@@ -13,7 +13,7 @@ text_fields <- c("index_fracture_type", "ethnicity", "smoking", "alcohol")
 required <- c(id_fields, date_fields, binary_fields, number_fields, text_fields)
 optional <- c("dob", "efi_calc_cat", "latest_frailty_recorded",
               "latest_efi_recorded", "latest_efi_recorded_cat")
-derived <- c("age", "age_band_qa")
+derived <- c("age", "age_group", "age_group2")
 
 check_input <- function(x) {
   if (!nrow(x)) stop("Empty statistical input")
@@ -60,4 +60,25 @@ describe_fields <- function(x, stage) {
   data.frame(stage = stage, col_name = fields, col_index = match(fields, names(x)),
              col_class = vapply(x[fields], function(z) paste(class(z), collapse = "/"),
                                 character(1)), row.names = NULL)
+}
+
+map_sets <- function(x) {
+  is_case <- as.numeric(x$index_fracture_indicator) == 1
+  a <- which(is_case)
+  b <- which(!is_case)
+  ids <- as.character(x$match_id)
+  people <- as.character(x$patient_id)
+  pos <- match(ids[b], ids[a])
+  if (!length(a) || anyDuplicated(ids[a]) || anyNA(pos) ||
+      anyDuplicated(people[a]) || anyDuplicated(people[b]) ||
+      any(people[b] == people[a[pos]])) stop("Invalid matched-set membership")
+  size <- tabulate(pos, nbins = length(a))
+  if (any(!size %in% 1:4)) stop("Invalid number of controls")
+  for (f in c("index_date", "gp_practice_on_index", "sex_on_index", "care_home_on_index")) {
+    z <- as.character(x[[f]])
+    # As in stage 3, only compare care-home status where both are recorded.
+    if (any(z[b] != z[a[pos]], na.rm = TRUE)) stop("Inconsistent match field: ", f)
+  }
+  if (any(abs(x$age[b] - x$age[a[pos]]) > 3)) stop("Control outside case age tolerance")
+  list(a = a, b = b, pos = pos, size = size)
 }
