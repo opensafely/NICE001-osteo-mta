@@ -205,7 +205,7 @@ actions:
   # Matching hip from 2019-01-01
   generate_matching_attributes_quarter_2019_01_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2019_01_01.csv.gz -- --anchor_date 2019-01-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2019_01_01.csv.gz -- --anchor_date 2019-01-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2019_01_01.csv.gz
@@ -271,7 +271,7 @@ actions:
   # Matching hip from 2019-04-01
   generate_matching_attributes_quarter_2019_04_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2019_04_01.csv.gz -- --anchor_date 2019-04-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2019_04_01.csv.gz -- --anchor_date 2019-04-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2019_04_01.csv.gz
@@ -340,7 +340,7 @@ actions:
   # Matching hip from 2019-07-01
   generate_matching_attributes_quarter_2019_07_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2019_07_01.csv.gz -- --anchor_date 2019-07-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2019_07_01.csv.gz -- --anchor_date 2019-07-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2019_07_01.csv.gz
@@ -409,7 +409,7 @@ actions:
   # Matching hip from 2019-10-01
   generate_matching_attributes_quarter_2019_10_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2019_10_01.csv.gz -- --anchor_date 2019-10-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2019_10_01.csv.gz -- --anchor_date 2019-10-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2019_10_01.csv.gz
@@ -478,7 +478,7 @@ actions:
   # Matching hip from 2020-01-01
   generate_matching_attributes_quarter_2020_01_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2020_01_01.csv.gz -- --anchor_date 2020-01-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2020_01_01.csv.gz -- --anchor_date 2020-01-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2020_01_01.csv.gz
@@ -547,7 +547,7 @@ actions:
   # Matching hip from 2020-04-01
   generate_matching_attributes_quarter_2020_04_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2020_04_01.csv.gz -- --anchor_date 2020-04-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2020_04_01.csv.gz -- --anchor_date 2020-04-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2020_04_01.csv.gz
@@ -616,7 +616,7 @@ actions:
   # Matching hip from 2020-07-01
   generate_matching_attributes_quarter_2020_07_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2020_07_01.csv.gz -- --anchor_date 2020-07-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2020_07_01.csv.gz -- --anchor_date 2020-07-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2020_07_01.csv.gz
@@ -685,7 +685,7 @@ actions:
   # Matching hip from 2021-04-01
   generate_matching_attributes_quarter_2021_04_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2021_04_01.csv.gz -- --anchor_date 2021-04-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2021_04_01.csv.gz -- --anchor_date 2021-04-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2021_04_01.csv.gz
@@ -754,7 +754,7 @@ actions:
   # Matching hip from 2021-10-01
   generate_matching_attributes_quarter_2021_10_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2021_10_01.csv.gz -- --anchor_date 2021-10-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2021_10_01.csv.gz -- --anchor_date 2021-10-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2021_10_01.csv.gz
@@ -823,7 +823,7 @@ actions:
   # Matching hip from 2022-01-01
   generate_matching_attributes_quarter_2022_01_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2022_01_01.csv.gz -- --anchor_date 2022-01-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2022_01_01.csv.gz -- --anchor_date 2022-01-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2022_01_01.csv.gz
@@ -892,7 +892,7 @@ actions:
   # Matching hip from 2022-04-01
   generate_matching_attributes_quarter_2022_04_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2022_04_01.csv.gz -- --anchor_date 2022-04-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2022_04_01.csv.gz -- --anchor_date 2022-04-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2022_04_01.csv.gz
@@ -961,7 +961,7 @@ actions:
   # Matching hip from 2022-07-01
   generate_matching_attributes_quarter_2022_07_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2022_07_01.csv.gz -- --anchor_date 2022-07-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2022_07_01.csv.gz -- --anchor_date 2022-07-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2022_07_01.csv.gz
@@ -1030,7 +1030,7 @@ actions:
   # Matching hip from 2022-10-01
   generate_matching_attributes_quarter_2022_10_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2022_10_01.csv.gz -- --anchor_date 2022-10-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2022_10_01.csv.gz -- --anchor_date 2022-10-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2022_10_01.csv.gz
@@ -1099,7 +1099,7 @@ actions:
   # Matching hip from 2023-01-01
   generate_matching_attributes_quarter_2023_01_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2023_01_01.csv.gz -- --anchor_date 2023-01-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2023_01_01.csv.gz -- --anchor_date 2023-01-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2023_01_01.csv.gz
@@ -1168,7 +1168,7 @@ actions:
   # Matching hip from 2023-04-01
   generate_matching_attributes_quarter_2023_04_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2023_04_01.csv.gz -- --anchor_date 2023-04-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2023_04_01.csv.gz -- --anchor_date 2023-04-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2023_04_01.csv.gz
@@ -1237,7 +1237,7 @@ actions:
   # Matching hip from 2023-07-01
   generate_matching_attributes_quarter_2023_07_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2023_07_01.csv.gz -- --anchor_date 2023-07-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2023_07_01.csv.gz -- --anchor_date 2023-07-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2023_07_01.csv.gz
@@ -1306,7 +1306,7 @@ actions:
   # Matching hip from 2023-10-01
   generate_matching_attributes_quarter_2023_10_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2023_10_01.csv.gz -- --anchor_date 2023-10-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2023_10_01.csv.gz -- --anchor_date 2023-10-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2023_10_01.csv.gz
@@ -1375,7 +1375,7 @@ actions:
   # Matching hip from 2024-01-01
   generate_matching_attributes_quarter_2024_01_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2024_01_01.csv.gz -- --anchor_date 2024-01-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2024_01_01.csv.gz -- --anchor_date 2024-01-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2024_01_01.csv.gz
@@ -1444,7 +1444,7 @@ actions:
   # Matching hip from 2024-04-01
   generate_matching_attributes_quarter_2024_04_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2024_04_01.csv.gz -- --anchor_date 2024-04-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2024_04_01.csv.gz -- --anchor_date 2024-04-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2024_04_01.csv.gz
@@ -1513,7 +1513,7 @@ actions:
   # Matching hip from 2024-07-01
   generate_matching_attributes_quarter_2024_07_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2024_07_01.csv.gz -- --anchor_date 2024-07-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2024_07_01.csv.gz -- --anchor_date 2024-07-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2024_07_01.csv.gz
@@ -1582,7 +1582,7 @@ actions:
   # Matching hip from 2024-10-01
   generate_matching_attributes_quarter_2024_10_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2024_10_01.csv.gz -- --anchor_date 2024-10-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2024_10_01.csv.gz -- --anchor_date 2024-10-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2024_10_01.csv.gz
@@ -1651,7 +1651,7 @@ actions:
   # Matching hip from 2025-01-01
   generate_matching_attributes_quarter_2025_01_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2025_01_01.csv.gz -- --anchor_date 2025-01-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2025_01_01.csv.gz -- --anchor_date 2025-01-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2025_01_01.csv.gz
@@ -1720,7 +1720,7 @@ actions:
   # Matching hip from 2025-04-01
   generate_matching_attributes_quarter_2025_04_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2025_04_01.csv.gz -- --anchor_date 2025-04-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2025_04_01.csv.gz -- --anchor_date 2025-04-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2025_04_01.csv.gz
@@ -1789,7 +1789,7 @@ actions:
   # Matching hip from 2025-07-01
   generate_matching_attributes_quarter_2025_07_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2025_07_01.csv.gz -- --anchor_date 2025-07-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2025_07_01.csv.gz -- --anchor_date 2025-07-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2025_07_01.csv.gz
@@ -1858,7 +1858,7 @@ actions:
   # Matching hip from 2025-10-01
   generate_matching_attributes_quarter_2025_10_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2025_10_01.csv.gz -- --anchor_date 2025-10-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2025_10_01.csv.gz -- --anchor_date 2025-10-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2025_10_01.csv.gz
@@ -1927,7 +1927,7 @@ actions:
   # Matching hip from 2026-01-01
   generate_matching_attributes_quarter_2026_01_01:
     run: |
-      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2026_01_01.csv.gz -- --anchor_date 2026-01-01 --fracture_type all --minimum_age_at_anchor 46
+      ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output output/matching_attributes_quarter_2026_01_01.csv.gz -- --anchor_date 2026-01-01 --fracture_type all --minimum_age_at_anchor 49
     outputs:
       highly_sensitive:
         attributes: output/matching_attributes_quarter_2026_01_01.csv.gz

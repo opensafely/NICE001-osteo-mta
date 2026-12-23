@@ -6,6 +6,7 @@ from dataset_definition_prox_humerus import dataset
 def patient(date_of_birth):
     return {
         "date_of_birth": date_of_birth,
+        "sex": "female",
     }
 
 
@@ -303,7 +304,7 @@ registration_scenarios = {
 
 for patient_id, (registrations, expected_eligible) in registration_scenarios.items():
     test_data[patient_id] = {
-        "patients": {"date_of_birth": date(1960, 1, 1)},
+        "patients": {"sex": "female", "date_of_birth": date(1960, 1, 1)},
         "practice_registrations": registrations,
         # Record the fracture in both sources to exercise both paths.
         "apcs": [
@@ -326,4 +327,15 @@ for patient_id, (registrations, expected_eligible) in registration_scenarios.ite
             f"candidate_{fracture}_gp_1_has_6m_registration": expected_eligible,
             f"candidate_{fracture}_gp_1_is_eligible_index": expected_eligible,
         },
+    }
+
+# Reuse a qualifying diagnosis to isolate age and recorded-sex exclusions.
+for key, birth, sex in [(9901, date(1924, 1, 1), "male"),
+                        (9902, date(1960, 1, 1), "unknown")]:
+    test_data[key] = {
+        "patients": {"date_of_birth": birth, "sex": sex},
+        "practice_registrations": [dict(test_data[1]["practice_registrations"][0])],
+        "clinical_events": [],
+        "apcs": [dict(test_data[1]["apcs"][0], apcs_ident=key)],
+        "expected_in_population": False,
     }
