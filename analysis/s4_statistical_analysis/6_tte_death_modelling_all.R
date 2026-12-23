@@ -1,4 +1,5 @@
 source("analysis/s4_statistical_analysis/model_support.R")
+source("analysis/s4_statistical_analysis/standardised_cox.R")
 private_support <- list()
 # 1. Load libraries and data, define lists of objects to use in modelling
 
@@ -61,7 +62,11 @@ set.seed(1123)
 # Store model-level statistics
 all_model_stats <- tibble()
 
-B <- 1000L
+pilot_run <- "--pilot" %in% commandArgs(trailingOnly=TRUE)
+B <- if (pilot_run) 5L else 1000L
+model_path <- function(name) paste0("output/", if (pilot_run) "pilot_" else "", name)
+started_at <- proc.time()[["elapsed"]]
+message("Bootstrap draws per model = ", B)
 source("analysis/s4_statistical_analysis/model_diagnostics.R")
 draw_reports <- list()
 boot_audit <- list()
@@ -100,6 +105,7 @@ for (index_type in fracture_types) {
 
 
   # Identify matched sets for bootstrap resampling
+  target_cases <- df[df$index_fracture_indicator == 1, , drop=FALSE]
   ids <- unique(df$match_id)
   set_rows <- split(seq_len(nrow(df)), match(df$match_id, ids))
 
@@ -143,13 +149,15 @@ for (index_type in fracture_types) {
     # Loop through original model and bootstrap models
     states <- c(list(original),lapply(seq_len(B),function(j) new_state()))
     for (b in 0:B) {
+      if (pilot_run || b %% 100L == 0L)
+        message("Starting draw ", b, " of ", B, " at elapsed seconds ",
+                round(proc.time()[["elapsed"]] - started_at, 1))
       state <- states[[b+1L]]
 
       if (b == 0) {
 
         # Original model
         fitted_model <- model
-        fit_df <- df
 
       } else {
 
@@ -165,69 +173,18 @@ for (index_type in fracture_types) {
 
         if (is.null(fitted_model)) next
 
-        # Use bootstrap follow-up to check prediction availability
-        fit_df <- boot_df
       }
 
 
-      # Calculate cumulative incidence for each prediction group/time point
-      for (i in seq_len(nrow(groups))) {
-
-        # Select current age/sex, fracture-status and time combination
-        g <- groups[i, ]
-
-
-        # Do not predict beyond available follow-up
-        if (g$time_days > max(fit_df$time, na.rm = TRUE)) next
-
-
-        # Restrict predictions to patients with an observed index fracture
-        d <- df %>%
-          filter(index_fracture_indicator == 1)
-
-
-        # Restrict to age/sex subgroup where applicable
-        if (g$age_group != "Overall") {
-          d <- d %>%
-            filter(
-              age_group == g$age_group,
-              sex_on_index == g$sex_on_index
-            )
-        }
-
-        if (nrow(d) == 0) next
-
-
-        # Set fracture status to 0 or 1 for every patient
-        d <- d %>%
-          mutate(index_fracture_indicator = g$fracture_status)
-
-
-        # Predict cumulative incidence at the selected time
-        prediction <- tryCatch(diagnose_call({
-
-          # Bound the time-by-patient matrix per call.
-          chunks <- split(seq_len(nrow(d)), ceiling(seq_len(nrow(d))/256))
-          total <- sum(vapply(chunks, function(rows) {
-            s <- summary(survfit(fitted_model, newdata=d[rows,,drop=FALSE]),
-                         times=g$time_days, extend=FALSE)
-            if (length(s$surv) != length(rows)) stop("Incomplete prediction")
-            sum(1 - s$surv)
-          }, numeric(1)))
-          total / nrow(d)
-
-        }, state), error = function(e) NA_real_)
-
-
-        # Store original or bootstrap estimate
-        if (b == 0) {
-          ci[i] <- prediction
-        } else {
-          estimates[i, b] <- prediction
-        }
+      predict_groups <- function() diagnose_call(
+        standardised_cox(fitted_model, target_cases, groups), state)
+      if (b == 0) {
+        ci <- predict_groups()
+      } else {
+        estimates[, b] <- tryCatch(predict_groups(),
+          error=function(e) rep(NA_real_, nrow(groups)))
       }
     }
-
 
     # 6. Calculate bootstrap statistics
 
@@ -305,7 +262,7 @@ final_results <- final_results %>%
 # Main results
 write.csv(
   final_results,
-  "output/6_all_death_cox_results.csv",
+  model_path("6_all_death_cox_results.csv"),
   row.names = FALSE
 )
 
@@ -313,11 +270,12 @@ write.csv(
 # Model-level statistics
 write.csv(
   all_model_stats,
-  "output/6_all_death_cox_model_stats.csv",
+  model_path("6_all_death_cox_model_stats.csv"),
   row.names = FALSE
 )
-write.csv(bind_rows(boot_audit), "output/6_bootstrap_audit.csv", row.names=FALSE)
+write.csv(bind_rows(boot_audit), model_path("6_bootstrap_audit.csv"), row.names=FALSE)
 
-write_diagnostics(draw_reports, "output/6")
+write_diagnostics(draw_reports, model_path("6"))
 
-write.csv(bind_rows(private_support), "output/6_support.csv",row.names=FALSE)
+write.csv(bind_rows(private_support), model_path("6_support.csv"),row.names=FALSE)
+message("Model elapsed seconds including output = ", round(proc.time()[["elapsed"]] - started_at, 1))

@@ -149,18 +149,19 @@ def review(n, results, stats, support):
             (mf+["people_rounded","people_with_event_rounded","model_df","review_status"],summary)]
 
 
-def main(n, folder=Path("output")):
+def main(n, folder=Path("output"), pilot=False):
+    tag = "pilot_" if pilot else ""
     prefix = n+"_all_"+NAMES[n]+"_cox_"
     def read(name):
-        with (folder/(name+".csv")).open(newline="") as f:
+        with (folder/(tag+name+".csv")).open(newline="") as f:
             return list(csv.DictReader(f))
     tables = review(n,read(prefix+"results"),read(prefix+"model_stats"),read(n+"_support"))
     for name,(header,rows) in zip(("results","model_stats"),tables):
-        with (folder/(prefix+name+"_sdc.csv")).open("w",newline="") as f:
+        with (folder/(tag+prefix+name+"_sdc.csv")).open("w",newline="") as f:
             w = csv.writer(f)
             w.writerow(header)
             w.writerows(rows)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], pilot="--pilot" in sys.argv[2:])

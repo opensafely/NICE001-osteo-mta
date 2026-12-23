@@ -17,9 +17,15 @@ main <- function() {
   stopifnot(length(models)==3L)
   for (f in models) {
     s <- readLines(f,warn=FALSE)
-    ix <- grep("^B <- 1000L *$",s)
+    ix <- grep("^B <- if .*1000L *$",s)
     stopifnot(length(ix)==1L)
     s[ix] <- "B <- 2L"
+    if ("--compare-cox" %in% commandArgs(trailingOnly=TRUE) &&
+        grepl("^[56]_",basename(f))) {
+      ix <- grep("standardised_cox.R",s,fixed=TRUE)
+      stopifnot(length(ix)==1L)
+      s <- append(s, 'source("analysis/s4_statistical_analysis/test_standardised_cox.R")', after=ix)
+    }
     writeLines(s,f)
   }
   set.seed(2101)
@@ -38,7 +44,7 @@ main <- function() {
     data.frame(patient_id=paste0(site,seq_len(n)),match_id=as.character(id),
       gp_practice_on_index=as.character(id %% 100),index_fracture_type=site,
       age_on_index=age,sex_on_index=rep3(seq_len(m) %% 2),
-      care_home_on_index=0L,index_date=date,study_end=date+2350,
+      care_home_on_index=as.integer(id %% 50 == 0),index_date=date,study_end=date+2350,
       index_fracture_indicator=role,ethnicity=sample(c("White","Other"),n,TRUE),
       bmi_on_index=sample(c(18,24,26,NA_real_),n,TRUE),
       alcohol=sample(c("none","light (1-2 units/day)",NA_character_),n,TRUE),
@@ -85,6 +91,10 @@ main <- function() {
   run("4_tte_fracture_descs.R",c("output/4_tte_descriptives.csv","output/1_summary_v4.csv","output/4_tte_fracture_dataset.rds"))
   run("4_tte_fracture_modelling_all.R",c("output/4_all_fracture_cox_results.csv","output/4_all_fracture_cox_model_stats.csv"))
   run("5_tte_carehome_descs.R",c("output/5_tte_descriptives.csv","output/5_tte_carehome_dataset.rds"))
+  ca <- csv("5_eligibility_audit.csv")
+  ch <- readRDS("output/5_tte_carehome_dataset.rds")
+  stopifnot(nrow(ca)==2, all(ca$cases_excluded==24), all(ca$controls_excluded==48),
+            nrow(ch)==7056, all(ch$care_home_on_index==0))
   run("5_tte_carehome_modelling_all.R",c("output/5_all_carehome_cox_results.csv","output/5_all_carehome_cox_model_stats.csv","output/5_bootstrap_audit.csv"))
   run("6_tte_death_descs.R",c("output/6_tte_descriptives.csv","output/6_tte_death_dataset.rds"))
   run("6_tte_death_modelling_all.R",c("output/6_all_death_cox_results.csv","output/6_all_death_cox_model_stats.csv","output/6_bootstrap_audit.csv"))

@@ -61,7 +61,11 @@ groups <- placeholder %>%
 
 set.seed(1123)
 
-B <- 1000L
+pilot_run <- "--pilot" %in% commandArgs(trailingOnly=TRUE)
+B <- if (pilot_run) 5L else 1000L
+model_path <- function(name) paste0("output/", if (pilot_run) "pilot_" else "", name)
+started_at <- proc.time()[["elapsed"]]
+message("Bootstrap draws per model = ", B)
 source("analysis/s4_statistical_analysis/model_diagnostics.R")
 draw_reports <- list()
 boot_audit <- list()
@@ -180,6 +184,9 @@ for (index_type in fracture_types) {
     # Loop through original and bootstrap models
     states <- c(list(original),lapply(seq_len(B),function(j) new_state()))
     for (b in 0:B) {
+      if (pilot_run || b %% 100L == 0L)
+        message("Starting draw ", b, " of ", B, " at elapsed seconds ",
+                round(proc.time()[["elapsed"]] - started_at, 1))
       state <- states[[b+1L]]
 
       if (b == 0) {
@@ -405,7 +412,7 @@ final_results <- final_results %>%
 # Main results
 write.csv(
   final_results,
-  "output/6a_all_death_cox_results.csv",
+  model_path("6a_all_death_cox_results.csv"),
   row.names = FALSE
 )
 
@@ -413,9 +420,10 @@ write.csv(
 # Model-level statistics
 write.csv(
   all_model_stats,
-  "output/6a_all_death_cox_model_stats.csv",
+  model_path("6a_all_death_cox_model_stats.csv"),
   row.names = FALSE
 )
-write.csv(bind_rows(boot_audit), "output/6a_bootstrap_audit.csv", row.names=FALSE)
+write.csv(bind_rows(boot_audit), model_path("6a_bootstrap_audit.csv"), row.names=FALSE)
 
-write_diagnostics(draw_reports, "output/6a")
+write_diagnostics(draw_reports, model_path("6a"))
+message("Model elapsed seconds including output = ", round(proc.time()[["elapsed"]] - started_at, 1))

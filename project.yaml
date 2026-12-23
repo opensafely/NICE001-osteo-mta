@@ -7836,6 +7836,7 @@ actions:
       highly_sensitive:
         descriptive_table: output/5_tte_descriptives.csv
         dataset: output/5_tte_carehome_dataset.rds
+        eligibility: output/5_eligibility_audit.csv
 
   5_tte_carehome_modelling_all:
     run: r:v3 analysis/s4_statistical_analysis/5_tte_carehome_modelling_all.R
@@ -7914,3 +7915,57 @@ actions:
       moderately_sensitive:
         results: output/6_all_death_cox_results_sdc.csv
         stats: output/6_all_death_cox_model_stats_sdc.csv
+
+  pilot_5_tte_carehome_modelling_all:
+    run: r:v3 analysis/s4_statistical_analysis/5_tte_carehome_modelling_all.R --pilot
+    needs: [5_tte_carehome_descs]
+    outputs:
+      highly_sensitive:
+        support: output/pilot_5_support.csv
+        ch_modeling_results: output/pilot_5_all_carehome_cox_results.csv
+        ch_modelling_output_stats: output/pilot_5_all_carehome_cox_model_stats.csv
+        bootstrap: output/pilot_5_bootstrap_audit.csv
+        draws: output/pilot_5_draw_diagnostics.csv
+      moderately_sensitive:
+        status: output/pilot_5_model_status.csv
+
+  pilot_6_tte_death_modelling_all:
+    run: r:v3 analysis/s4_statistical_analysis/6_tte_death_modelling_all.R --pilot
+    needs: [6_tte_death_descs]
+    outputs:
+      highly_sensitive:
+        support: output/pilot_6_support.csv
+        de_modeling_results: output/pilot_6_all_death_cox_results.csv
+        de_modelling_output_stats: output/pilot_6_all_death_cox_model_stats.csv
+        bootstrap: output/pilot_6_bootstrap_audit.csv
+        draws: output/pilot_6_draw_diagnostics.csv
+      moderately_sensitive:
+        status: output/pilot_6_model_status.csv
+
+  pilot_6a_tte_death_modelling_all:
+    run: r:v3 analysis/s4_statistical_analysis/6a_tte_death_modelling_all.R --pilot
+    needs: [6_tte_death_descs]
+    outputs:
+      highly_sensitive:
+        de_modeling_results: output/pilot_6a_all_death_cox_results.csv
+        de_modelling_output_stats: output/pilot_6a_all_death_cox_model_stats.csv
+        bootstrap: output/pilot_6a_bootstrap_audit.csv
+        draws: output/pilot_6a_draw_diagnostics.csv
+      moderately_sensitive:
+        status: output/pilot_6a_model_status.csv
+
+  pilot_review_carehome_models:
+    run: python:v2 python analysis/s4_statistical_analysis/model_review.py 5 --pilot
+    needs: [pilot_5_tte_carehome_modelling_all]
+    outputs:
+      highly_sensitive:
+        results: output/pilot_5_all_carehome_cox_results_sdc.csv
+        stats: output/pilot_5_all_carehome_cox_model_stats_sdc.csv
+
+  pilot_review_death_models:
+    run: python:v2 python analysis/s4_statistical_analysis/model_review.py 6 --pilot
+    needs: [pilot_6_tte_death_modelling_all]
+    outputs:
+      highly_sensitive:
+        results: output/pilot_6_all_death_cox_results_sdc.csv
+        stats: output/pilot_6_all_death_cox_model_stats_sdc.csv
