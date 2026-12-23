@@ -18,6 +18,28 @@ library(broom)
 library(emmeans)
 
 tte_carehome_dataset <- as_tibble(arrow::read_feather("output/statistical_input.arrow"))
+# Incident admission requires community residence on the index date.
+# Validate within site because match IDs can recur across fracture sites.
+source("analysis/s4_statistical_analysis/0_column_descs.R")
+care_sets <- lapply(c("hip","vertebral"), function(site) {
+  x <- tte_carehome_dataset[tte_carehome_dataset$index_fracture_type == site, ]
+  if (!all(x$care_home_on_index %in% 0:1)) stop("Unknown baseline care home status")
+  before <- map_sets(x)
+  keep <- x$care_home_on_index == 0
+  z <- x[keep, ]
+  after <- map_sets(z)
+  audit <- data.frame(site=site, cases_in=length(before$a), controls_in=length(before$b),
+    cases_excluded=sum(!keep[before$a]), controls_excluded=sum(!keep[before$b]),
+    cases_out=length(after$a), controls_out=length(after$b))
+  stopifnot(audit$cases_in == audit$cases_out + audit$cases_excluded,
+            audit$controls_in == audit$controls_out + audit$controls_excluded)
+  list(data=z, audit=audit)
+})
+tte_carehome_dataset <- bind_rows(lapply(care_sets, "[[", "data"))
+write.csv(bind_rows(lapply(care_sets, "[[", "audit")),
+          "output/5_eligibility_audit.csv", row.names=FALSE)
+rm(care_sets)
+
 
 
 # going to generate time to event variables for care home admission
