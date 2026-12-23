@@ -88,6 +88,13 @@ main <- function() {
         }
       }
 
+      # Only later quarters consume reservations. Keep the last finalisation.
+      if (index == length(periods)) {
+        last_writer <- paste0("write_reserved_", fracture_type, "_control_ids_", period)
+        stopifnot(last_writer %in% names(quarter))
+        quarter[[last_writer]] <- NULL
+      }
+
       actions <- c(actions, quarter)
       # Preserve YAML sequences even when an action has a single dependency.
       actions_for_yaml <- lapply(quarter, function(action) {

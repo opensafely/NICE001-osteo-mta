@@ -25,13 +25,13 @@ The job names below are shortened. In `project.yaml`, `<type>` is the fracture t
 | `prepare_<type>_matched_controls_for_ehrql` | **Make the list for the recheck.** Gives ehrQL each provisional control’s ID, matched set ID and the date of their case’s fracture. | [Recheck input preparation](../analysis/s2_matching/hip/2024/prepare_hip_matched_controls_for_ehrql_2024.py) |
 | `generate_<type>_matched_control_attributes` | **Look up the controls again on the case date.** Gets the details needed to check the match, GP registration and recent fracture history on that date. | [Index-date extract](../analysis/s2_matching/hip/2024/dataset_definition_hip_matched_controls_2024.py) |
 | `finalise_<type>_matches` | **Keep the matches that pass.** Applies the index-date checks and keeps each case that still has at least one eligible control. | [Final checks](../analysis/s2_matching/hip/2024/finalise_hip_matches_2024.py) |
-| `write_reserved_<type>_control_ids` | **Save the list of used controls.** Carries final control IDs forward so they cannot be used again for this fracture type. | [Control reservation script](../analysis/s2_matching/hip/2024/write_reserved_control_ids.py) |
+| `write_reserved_<type>_control_ids` | **Save the list of used controls.** Runs only when another included quarter follows. Carries final control IDs forward so they cannot be used again for this fracture type. | [Control reservation script](../analysis/s2_matching/hip/2024/write_reserved_control_ids.py) |
 
 The [quarterly template](../analysis/s2_matching/hip/hip_matching_quarter.template.yaml) defines the steps once. [`scripts/create_project.R`](../scripts/create_project.R) fills in the dates and writes the actions into [`project.yaml`](../project.yaml), which OpenSAFELY runs.
 
 ## What the code is designed to implement from the SAP
 
-- **Match on the case’s fracture date.** A control must be at least 18, within three years of the case’s age, and match on sex, GP practice and care-home status on that date. Cases need all four matching fields to enter the matcher.
+- **Match on the case’s fracture date.** Cases and controls must be 50–99 with recorded sex male or female. A control must be within three years of the case’s age, and match on sex, GP practice and care-home status on that date. Cases need all four matching fields to enter the matcher.
 - **Apply the eligibility rules on that same date.** The control must have at least six months at their current GP practice and no recorded fracture of the same type in GP or hospital records from six calendar months before the index date through the index date, inclusive.
 - **Keep eligible matched sets.** A case needs at least one eligible control after the recheck. A person can serve as a control for someone else if eligible on that date. The matcher excludes self-matches.
 - **Use each final control once per fracture type.** The list of final controls carries forward across quarters, including skipped quarters. A provisional control who fails the recheck can be considered again.
@@ -54,7 +54,7 @@ The combined table has one row per person in a matched set, identified by `fract
 
 The same workflow now runs separately for hip, wrist, vertebral and proximal humerus. The three newer cohorts use a [shared script to extract case attributes](../analysis/s2_matching/shared/dataset_definition_case_matching_attributes.py) on their fracture dates. Each cohort uses its own fracture history codelists and keeps its own list of used controls.
 
-The workflow generates **26 quarterly snapshots shared by all four fracture types**. Each snapshot is taken on the first day of the month shown. It includes people aged 46 at the start of the quarter so they can be considered if they turn 47 by the case’s fracture date. The provisional matcher uses the control’s age on that date and keeps the three-year age tolerance. Each snapshot includes a separate fracture-history flag per type for QA. Final eligibility is checked on the actual index date.
+The workflow generates **26 quarterly snapshots shared by all four fracture types**. Each snapshot is taken on the first day of the month shown. It includes people aged 49 at the start of the quarter so they can be considered if they turn 50 by the case’s fracture date. The provisional matcher uses the control’s age on that date and keeps the three-year age tolerance. Each snapshot includes a separate fracture-history flag per type for QA. Final eligibility is checked on the actual index date.
 
 | Year | Snapshot months | Quarters |
 | --- | --- | ---: |

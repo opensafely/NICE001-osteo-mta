@@ -4,7 +4,7 @@
 
 **Repository:** `opensafely/NICE001-osteo-mta`
 
-**Shared development branch:** `cohortbuild_md`
+See the [production runbook](production.md) for submission and restart instructions.
 
 **Scope:** Repository structure and Stage 1 index-cohort scripts. See the [matching guide](matching_process_guide.md) for the downstream workflow.
 
@@ -48,7 +48,8 @@ NICE001-osteo-mta/
 │   │   ├── wrist/
 │   │   ├── vertebral/
 │   │   └── prox_humerus/
-│   └── s3_baseline_variables/
+│   ├── s3_baseline_variables/
+│   └── s4_statistical_analysis/
 ├── scripts/
 ├── local_codelists/
 ├── codelists/
@@ -97,7 +98,7 @@ The current code implements:
 
 - candidate dates from 1 March 2019 to 31 January 2026;
 - exclusion of specified COVID-wave index-date periods;
-- age at least 50 on the candidate date, applied before candidate dates are enumerated;
+- age 50–99 inclusive on the candidate date and sex recorded as male or female before candidate dates are enumerated,
 - six months' continuous GP registration spanning the candidate date;
 - no same-type fracture in the preceding six calendar months;
 - hospital and GP records used for the six-month fracture-history check;
@@ -307,7 +308,7 @@ and writes:
 output/selected_<fracture_type>_index_cases_qa_sdc.csv
 ```
 
-Before writing the table, it checks that selected ages are recorded as whole years aged 50 or over and that the selected case count agrees with the QA total. It also summarises ages 50–64, 65–74, 75–84 and 85+.
+Before writing the table, it checks that selected ages are recorded as whole years from 50 through 99 and that the selected case count agrees with the QA total. It also summarises ages 50–64, 65–74, 75–84 and 85+.
 
 Disclosure control:
 

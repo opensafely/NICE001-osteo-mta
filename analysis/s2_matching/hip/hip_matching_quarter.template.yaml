@@ -1,6 +1,6 @@
 # Source for the generated quarterly matching action blocks.
 # The first quarter has no previous reservations, so the generator drops those inputs.
-# Age 46 at the snapshot allows for a birthday before a case's fracture date.
+# Age 49 at the snapshot allows for a birthday before a case's fracture date.
 snapshot_actions:
   generate_matching_attributes_${period}:
     run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py

@@ -9,6 +9,13 @@ This repository may reflect an incomplete or incorrect analysis with no further 
 The content has ONLY been made public to support the OpenSAFELY [open science and transparency principles](https://www.opensafely.org/about/#contributing-to-best-practice-around-open-science) and to support the sharing of re-usable code for other subsequent users.
 No clinical, policy or safety conclusions must be drawn from the contents of this repository.
 
+## Running the osteoporosis analysis
+
+Start with the [production runbook](docs/production.md). It lists the actions to
+request at each stage, checks before progressing and where to restart after a
+methods change. Read the [cohort guide](docs/repository_and_cohort_scripts_guide.md)
+and [matching guide](docs/matching_process_guide.md) for eligibility rules.
+
 # About the OpenSAFELY framework
 
 The OpenSAFELY framework is a Trusted Research Environment (TRE) for electronic
