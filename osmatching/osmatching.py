@@ -339,7 +339,12 @@ def match(
         if age_increase_dates is not None:
             case_date = case_row[match_config.index_date_variable]
             ages = matched_rows["age"] + age_increase_dates.loc[matched_rows.index].le(case_date)
-            matched_rows = matched_rows.loc[(ages - case_row["age"]).abs().le(age_tolerance)]
+            # Keep age 49 at the anchor only if already 50 by the case date.
+            # A control turning 100 is ineligible from that birthday onwards.
+            matched_rows = matched_rows.loc[
+                ages.between(50, 99)
+                & (ages - case_row["age"]).abs().le(age_tolerance)
+            ]
             # Rank using age on the case date. Leave the stored snapshot age intact.
             matched_rows = matched_rows.assign(age=ages.loc[matched_rows.index])
 

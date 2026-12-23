@@ -6,7 +6,7 @@ snapshot_actions:
     run: 'ehrql:v1 generate-dataset analysis/s2_matching/hip/2024/dataset_definition_hip_matching_2024.py
       --dummy-tables analysis/s2_matching/hip/2024/dummy_tables_hip_2024 --output
       output/matching_attributes_${period}.csv.gz -- --anchor_date ${quarter_start}
-      --fracture_type all --minimum_age_at_anchor 46
+      --fracture_type all --minimum_age_at_anchor 49
 
       '
     outputs:

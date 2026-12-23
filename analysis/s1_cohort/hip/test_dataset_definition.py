@@ -7,6 +7,7 @@ test_data = {
     # A GP hip-fracture event occurs two months before the candidate admission.
     1: {    
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -47,6 +48,7 @@ test_data = {
     # One GP event is too old and the other occurs after the admission.
     2: {        
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -92,6 +94,7 @@ test_data = {
     # but it should still count in the six-month lookback.
     3: {        
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -133,6 +136,7 @@ test_data = {
     # The second candidate occurs after a six-month fracture-free interval.
     4: {
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -185,6 +189,7 @@ test_data = {
     # also be identified.
     5: {
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -236,6 +241,7 @@ test_data = {
     # candidate is included in the lookback, so the later candidate fails.
     6: {
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -281,6 +287,7 @@ test_data = {
     # columns and set the overflow flag.
     7: {
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -387,6 +394,7 @@ test_data = {
     # is not a prior event, so the candidate passes the six-month rule.
     8: {        
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -428,6 +436,7 @@ test_data = {
     # admission after the study end do not place the patient in the population.
     9: {
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -457,6 +466,7 @@ test_data = {
     # and becomes the first candidate.
     10: {
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1974, 9, 1),
         },
         "practice_registrations": [
@@ -497,6 +507,7 @@ test_data = {
     # candidate date but sufficient registration at the second candidate date.
     11: {
         "patients": {
+            "sex": "female",
             "date_of_birth": date(1960, 1, 1),
         },
         "practice_registrations": [
@@ -589,3 +600,15 @@ test_data = {
 # empty address table unless the scenario defines one explicitly.
 for patient in test_data.values():
     patient.setdefault("addresses", [])
+
+# Reuse a qualifying diagnosis to isolate age and recorded-sex exclusions.
+for key, birth, sex in [(9901, date(1924, 1, 1), "male"),
+                        (9902, date(1960, 1, 1), "unknown")]:
+    test_data[key] = {
+        "patients": {"date_of_birth": birth, "sex": sex},
+        "practice_registrations": [dict(test_data[1]["practice_registrations"][0])],
+        "clinical_events": [],
+        "addresses": [],
+        "apcs": [dict(test_data[1]["apcs"][0], apcs_ident=key)],
+        "expected_in_population": False,
+    }

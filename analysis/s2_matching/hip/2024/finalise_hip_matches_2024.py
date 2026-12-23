@@ -168,14 +168,17 @@ controls["passes_index_date_check"] = (
 ).fillna(False)
 
 controls["passes_age_check"] = (
-    (controls["age_at_index"] >= 18)
+    controls["age_at_index"].between(50, 99)
+    & controls["case_age"].between(50, 99)
     & (
         controls["age_at_index"]
         - controls["case_age"]
     ).abs().le(3)
 ).fillna(False)
 
-controls["passes_sex_check"] = as_text(
+controls["passes_sex_check"] = as_text(controls["sex_at_index"]).isin(
+    ["male", "female"]
+) & as_text(
     controls["sex_at_index"]
 ).eq(
     as_text(controls["case_sex"])

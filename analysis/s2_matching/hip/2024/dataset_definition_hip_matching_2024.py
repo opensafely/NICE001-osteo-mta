@@ -66,7 +66,8 @@ care_home_status_at_anchor = case(
 dataset.define_population(
     patients.exists_for_patient()
     & (age_at_anchor >= minimum_age_at_anchor)
-    & patients.sex.is_not_null()
+    & (age_at_anchor <= 99)
+    & patients.sex.is_in(["male", "female"])
     & registration_at_anchor.exists_for_patient()
     & address_at_anchor.exists_for_patient()
 )

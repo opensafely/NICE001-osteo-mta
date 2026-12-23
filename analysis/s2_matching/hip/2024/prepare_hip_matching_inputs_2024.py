@@ -180,6 +180,10 @@ complete_case_attributes = cases[
 ].notna().all(axis=1)
 
 cases = cases.loc[complete_case_attributes].copy()
+if args.snapshot_file and not (
+    cases["age"].between(50, 99) & cases["sex"].isin(["male", "female"])
+).all():
+    raise ValueError("Ineligible quarterly case. Check the upstream extraction.")
 
 # Keep the anchor pool broad. Registration and fracture eligibility are
 # checked after controls inherit their matched case's exact index date.

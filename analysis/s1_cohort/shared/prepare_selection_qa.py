@@ -48,8 +48,8 @@ selected = pd.read_csv(
     usecols=["age_at_index"],
 )
 ages = pd.to_numeric(selected["age_at_index"], errors="raise")
-if not (ages.ge(50) & ages.mod(1).eq(0)).all():
-    raise ValueError(f"{fracture_type}: selected cases must have a recorded age of 50 or over")
+if not (ages.between(50, 99) & ages.mod(1).eq(0)).all():
+    raise ValueError(f"{fracture_type}: selected cases must have a recorded age of 50 to 99")
 
 selected_metric = f"selected_{fracture_type}_index_cases"
 selected_total = qa.loc[qa["metric"].eq(selected_metric), "value"]

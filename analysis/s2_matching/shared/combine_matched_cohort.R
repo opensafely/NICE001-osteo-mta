@@ -37,6 +37,12 @@ combine_matched_cohort <- function(paths, read_input = arrow::read_feather) {
   }
   matched <- data.table::rbindlist(quarters[nonempty], use.names = TRUE)
 
+  # Final ages are measured on the case date, including quarterly birthdays.
+  if (!all(as.numeric(matched$age) %in% 50:99) ||
+      !all(as.character(matched$sex) %in% c("male", "female"))) {
+    stop("Ineligible age or sex after quarterly matching", call. = FALSE)
+  }
+
   # Check row identifiers before using them to group people into sets.
   if (anyNA(matched$patient_id) || anyNA(matched$set_id) ||
       anyNA(matched$index_date) || !all(matched$case %in% c(0L, 1L))) {
