@@ -96,6 +96,23 @@ main <- function() {
   stopifnot(nrow(ca)==2, all(ca$cases_excluded==24), all(ca$controls_excluded==48),
             nrow(ch)==7056, all(ch$care_home_on_index==0))
   run("5_tte_carehome_modelling_all.R",c("output/5_all_carehome_cox_results.csv","output/5_all_carehome_cox_model_stats.csv","output/5_bootstrap_audit.csv"))
+  if ("--qa-interactions" %in% commandArgs(trailingOnly=TRUE)) {
+    for (i in c("4","5")) {
+      rc <- system2(file.path(R.home("bin"),"Rscript"),
+                    c("--vanilla",file.path(src,"qa_interactions.R"),i))
+      stopifnot(rc==0L)
+      f <- csv(paste0("qa",i,"_fit_flags.csv"))
+      z <- csv(paste0("qa",i,"_support_flags.csv"))
+      stopifnot(!any(f$fit_failed),is.logical(z$support_review),
+                !anyNA(z$support_review), !any(c("people","events","patient_id") %in% names(z)))
+    }
+    z <- csv("qa4_contrasts.csv")
+    ref <- z$spec!="add_care_home"
+    stopifnot(sum(ref)==60L,all(z$hr_reproduced[ref]),
+              sum(!ref)==48L,!anyNA(z$care_home_shift[!ref]))
+    cat("PASS interaction QA and all 60 reference contrasts\n")
+    return(invisible(NULL))
+  }
   run("6_tte_death_descs.R",c("output/6_tte_descriptives.csv","output/6_tte_death_dataset.rds"))
   run("6_tte_death_modelling_all.R",c("output/6_all_death_cox_results.csv","output/6_all_death_cox_model_stats.csv","output/6_bootstrap_audit.csv"))
   run("6a_tte_death_modelling_all.R",c("output/6a_all_death_cox_results.csv","output/6a_all_death_cox_model_stats.csv","output/6a_bootstrap_audit.csv"))
