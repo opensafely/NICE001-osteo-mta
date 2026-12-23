@@ -7969,3 +7969,25 @@ actions:
       highly_sensitive:
         results: output/pilot_6_all_death_cox_results_sdc.csv
         stats: output/pilot_6_all_death_cox_model_stats_sdc.csv
+
+  # Development checks only. Use the same prepared inputs as the original fits.
+  qa4_fracture_interactions:
+    run: r:v3 analysis/s4_statistical_analysis/qa_interactions.R 4
+    needs: [4_tte_fracture_descs, 4_tte_fracture_modelling_all]
+    outputs:
+      highly_sensitive:
+        counts: output/qa4_counts.csv
+      moderately_sensitive:
+        fits: output/qa4_fit_flags.csv
+        support: output/qa4_support_flags.csv
+        contrasts: output/qa4_contrasts.csv
+
+  qa5_carehome_interactions:
+    run: r:v3 analysis/s4_statistical_analysis/qa_interactions.R 5
+    needs: [5_tte_carehome_descs]
+    outputs:
+      highly_sensitive:
+        counts: output/qa5_counts.csv
+      moderately_sensitive:
+        fits: output/qa5_fit_flags.csv
+        support: output/qa5_support_flags.csv
