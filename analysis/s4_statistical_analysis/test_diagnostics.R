@@ -16,7 +16,7 @@ cat("PASS warning classification and failed fit fixture\n")
 check_draw_outputs <- function() {
   for (id in c("5","6","6a")) {
     draws <- read.csv(paste0("output/",id,"_draw_diagnostics.csv"))
-    status <- read.csv(paste0("output/",id,"_model_status.csv"))
+    status <- read.csv(paste0("output/qa/diagnostics/",id,"_model_status.csv"))
     stopifnot(nrow(draws)==12L, nrow(status)==8L,
               all(table(draws$site,draws$model,draws$draw)==1L),
               setequal(draws$draw,0:2),

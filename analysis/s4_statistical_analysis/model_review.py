@@ -156,8 +156,12 @@ def main(n, folder=Path("output"), pilot=False):
         with (folder/(tag+name+".csv")).open(newline="") as f:
             return list(csv.DictReader(f))
     tables = review(n,read(prefix+"results"),read(prefix+"model_stats"),read(n+"_support"))
+    topic = {"4": "subsequent_fractures", "5": "care_home", "6": "mortality"}[n]
     for name,(header,rows) in zip(("results","model_stats"),tables):
-        with (folder/(tag+prefix+name+"_sdc.csv")).open("w",newline="") as f:
+        subdir = topic if name == "results" else "supporting_information"
+        destination = folder if pilot else folder / "reporting" / subdir
+        destination.mkdir(parents=True, exist_ok=True)
+        with (destination/(tag+prefix+name+"_sdc.csv")).open("w",newline="") as f:
             w = csv.writer(f)
             w.writerow(header)
             w.writerows(rows)

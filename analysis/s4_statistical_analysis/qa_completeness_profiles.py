@@ -67,7 +67,9 @@ def report(df):
 def run(folder=Path("output")):
     import pyarrow.feather as feather
     df = feather.read_table(folder / "statistical_input.arrow", columns=FIELDS).to_pandas()
-    report(df).to_csv(folder / "qa_completeness_profiles.csv", index=False)
+    destination = folder / "qa/statistical"
+    destination.mkdir(parents=True, exist_ok=True)
+    report(df).to_csv(destination / "qa_completeness_profiles.csv", index=False)
 
 
 if __name__ == "__main__":

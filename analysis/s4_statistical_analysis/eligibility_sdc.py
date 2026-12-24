@@ -47,7 +47,9 @@ def run(folder=Path("output")):
         require(tuple(reader.fieldnames or ()) == HEADER)
         rows = [summarise(row) for row in reader]
     require(len(rows) == len(SITES) and {row["site"] for row in rows} == set(SITES))
-    with (folder / "model_eligibility_audit_sdc.csv").open("w", newline="") as dst:
+    destination = folder / "qa/statistical"
+    destination.mkdir(parents=True, exist_ok=True)
+    with (destination / "model_eligibility_audit_sdc.csv").open("w", newline="") as dst:
         writer = csv.DictWriter(dst, fieldnames=("site",) + FIELDS)
         writer.writeheader()
         writer.writerows(rows)

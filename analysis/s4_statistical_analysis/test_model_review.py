@@ -40,7 +40,11 @@ def run():
                     writer.writeheader()
                     writer.writerows(data)
             mr.main(n,Path(tmp))
-            assert len(list(Path(tmp).glob("*_sdc.csv")))==2
+            topic = {"4":"subsequent_fractures","5":"care_home","6":"mortality"}[n]
+            root = Path(tmp)/"reporting"
+            assert (root/topic/(prefix+"results_sdc.csv")).is_file()
+            assert (root/"supporting_information"/(prefix+"model_stats_sdc.csv")).is_file()
+            assert not list(Path(tmp).glob("*_sdc.csv"))
         try:
             mr.review(n,rows+rows[:1],stats,groups)
         except ValueError:
@@ -78,7 +82,8 @@ def smoke():
         for n in "456":
             mr.main(n,tmp/"output")
             prefix = n+"_all_"+mr.NAMES[n]+"_cox_"
-            with (tmp/"output"/(prefix+"results_sdc.csv")).open() as f:
+            topic = {"4":"subsequent_fractures","5":"care_home","6":"mortality"}[n]
+            with (tmp/"output"/"reporting"/topic/(prefix+"results_sdc.csv")).open() as f:
                 from collections import Counter
                 states = Counter(row["review_status"] for row in csv.DictReader(f))
                 mr.require(states["review"]>0)

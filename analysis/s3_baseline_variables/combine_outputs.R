@@ -100,7 +100,8 @@ check_same_val <- map(binary_colnames, function(x) df %>%
   bind_rows()
 
 # Write file for check before stats
-write_csv(check_same_val, "output/before_stats_flag_binary_col_same_val.csv")
+dir.create("output/qa/baseline", recursive=TRUE, showWarnings=FALSE)
+write_csv(check_same_val, "output/qa/baseline/before_stats_flag_binary_col_same_val.csv")
 
 # *****
 # Check binary column pairs (e.g. prev_hip_frac and osteo_meds_use)
@@ -141,7 +142,7 @@ binary_col_pair_corr <- map(unique(df$index_fracture_type), function(frac_type) 
   bind_rows()
 
 # Write file for check before stats
-write_csv(binary_col_pair_corr, "output/before_stats_flag_binary_col_pair_correlation.csv")
+write_csv(binary_col_pair_corr, "output/qa/baseline/before_stats_flag_binary_col_pair_correlation.csv")
 
 # Use the statistical scripts' fracture label only at the handover.
 df$index_fracture_type <- as.character(df$index_fracture_type)

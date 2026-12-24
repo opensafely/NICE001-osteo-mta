@@ -5,6 +5,9 @@ Record the workspace, branch, full Git commit, job request, execution time, QA
 outcome and next action for each submission. Avoid changing the branch tip during
 a stage. A completed job confirms execution only.
 
+See the [output manifest](output_manifest.md) for QA and reporting locations.
+Use one revision for downstream work and record it separately from matching.
+
 ## Before submitting
 
 From the repository root, check the generated workflow and run the local tests.
@@ -20,6 +23,7 @@ done
 opensafely exec python:v2 python test_quarterly_eligibility.py
 opensafely exec python:v2 python analysis/s4_statistical_analysis/test_eligibility_sdc.py
 opensafely exec python:v2 python analysis/s4_statistical_analysis/test_model_review.py
+opensafely exec python:v2 python analysis/s4_statistical_analysis/test_baseline_reporting.py
 opensafely exec r:v3 Rscript test_stage4_pipeline.R --compare-cox
 ```
 
@@ -99,7 +103,7 @@ For descriptions alone select `4_tte_fracture_descs`, `5_tte_carehome_descs`
 or `6_tte_death_descs`. The review actions above can launch expensive fits.
 Request supplementary mortality actions separately when needed.
 
-- `6a_tte_death_modelling_all` fits period-specific effects with 1,000 bootstrap draws per model. Check `6a_model_status.csv` before interpretation.
+- `6a_tte_death_modelling_all` fits period-specific effects with 1,000 bootstrap draws per model. Check `output/qa/diagnostics/6a_model_status.csv` before interpretation.
 - `7_tte_death_crude` produces unadjusted Kaplan–Meier estimates for sense checks.
 
 Both depend on `6_tte_death_descs`. Both results tables are highly sensitive.

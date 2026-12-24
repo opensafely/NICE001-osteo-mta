@@ -7305,8 +7305,8 @@ actions:
       highly_sensitive:
         df_for_stats: output/df_for_stats.arrow
       moderately_sensitive:
-        flag_binary_col_same_val: output/before_stats_flag_binary_col_same_val.csv
-        flag_binary_col_pair_correlation: output/before_stats_flag_binary_col_pair_correlation.csv
+        flag_binary_col_same_val: output/qa/baseline/before_stats_flag_binary_col_same_val.csv
+        flag_binary_col_pair_correlation: output/qa/baseline/before_stats_flag_binary_col_pair_correlation.csv
 
   prepare_post_matching_qa:
     run: r:v3 analysis/s3_baseline_variables/prepare_post_matching_qa.R
@@ -7315,11 +7315,11 @@ actions:
       - combine_after_extracting_baseline_variables_and_outcomes
     outputs:
       moderately_sensitive:
-        population: output/qa_post_matching_population.csv
-        completeness: output/qa_baseline_completeness.csv
-        distributions: output/qa_baseline_distributions.csv
-        frailty: output/qa_frailty.csv
-        followup: output/qa_followup.csv
+        population: output/qa/baseline/qa_post_matching_population.csv
+        completeness: output/qa/baseline/qa_baseline_completeness.csv
+        distributions: output/qa/baseline/qa_baseline_distributions.csv
+        frailty: output/qa/baseline/qa_frailty.csv
+        followup: output/qa/baseline/qa_followup.csv
 
   # Standalone eligibility audit. Reuse existing inputs without changing matched sets.
   prepare_death_qa_ids:
@@ -7341,7 +7341,7 @@ actions:
     needs: [prepare_baseline_cohort_inputs, extract_death_qa_dates]
     outputs:
       moderately_sensitive:
-        summary: output/qa_pre_index_death.csv
+        summary: output/qa/baseline/qa_pre_index_death.csv
 
   # Stage 4. Read the combined Arrow file once for schema checks and preparation.
   prepare_statistical_input:
@@ -7352,22 +7352,22 @@ actions:
         dataset: output/statistical_input.arrow
         eligibility: output/model_eligibility_audit.csv
       moderately_sensitive:
-        schema: output/statistical_input_schema.csv
+        schema: output/qa/statistical/statistical_input_schema.csv
 
   check_statistical_input:
     run: r:v3 analysis/s4_statistical_analysis/2_data_checking.R
     needs: [prepare_statistical_input]
     outputs:
       moderately_sensitive:
-        checks: output/statistical_input_checks.csv
-        binary_correlations: output/statistical_binary_correlations.csv
+        checks: output/qa/statistical/statistical_input_checks.csv
+        binary_correlations: output/qa/statistical/statistical_binary_correlations.csv
 
   prepare_eligibility_sdc:
     run: python:v2 python analysis/s4_statistical_analysis/eligibility_sdc.py
     needs: [prepare_statistical_input, check_statistical_input]
     outputs:
       moderately_sensitive:
-        eligibility_sdc: output/model_eligibility_audit_sdc.csv
+        eligibility_sdc: output/qa/statistical/model_eligibility_audit_sdc.csv
 
   describe_statistical_input:
     run: r:v3 analysis/s4_statistical_analysis/3_descriptive_results.R
@@ -7381,22 +7381,22 @@ actions:
     needs: [prepare_statistical_input, check_statistical_input]
     outputs:
       moderately_sensitive:
-        retention: output/qa_covariate_retention.csv
-        overlap: output/qa_missingness_overlap.csv
+        retention: output/qa/statistical/qa_covariate_retention.csv
+        overlap: output/qa/statistical/qa_missingness_overlap.csv
 
   prepare_baseline_descriptives_sdc:
     run: python:v2 python analysis/s4_statistical_analysis/baseline_descriptives_sdc.py
     needs: [describe_statistical_input]
     outputs:
       moderately_sensitive:
-        baseline_sdc: output/3_descriptive_results_sdc.csv
+        baseline_sdc: output/reporting/baseline/3_descriptive_results_sdc.csv
 
   qa_completeness_profiles:
     run: python:v2 python analysis/s4_statistical_analysis/qa_completeness_profiles.py
     needs: [prepare_statistical_input, check_statistical_input]
     outputs:
       moderately_sensitive:
-        profiles: output/qa_completeness_profiles.csv
+        profiles: output/qa/statistical/qa_completeness_profiles.csv
 
   4_tte_fracture_descs:
     run: r:v3 analysis/s4_statistical_analysis/4_tte_fracture_descs.R
@@ -7436,7 +7436,7 @@ actions:
         bootstrap: output/5_bootstrap_audit.csv
         draws: output/5_draw_diagnostics.csv
       moderately_sensitive:
-        status: output/5_model_status.csv
+        status: output/qa/diagnostics/5_model_status.csv
 
   6_tte_death_descs:
     run: r:v3 analysis/s4_statistical_analysis/6_tte_death_descs.R
@@ -7457,7 +7457,7 @@ actions:
         bootstrap: output/6_bootstrap_audit.csv
         draws: output/6_draw_diagnostics.csv
       moderately_sensitive:
-        status: output/6_model_status.csv
+        status: output/qa/diagnostics/6_model_status.csv
 
   6a_tte_death_modelling_all:
     run: r:v3 analysis/s4_statistical_analysis/6a_tte_death_modelling_all.R
@@ -7469,7 +7469,7 @@ actions:
         bootstrap: output/6a_bootstrap_audit.csv
         draws: output/6a_draw_diagnostics.csv
       moderately_sensitive:
-        status: output/6a_model_status.csv
+        status: output/qa/diagnostics/6a_model_status.csv
 
   7_tte_death_crude:
     run: r:v3 analysis/s4_statistical_analysis/7_tte_death_crude.R
@@ -7484,21 +7484,21 @@ actions:
     needs: [4_tte_fracture_modelling_all]
     outputs:
       moderately_sensitive:
-        results: output/4_all_fracture_cox_results_sdc.csv
-        stats: output/4_all_fracture_cox_model_stats_sdc.csv
+        results: output/reporting/subsequent_fractures/4_all_fracture_cox_results_sdc.csv
+        stats: output/reporting/supporting_information/4_all_fracture_cox_model_stats_sdc.csv
 
   review_carehome_models:
     run: python:v2 python analysis/s4_statistical_analysis/model_review.py 5
     needs: [5_tte_carehome_modelling_all]
     outputs:
       moderately_sensitive:
-        results: output/5_all_carehome_cox_results_sdc.csv
-        stats: output/5_all_carehome_cox_model_stats_sdc.csv
+        results: output/reporting/care_home/5_all_carehome_cox_results_sdc.csv
+        stats: output/reporting/supporting_information/5_all_carehome_cox_model_stats_sdc.csv
 
   review_death_models:
     run: python:v2 python analysis/s4_statistical_analysis/model_review.py 6
     needs: [6_tte_death_modelling_all]
     outputs:
       moderately_sensitive:
-        results: output/6_all_death_cox_results_sdc.csv
-        stats: output/6_all_death_cox_model_stats_sdc.csv
+        results: output/reporting/mortality/6_all_death_cox_results_sdc.csv
+        stats: output/reporting/supporting_information/6_all_death_cox_model_stats_sdc.csv

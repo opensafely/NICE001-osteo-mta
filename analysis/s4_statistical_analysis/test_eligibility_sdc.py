@@ -50,7 +50,7 @@ class TestEligibility(unittest.TestCase):
                         run(folder)
                     continue
                 run(folder)
-                with (folder / "model_eligibility_audit_sdc.csv").open() as src:
+                with (folder / "qa/statistical/model_eligibility_audit_sdc.csv").open() as src:
                     reader = csv.DictReader(src)
                     self.assertEqual(tuple(reader.fieldnames), ("site",) + FIELDS)
                     self.assertEqual(tuple(r["site"] for r in reader), SITES)
