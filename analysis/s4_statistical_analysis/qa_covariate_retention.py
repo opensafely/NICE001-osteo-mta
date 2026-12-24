@@ -94,8 +94,10 @@ def run(folder=Path("output")):
     import pyarrow.feather as feather
     data = feather.read_table(folder / "statistical_input.arrow", columns=COLUMNS)
     retention, overlap = reports(data.to_pandas())
-    retention.to_csv(folder / "qa_covariate_retention.csv", index=False)
-    overlap.to_csv(folder / "qa_missingness_overlap.csv", index=False)
+    destination = folder / "qa/statistical"
+    destination.mkdir(parents=True, exist_ok=True)
+    retention.to_csv(destination / "qa_covariate_retention.csv", index=False)
+    overlap.to_csv(destination / "qa_missingness_overlap.csv", index=False)
 
 
 if __name__ == "__main__":

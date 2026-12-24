@@ -76,7 +76,7 @@ main <- function() {
     cat("PASS execution and output files:",script,"\n")
   }
   run("test_model_input.R")
-  run("1_data_preparation.R",c("output/statistical_input.arrow","output/model_eligibility_audit.csv","output/statistical_input_schema.csv"))
+  run("1_data_preparation.R",c("output/statistical_input.arrow","output/model_eligibility_audit.csv","output/qa/statistical/statistical_input_schema.csv"))
   a <- csv("model_eligibility_audit.csv")
   stopifnot(nrow(a)==4,all(a$cases_out==1200),all(a$controls_out==2400),
     all(a$cases_ineligible==1),all(a$controls_under_50==240),
@@ -86,7 +86,7 @@ main <- function() {
   stopifnot(nrow(y)==14400, sum(is.na(y$alcohol))>0,
     all(y$age_group[y$age==102]=="90-99"), all(y$age_group[y$age==47]=="50-59"))
   cat("PASS eligibility audit and Arrow handover\n")
-  run("2_data_checking.R",c("output/statistical_input_checks.csv"))
+  run("2_data_checking.R",c("output/qa/statistical/statistical_input_checks.csv"))
   run("3_descriptive_results.R",c("output/3_descriptive_results.csv"))
   run("4_tte_fracture_descs.R",c("output/4_tte_descriptives.csv","output/1_summary_v4.csv","output/4_tte_fracture_dataset.rds"))
   run("4_tte_fracture_modelling_all.R",c("output/4_all_fracture_cox_results.csv","output/4_all_fracture_cox_model_stats.csv"))

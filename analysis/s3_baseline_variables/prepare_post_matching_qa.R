@@ -209,8 +209,9 @@ main <- function() {
       }
     }
   }
+  dir.create("output/qa/baseline", recursive=TRUE, showWarnings=FALSE)
   for (name in names(outputs)) {
-    write.csv(reports[[name]], file.path("output", outputs[[name]]), row.names = FALSE)
+    write.csv(reports[[name]], file.path("output/qa/baseline", outputs[[name]]), row.names = FALSE)
   }
 }
 if (sys.nframe() == 0L) main()

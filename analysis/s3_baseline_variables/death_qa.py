@@ -132,7 +132,9 @@ def report():
     for site in SITES:
         stats = audit(linked(site, "cases", dates), linked(site, "controls", dates))
         rows.extend(report_rows(site, stats))
-    with (OUT / "qa_pre_index_death.csv").open("w", newline="") as f:
+    destination = OUT / "qa/baseline"
+    destination.mkdir(parents=True, exist_ok=True)
+    with (destination / "qa_pre_index_death.csv").open("w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["cohort", "role_or_scenario", "metric", "count"])
         writer.writerows(rows)

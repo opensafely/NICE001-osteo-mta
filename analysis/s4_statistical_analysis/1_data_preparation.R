@@ -57,8 +57,10 @@ run_preparation <- function(folder="output") {
   y <- do.call(rbind, lapply(parts, "[[", "data"))
   write.csv(do.call(rbind, lapply(parts, "[[", "audit")),
     file.path(folder,"model_eligibility_audit.csv"), row.names=FALSE)
+  qa_dir <- file.path(folder, "qa/statistical")
+  dir.create(qa_dir, recursive=TRUE, showWarnings=FALSE)
   write.csv(rbind(schema,describe_fields(y,"prepared")),
-    file.path(folder,"statistical_input_schema.csv"),row.names=FALSE)
+    file.path(qa_dir,"statistical_input_schema.csv"),row.names=FALSE)
   arrow::write_feather(y,file.path(folder,"statistical_input.arrow"),compression="zstd")
 }
 

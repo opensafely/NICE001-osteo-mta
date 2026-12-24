@@ -96,7 +96,9 @@ def run(folder=Path("output")):
         for r in ROLES:
             require(len({int(groups[s, r, v][0]["total"]) for v in FIELDS}) == 1)
     output = [line for key in keys for line in protect(key, groups[key])]
-    with (folder / "3_descriptive_results_sdc.csv").open("w", newline="", encoding="utf-8") as f:
+    destination = folder / "reporting/baseline"
+    destination.mkdir(parents=True, exist_ok=True)
+    with (destination / "3_descriptive_results_sdc.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(HEADER)
         writer.writerows(output)

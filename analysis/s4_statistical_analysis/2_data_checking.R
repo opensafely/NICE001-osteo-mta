@@ -96,9 +96,11 @@ run_checks <- function(folder = "output") {
   }
   pairs <- do.call(rbind, correlations)
   stopifnot(nrow(pairs) == 112L)
-  write.csv(pairs, file.path(folder, "statistical_binary_correlations.csv"),
+  qa_dir <- file.path(folder, "qa/statistical")
+  dir.create(qa_dir, recursive=TRUE, showWarnings=FALSE)
+  write.csv(pairs, file.path(qa_dir, "statistical_binary_correlations.csv"),
             row.names = FALSE)
-  write.csv(do.call(rbind, events), file.path(folder, "statistical_input_checks.csv"),
+  write.csv(do.call(rbind, events), file.path(qa_dir, "statistical_input_checks.csv"),
             row.names = FALSE)
 }
 if (sys.nframe() == 0L) run_checks()

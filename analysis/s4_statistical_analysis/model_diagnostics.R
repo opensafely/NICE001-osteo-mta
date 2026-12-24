@@ -53,5 +53,8 @@ write_diagnostics <- function(rows, prefix) {
       curve_warning=any(z$curve_warning>0),other_warning=any(z$other_warning>0),
       errors=any(z$errors>0),invalid_predictions=any(z$invalid_predictions>0))
   })
-  write.csv(do.call(rbind,flags),paste0(prefix,"_model_status.csv"),row.names=FALSE)
+  status_dir <- file.path(dirname(prefix), "qa/diagnostics")
+  dir.create(status_dir, recursive=TRUE, showWarnings=FALSE)
+  write.csv(do.call(rbind,flags),
+            file.path(status_dir,paste0(basename(prefix),"_model_status.csv")),row.names=FALSE)
 }
