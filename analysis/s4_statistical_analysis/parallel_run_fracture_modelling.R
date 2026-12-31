@@ -71,6 +71,7 @@ hip_hip <- coxph(
   Surv(tstart, time, event) ~ index_fracture_indicator * period + 
     age_group2 + 
     sex_on_index +
+    care_home_on_index +
     ethnicity +
     bmi_on_index + 
     corticosteroid_use + 

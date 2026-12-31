@@ -1,3 +1,3 @@
 index_fracture_type,outcome_fracture_type,model,age_group,sex_on_index,term,HR,lower95,upper95
-hip,hip,Fracture x period,NA,NA,Fracture vs control: 0-12m,1.090406821800926,0.4527019191656918,2.626423672383018
-hip,hip,Fracture x period,NA,NA,Fracture vs control: >12m,0.6965611397267782,0.19765063261728805,2.4548235184096705
+hip,hip,Fracture x period,NA,NA,Fracture vs control: 0-12m,1.0612665955419116,0.4345269523421379,2.5919837210150862
+hip,hip,Fracture x period,NA,NA,Fracture vs control: >12m,0.6211393565344364,0.17252569787233205,2.2362703353416586
